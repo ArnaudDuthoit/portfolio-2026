@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import Identity from './Identity';
 import Experience from './Experience';
 import Projects from './Projects';
+import RetroAd from './RetroAd';
 import { Theme, themes } from '@/lib/theme';
 
 const retroCursor =
@@ -53,6 +54,9 @@ export default function Portfolio() {
           />
         </div>
       )}
+
+      {/* ── Retro ad encart ── */}
+      {isRetro && <RetroAd />}
 
       <button
         onClick={handleToggle}
