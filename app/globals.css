@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-retro-body: "Comic Sans MS", "Comic Sans", cursive;
+  --font-retro-title: "Arial Black", Arial, sans-serif;
+
+  --animate-blink:    blink       0.8s  step-start       infinite;
+  --animate-marquee:  scroll-left 12s   linear           infinite;
+  --animate-rainbow:  rainbow     3s    linear           infinite;
+  --animate-shake:    shake       0.35s ease-in-out      infinite;
+  --animate-float:    float       2.5s  ease-in-out      infinite;
+  --animate-glitch:   glitch      6s    ease-in-out      infinite;
+  --animate-flash:    flash       2s    ease-in-out      infinite;
+  --animate-retropop: retro-pop   0.4s  cubic-bezier(.36,.07,.19,.97) both;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes scroll-left {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(-100%); }
+}
+
+@keyframes rainbow {
+  0%,100% { color: #ff0000; }
+  16%     { color: #ff8800; }
+  33%     { color: #ffff00; }
+  50%     { color: #00cc00; }
+  66%     { color: #0000ff; }
+  83%     { color: #8800cc; }
+}
+
+@keyframes shake {
+  0%,100% { transform: translate(0,0)    rotate(0deg);    }
+  20%     { transform: translate(-2px, 1px) rotate(-0.8deg); }
+  40%     { transform: translate( 2px,-1px) rotate( 0.8deg); }
+  60%     { transform: translate(-1px, 2px) rotate(-0.4deg); }
+  80%     { transform: translate( 1px,-2px) rotate( 0.4deg); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0);    }
+  50%     { transform: translateY(-6px); }
+}
+
+@keyframes glitch {
+  0%,88%,100% {
+    text-shadow: 2px 2px #fff, 3px 3px #000;
+    transform: none;
+  }
+  89% {
+    text-shadow: -3px 0 #ff0000, 3px 2px #0000ff;
+    transform: translateX(-3px);
+  }
+  91% {
+    text-shadow: 3px 0 #0000ff, -3px -2px #ff0000;
+    transform: translateX(3px) skewX(3deg);
+  }
+  93% {
+    text-shadow: 2px 2px #fff, 3px 3px #000;
+    transform: translateX(-1px);
+  }
+  96% {
+    text-shadow: -2px 0 #ff0000, 2px 2px #00ffff;
+    transform: translateX(2px) skewX(-2deg);
+  }
+  98% {
+    text-shadow: 2px 2px #fff, 3px 3px #000;
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes flash {
+  0%,100% { opacity: 1;   }
+  48%,52% { opacity: 0.4; }
+}
+
+@keyframes retro-pop {
+  0%   { opacity: 0; transform: scale(0.7) rotate(-4deg); }
+  60%  { opacity: 1; transform: scale(1.08) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Retro animation utilities — defined outside @layer to bypass Tailwind scanning */
+.animate-rainbow  { animation: rainbow   3s    linear           infinite; }
+.animate-shake    { animation: shake     0.35s ease-in-out      infinite; }
+.animate-float    { animation: float     2.5s  ease-in-out      infinite; }
+.animate-glitch   { animation: glitch    6s    ease-in-out      infinite; }
+.animate-flash    { animation: flash     2s    ease-in-out      infinite; }
+.animate-retropop { animation: retro-pop 0.4s  cubic-bezier(.36,.07,.19,.97) both; }
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }
