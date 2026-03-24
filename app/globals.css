@@ -136,6 +136,13 @@
 .switch-flash   { animation: switch-flash   0.7s linear      forwards; }
 
 /* Retro animation utilities — defined outside @layer to bypass Tailwind scanning */
+/* ─── Project hover preview ─── */
+@keyframes preview-enter {
+  from { opacity: 0; transform: scale(0.94) translateY(6px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);   }
+}
+.preview-enter { animation: preview-enter 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
 .animate-rainbow  { animation: rainbow   3s    linear           infinite; }
 .animate-shake    { animation: shake     0.35s ease-in-out      infinite; }
 .animate-float    { animation: float     2.5s  ease-in-out      infinite; }
