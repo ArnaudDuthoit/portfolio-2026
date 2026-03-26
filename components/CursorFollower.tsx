@@ -4,91 +4,88 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Theme } from '@/lib/theme';
 
-interface Props {
-  theme: Theme;
-}
+interface Props { theme: Theme; }
 
 export default function CursorFollower({ theme }: Props) {
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef  = useRef<HTMLDivElement>(null);
-  const active  = theme === 'modern';
+  const hLineRef  = useRef<HTMLDivElement>(null);
+  const vLineRef  = useRef<HTMLDivElement>(null);
+  const coordRef  = useRef<HTMLDivElement>(null);
+  const dotRef    = useRef<HTMLDivElement>(null);
+  const active    = theme === 'modern';
 
   useEffect(() => {
     if (!active) {
       document.body.style.cursor = '';
       return;
     }
-
     document.body.style.cursor = 'none';
 
-    const ring = ringRef.current!;
-    const dot  = dotRef.current!;
+    const hLine = hLineRef.current!;
+    const vLine = vLineRef.current!;
+    const coord = coordRef.current!;
+    const dot   = dotRef.current!;
 
-    // Place off-screen initially
-    gsap.set([ring, dot], { x: -200, y: -200 });
+    // start off-screen
+    gsap.set([hLine, vLine, coord, dot], { opacity: 0 });
 
-    // quickTo for smooth following
-    const xRing = gsap.quickTo(ring, 'x', { duration: 0.55, ease: 'power3.out' });
-    const yRing = gsap.quickTo(ring, 'y', { duration: 0.55, ease: 'power3.out' });
-    const xDot  = gsap.quickTo(dot,  'x', { duration: 0.1,  ease: 'none' });
-    const yDot  = gsap.quickTo(dot,  'y', { duration: 0.1,  ease: 'none' });
+    const xLine = gsap.quickTo(vLine,  'x', { duration: 0.18, ease: 'power2.out' });
+    const yLine = gsap.quickTo(hLine,  'y', { duration: 0.18, ease: 'power2.out' });
+    const xCoord = gsap.quickTo(coord, 'x', { duration: 0.18, ease: 'power2.out' });
+    const yCoord = gsap.quickTo(coord, 'y', { duration: 0.18, ease: 'power2.out' });
+    const xDot  = gsap.quickTo(dot,   'x', { duration: 0.06, ease: 'none' });
+    const yDot  = gsap.quickTo(dot,   'y', { duration: 0.06, ease: 'none' });
+
+    let visible = false;
 
     const onMove = (e: MouseEvent) => {
-      xRing(e.clientX);
-      yRing(e.clientY);
+      if (!visible) {
+        gsap.to([hLine, vLine, coord, dot], { opacity: 1, duration: 0.25 });
+        visible = true;
+      }
+      xLine(e.clientX);
+      yLine(e.clientY);
+      xCoord(e.clientX);
+      yCoord(e.clientY);
       xDot(e.clientX);
       yDot(e.clientY);
+
+      // update coordinates text
+      const padded = (n: number) => String(Math.round(n)).padStart(4, '0');
+      coord.textContent = `X: ${padded(e.clientX)}  Y: ${padded(e.clientY)}`;
     };
 
-    // Hover states via event delegation
+    const onLeave = () => { gsap.to([hLine, vLine, coord, dot], { opacity: 0, duration: 0.3 }); visible = false; };
+    const onEnter = () => { if (visible) gsap.to([hLine, vLine, coord, dot], { opacity: 1, duration: 0.2 }); };
+
+    // Hover on interactives — brighten crosshair
     const onOver = (e: MouseEvent) => {
-      const target = e.target as Element;
-      if (target.closest('a, button, [data-cursor-hover]')) {
-        gsap.to(ring, { scale: 2.2, opacity: 1, borderColor: 'rgba(255,255,255,0.9)', duration: 0.25, ease: 'power2.out' });
-        gsap.to(dot,  { scale: 0.3, opacity: 0.6, duration: 0.2 });
+      if ((e.target as Element).closest('a, button')) {
+        gsap.to([hLine, vLine], { opacity: 0.35, duration: 0.2 });
+        gsap.to(dot, { scale: 2.5, duration: 0.2 });
       }
     };
-
     const onOut = (e: MouseEvent) => {
-      const from = (e.target as Element).closest('a, button, [data-cursor-hover]');
-      const to   = (e.relatedTarget as Element | null)?.closest?.('a, button, [data-cursor-hover]');
+      const from = (e.target as Element).closest('a, button');
+      const to   = (e.relatedTarget as Element | null)?.closest?.('a, button');
       if (from && from !== to) {
-        gsap.to(ring, { scale: 1, opacity: 1, borderColor: 'rgba(255,255,255,0.35)', duration: 0.3, ease: 'power2.out' });
-        gsap.to(dot,  { scale: 1, opacity: 1, duration: 0.25 });
+        gsap.to([hLine, vLine], { opacity: 0.12, duration: 0.2 });
+        gsap.to(dot, { scale: 1, duration: 0.2 });
       }
     };
 
-    // Click feedback
-    const onDown = () => {
-      gsap.to(ring, { scale: 0.75, duration: 0.1 });
-      gsap.to(dot,  { scale: 1.6,  duration: 0.1 });
-    };
-    const onUp = () => {
-      gsap.to(ring, { scale: 1, duration: 0.2, ease: 'back.out(2)' });
-      gsap.to(dot,  { scale: 1, duration: 0.15 });
-    };
-
-    // Hide on leave / show on enter
-    const onLeaveWindow = () => gsap.to([ring, dot], { opacity: 0, duration: 0.2 });
-    const onEnterWindow = () => gsap.to([ring, dot], { opacity: 1, duration: 0.2 });
-
-    window.addEventListener('mousemove',   onMove);
-    window.addEventListener('mousedown',   onDown);
-    window.addEventListener('mouseup',     onUp);
+    window.addEventListener('mousemove', onMove);
+    document.documentElement.addEventListener('mouseleave', onLeave);
+    document.documentElement.addEventListener('mouseenter', onEnter);
     document.addEventListener('mouseover', onOver);
     document.addEventListener('mouseout',  onOut);
-    document.documentElement.addEventListener('mouseleave', onLeaveWindow);
-    document.documentElement.addEventListener('mouseenter', onEnterWindow);
 
     return () => {
       document.body.style.cursor = '';
-      window.removeEventListener('mousemove',   onMove);
-      window.removeEventListener('mousedown',   onDown);
-      window.removeEventListener('mouseup',     onUp);
+      window.removeEventListener('mousemove', onMove);
+      document.documentElement.removeEventListener('mouseleave', onLeave);
+      document.documentElement.removeEventListener('mouseenter', onEnter);
       document.removeEventListener('mouseover', onOver);
       document.removeEventListener('mouseout',  onOut);
-      document.documentElement.removeEventListener('mouseleave', onLeaveWindow);
-      document.documentElement.removeEventListener('mouseenter', onEnterWindow);
     };
   }, [active]);
 
@@ -96,31 +93,38 @@ export default function CursorFollower({ theme }: Props) {
 
   return (
     <>
-      {/* Ring — lag smooth */}
+      {/* Ligne horizontale pleine largeur */}
       <div
-        ref={ringRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
-        style={{
-          width:       36,
-          height:      36,
-          marginLeft:  -18,
-          marginTop:   -18,
-          border:      '1px solid rgba(255,255,255,0.35)',
-          willChange:  'transform',
-          mixBlendMode: 'difference',
-        }}
+        ref={hLineRef}
+        className="fixed top-0 left-0 w-screen pointer-events-none z-[9998]"
+        style={{ height: 1, background: 'rgba(255,255,255,0.12)', willChange: 'transform' }}
       />
-      {/* Dot — suit exactement le curseur */}
+
+      {/* Ligne verticale pleine hauteur */}
+      <div
+        ref={vLineRef}
+        className="fixed top-0 left-0 h-screen pointer-events-none z-[9998]"
+        style={{ width: 1, background: 'rgba(255,255,255,0.12)', willChange: 'transform' }}
+      />
+
+      {/* Dot central */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full bg-white"
+        style={{ width: 3, height: 3, marginLeft: -1.5, marginTop: -1.5, willChange: 'transform' }}
+      />
+
+      {/* Coordonnées */}
+      <div
+        ref={coordRef}
+        className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono text-white/40 select-none"
         style={{
-          width:      6,
-          height:     6,
-          marginLeft: -3,
-          marginTop:  -3,
-          willChange: 'transform',
-          mixBlendMode: 'difference',
+          fontSize:    '0.6rem',
+          letterSpacing: '0.08em',
+          marginLeft:  14,
+          marginTop:   10,
+          willChange:  'transform',
+          whiteSpace:  'nowrap',
         }}
       />
     </>
