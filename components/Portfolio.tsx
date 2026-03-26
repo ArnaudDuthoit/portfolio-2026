@@ -102,6 +102,31 @@ export default function Portfolio() {
         )}
 
         {/* Toggle switch moderne / rétro */}
+        <div className="group relative">
+
+          {/* Tooltip "Un petit voyage dans le temps ?" */}
+          <div className={`
+            absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap pointer-events-none
+            opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
+            transition-all duration-200
+            ${isRetro
+              ? 'font-retro-body text-[0.75rem] text-[#000080] bg-[#ffffc0] border-2 border-[#000080] px-2 py-1'
+              : `font-mono text-[0.6rem] tracking-[0.06em] px-2 py-1 border ${
+                  theme === 'light'
+                    ? 'text-[#999] border-[#e0e0dc] bg-[#f5f5f0]'
+                    : 'text-[#555] border-[#222] bg-[#111]'
+                }`
+            }
+          `}>
+            Un petit voyage dans le temps ?
+            {/* Flèche vers le bas */}
+            <span className={`absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent ${
+              isRetro
+                ? 'border-t-[#000080]'
+                : theme === 'light' ? 'border-t-[#e0e0dc]' : 'border-t-[#222]'
+            }`} />
+          </div>
+
         <button
           onClick={handleRetroToggle}
           aria-label={isRetro ? 'Passer en mode moderne' : 'Passer en mode rétro'}
@@ -146,7 +171,9 @@ export default function Portfolio() {
             <polyline points="7 3 7 8 15 8"/>
           </svg>
         </button>
-      </div>
+        </div> {/* /group retro toggle */}
+
+      </div> {/* /fixed bottom-right wrapper */}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-14 lg:gap-[6vw] mt-10 lg:mt-0 items-start lg:items-stretch flex-1 lg:overflow-hidden">
         <div className="lg:overflow-y-auto lg:h-full"><Identity  theme={theme} t={t} /></div>
