@@ -151,27 +151,27 @@ export default function CursorFollower({ theme }: Props) {
     <>
       <div ref={hLineRef}
         className="fixed top-0 left-0 w-screen pointer-events-none z-[9998]"
-        style={{ height: 1, background: lineColor, willChange: 'transform' }}
+        style={{ height: 1, background: lineColor, willChange: 'transform', opacity: 0 }}
       />
       <div ref={vLineRef}
         className="fixed top-0 left-0 h-screen pointer-events-none z-[9998]"
-        style={{ width: 1, background: lineColor, willChange: 'transform' }}
+        style={{ width: 1, background: lineColor, willChange: 'transform', opacity: 0 }}
       />
       <div ref={dotRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
-        style={{ width: 3, height: 3, marginLeft: -1.5, marginTop: -1.5, background: dotColor, willChange: 'transform' }}
+        style={{ width: 3, height: 3, marginLeft: -1.5, marginTop: -1.5, background: dotColor, willChange: 'transform', opacity: 0 }}
       />
       <div ref={ringRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
-        style={{ width: 22, height: 22, marginLeft: -11, marginTop: -11, border: `1px solid ${ringColor}`, willChange: 'transform' }}
+        style={{ width: 22, height: 22, marginLeft: -11, marginTop: -11, border: `1px solid ${ringColor}`, willChange: 'transform', opacity: 0 }}
       />
       <div ref={coordRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono select-none"
-        style={{ fontSize: '0.6rem', letterSpacing: '0.08em', marginLeft: 14, marginTop: 10, color: coordColor, willChange: 'transform', whiteSpace: 'nowrap' }}
+        style={{ fontSize: '0.6rem', letterSpacing: '0.08em', marginLeft: 14, marginTop: 10, color: coordColor, willChange: 'transform', whiteSpace: 'nowrap', opacity: 0 }}
       />
       <div ref={labelRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono select-none"
-        style={{ fontSize: '0.75rem', letterSpacing: '0.22em', marginLeft: 16, marginTop: 8, color: labelColor, willChange: 'transform', whiteSpace: 'nowrap' }}
+        style={{ fontSize: '0.75rem', letterSpacing: '0.22em', marginLeft: 16, marginTop: 8, color: labelColor, willChange: 'transform', whiteSpace: 'nowrap', opacity: 0 }}
       >
         [ ENTER ]
       </div>
