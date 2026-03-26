@@ -40,7 +40,7 @@ export const themes: Record<Theme, ThemeClasses> = {
     socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#555] uppercase mb-8 block',
     socialLink:   'font-mono flex items-center gap-2 text-[0.75rem] text-[#aaa] underline underline-offset-[3px] mb-6 cursor-pointer transition-colors duration-200 hover:text-white',
     divider:      'border-0 border-t border-[#1a1a1a] my-14',
-    toggleBtn:    'fixed bottom-6 right-6 bg-[#111] border border-[#222] text-[#444] font-mono text-[0.65rem] px-3 py-1.5 cursor-pointer tracking-[0.08em] transition-all duration-200 z-50 hover:text-[#e8e8e8] hover:border-[#555]',
+    toggleBtn:    'bg-[#111] border border-[#222] text-[#444] font-mono text-[0.65rem] px-3 py-1.5 cursor-pointer tracking-[0.08em] transition-all duration-200 hover:text-[#e8e8e8] hover:border-[#555]',
   },
 
   light: {
@@ -61,7 +61,7 @@ export const themes: Record<Theme, ThemeClasses> = {
     socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#bbb] uppercase mb-8 block',
     socialLink:   'font-mono flex items-center gap-2 text-[0.75rem] text-[#555] underline underline-offset-[3px] mb-6 cursor-pointer transition-colors duration-200 hover:text-black',
     divider:      'border-0 border-t border-[#e0e0dc] my-14',
-    toggleBtn:    'fixed bottom-6 right-6 bg-white border border-[#ddd] text-[#bbb] font-mono text-[0.65rem] px-3 py-1.5 cursor-pointer tracking-[0.08em] transition-all duration-200 z-50 hover:text-[#141414] hover:border-[#aaa]',
+    toggleBtn:    'bg-white border border-[#ddd] text-[#bbb] font-mono text-[0.65rem] px-3 py-1.5 cursor-pointer tracking-[0.08em] transition-all duration-200 hover:text-[#141414] hover:border-[#aaa]',
   },
 
   retro: {
@@ -82,6 +82,6 @@ export const themes: Record<Theme, ThemeClasses> = {
     socialLabel:  'font-sans font-bold text-[0.75rem] text-white bg-[#000080] px-2 py-0.5 inline-block mb-4 uppercase',
     socialLink:   'font-sans flex items-center gap-1.5 text-[0.8rem] text-[#0000ee] underline mb-2.5 cursor-pointer hover:text-[#800080]',
     divider:      'border-0 border-t-2 border-[#808080] my-6',
-    toggleBtn:    'fixed bottom-6 right-6 bg-[#d4d0c8] text-black font-sans text-[0.75rem] font-bold px-3 py-1 cursor-pointer z-50 hover:bg-[#000080] hover:text-white',
+    toggleBtn:    'bg-[#d4d0c8] text-black font-sans text-[0.75rem] font-bold px-3 py-1 cursor-pointer hover:bg-[#000080] hover:text-white',
   },
 };
