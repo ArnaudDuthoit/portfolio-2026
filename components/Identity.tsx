@@ -123,7 +123,7 @@ export default function Identity({ theme, t }: Props) {
             />
           </div>
         ) : (
-          <div className="mt-6 animate-float" style={{ display: 'inline-block' }}>
+          <div className="mt-6 animate-float w-fit">
             <div style={{ border: '3px ridge #fff', padding: '3px', background: '#c0c0c0', display: 'inline-block' }}>
               <div style={{ border: '2px inset #808080', padding: '2px', background: '#c0c0c0' }}>
                 <img
