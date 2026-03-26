@@ -87,10 +87,10 @@ export default function CursorFollower({ theme }: Props) {
         .to(ring,  { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' })
         .to(ring,  { scale: 1.18, repeat: -1, yoyo: true, duration: 0.55, ease: 'sine.inOut' });
 
-      gsap.to([hLine, vLine], { opacity: 0.5, duration: 0.15 });
-      gsap.to(dot,   { opacity: 0, scale: 0, duration: 0.15 });
-      gsap.to(coord, { opacity: 0, duration: 0.1 });
-      gsap.to(label, { opacity: 1, duration: 0.2, delay: 0.08 });
+      gsap.to([hLine, vLine], { opacity: 0.5, duration: 0.15, overwrite: true });
+      gsap.to(dot,   { opacity: 0, scale: 0, duration: 0.15, overwrite: true });
+      gsap.to(coord, { opacity: 0, duration: 0.08, overwrite: true });
+      gsap.to(label, { opacity: 1, duration: 0.2, delay: 0.06, overwrite: true });
     };
 
     const onHoverOut = () => {
@@ -101,10 +101,10 @@ export default function CursorFollower({ theme }: Props) {
       if (ringTl.current) { ringTl.current.kill(); ringTl.current = null; }
       gsap.to(ring,  { opacity: 0, scale: 0.6, duration: 0.2 });
 
-      gsap.to([hLine, vLine], { opacity: 1, duration: 0.2 });
-      gsap.to(dot,   { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' });
-      gsap.to(label, { opacity: 0, duration: 0.1 });
-      gsap.to(coord, { opacity: 1, duration: 0.2, delay: 0.08 });
+      gsap.to([hLine, vLine], { opacity: 1, duration: 0.2, overwrite: true });
+      gsap.to(dot,   { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)', overwrite: true });
+      gsap.to(label, { opacity: 0, duration: 0.08, overwrite: true });
+      gsap.to(coord, { opacity: 1, duration: 0.2, delay: 0.06, overwrite: true });
     };
 
     // Bind mouseenter/mouseleave on all interactive elements + HackerLink divs
@@ -165,7 +165,7 @@ export default function CursorFollower({ theme }: Props) {
       />
       <div ref={labelRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono text-white/80 select-none"
-        style={{ fontSize: '0.6rem', letterSpacing: '0.2em', marginLeft: 16, marginTop: 10, willChange: 'transform', whiteSpace: 'nowrap' }}
+        style={{ fontSize: '0.75rem', letterSpacing: '0.22em', marginLeft: 16, marginTop: 8, willChange: 'transform', whiteSpace: 'nowrap' }}
       >
         [ ENTER ]
       </div>
