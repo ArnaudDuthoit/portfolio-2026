@@ -14,7 +14,13 @@ export default function CursorFollower({ theme }: Props) {
   const ringRef  = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const ringTl   = useRef<gsap.core.Timeline | null>(null);
-  const active   = theme === 'modern';
+  const active   = theme === 'modern' || theme === 'light';
+  const isLight  = theme === 'light';
+  const lineColor  = isLight ? 'rgba(0,0,0,0.12)'   : 'rgba(255,255,255,0.12)';
+  const dotColor   = isLight ? '#141414'             : '#ffffff';
+  const ringColor  = isLight ? 'rgba(0,0,0,0.85)'   : 'rgba(255,255,255,0.85)';
+  const coordColor = isLight ? 'rgba(0,0,0,0.4)'    : 'rgba(255,255,255,0.4)';
+  const labelColor = isLight ? 'rgba(0,0,0,0.7)'    : 'rgba(255,255,255,0.8)';
 
   useEffect(() => {
     const styleEl = document.getElementById('cursor-none-global');
@@ -145,27 +151,27 @@ export default function CursorFollower({ theme }: Props) {
     <>
       <div ref={hLineRef}
         className="fixed top-0 left-0 w-screen pointer-events-none z-[9998]"
-        style={{ height: 1, background: 'rgba(255,255,255,0.12)', willChange: 'transform' }}
+        style={{ height: 1, background: lineColor, willChange: 'transform' }}
       />
       <div ref={vLineRef}
         className="fixed top-0 left-0 h-screen pointer-events-none z-[9998]"
-        style={{ width: 1, background: 'rgba(255,255,255,0.12)', willChange: 'transform' }}
+        style={{ width: 1, background: lineColor, willChange: 'transform' }}
       />
       <div ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full bg-white"
-        style={{ width: 3, height: 3, marginLeft: -1.5, marginTop: -1.5, willChange: 'transform' }}
+        className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
+        style={{ width: 3, height: 3, marginLeft: -1.5, marginTop: -1.5, background: dotColor, willChange: 'transform' }}
       />
       <div ref={ringRef}
         className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full"
-        style={{ width: 22, height: 22, marginLeft: -11, marginTop: -11, border: '1px solid rgba(255,255,255,0.85)', willChange: 'transform' }}
+        style={{ width: 22, height: 22, marginLeft: -11, marginTop: -11, border: `1px solid ${ringColor}`, willChange: 'transform' }}
       />
       <div ref={coordRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono text-white/40 select-none"
-        style={{ fontSize: '0.6rem', letterSpacing: '0.08em', marginLeft: 14, marginTop: 10, willChange: 'transform', whiteSpace: 'nowrap' }}
+        className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono select-none"
+        style={{ fontSize: '0.6rem', letterSpacing: '0.08em', marginLeft: 14, marginTop: 10, color: coordColor, willChange: 'transform', whiteSpace: 'nowrap' }}
       />
       <div ref={labelRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono text-white/80 select-none"
-        style={{ fontSize: '0.75rem', letterSpacing: '0.22em', marginLeft: 16, marginTop: 8, willChange: 'transform', whiteSpace: 'nowrap' }}
+        className="fixed top-0 left-0 pointer-events-none z-[9999] font-mono select-none"
+        style={{ fontSize: '0.75rem', letterSpacing: '0.22em', marginLeft: 16, marginTop: 8, color: labelColor, willChange: 'transform', whiteSpace: 'nowrap' }}
       >
         [ ENTER ]
       </div>

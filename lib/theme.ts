@@ -1,4 +1,4 @@
-export type Theme = 'modern' | 'retro';
+export type Theme = 'modern' | 'light' | 'retro';
 
 export interface ThemeClasses {
   wrapper: string;
@@ -28,20 +28,42 @@ export const themes: Record<Theme, ThemeClasses> = {
     tagline:      'font-mono text-[0.8rem] text-[#999] mt-6 sm:mt-8 italic',
     location:     'font-mono text-[0.75rem] text-[#777] mt-8 sm:mt-12',
     emailLink:    'font-mono text-[#aaa] text-[0.75rem] underline underline-offset-[3px] hover:text-white',
-    sectionLabel: 'font-mono text-[0.65rem] tracking-[0.15em] text-[#666] uppercase mb-12 block',
+    sectionLabel: 'font-mono text-[0.65rem] tracking-[0.15em] text-[#555] uppercase mb-12 block',
     expNum:       'font-mono text-[0.65rem] text-[#555] mb-3',
     expTitle:     'font-mono text-[0.85rem] font-bold text-[#e8e8e8]',
     expTitleLink: 'text-[#e8e8e8] underline underline-offset-[3px] decoration-[#555]',
     expDesc:      'font-mono text-[0.75rem] text-[#999] mt-5 leading-loose',
     expDate:      'font-mono text-[0.7rem] text-[#666] mt-5 italic',
     expBlock:     'mb-8',
-    periodLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#666] uppercase mb-12 block',
+    periodLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#555] uppercase mb-12 block',
     projectLink:  'font-mono flex items-center gap-2 text-[0.75rem] text-[#aaa] underline underline-offset-[3px] mb-8 cursor-pointer transition-colors duration-200 hover:text-white',
-    socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#666] uppercase mb-8 block',
+    socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#555] uppercase mb-8 block',
     socialLink:   'font-mono flex items-center gap-2 text-[0.75rem] text-[#aaa] underline underline-offset-[3px] mb-6 cursor-pointer transition-colors duration-200 hover:text-white',
     divider:      'border-0 border-t border-[#1a1a1a] my-14',
     toggleBtn:    'fixed bottom-6 right-6 bg-[#111] border border-[#222] text-[#444] font-mono text-[0.65rem] px-3 py-1.5 cursor-pointer tracking-[0.08em] transition-all duration-200 z-50 hover:text-[#e8e8e8] hover:border-[#555]',
   },
+
+  light: {
+    wrapper:      'bg-[#f5f5f0] text-[#141414]',
+    name:         'font-mono text-[2rem] sm:text-[2.8rem] font-bold tracking-[-0.03em] text-[#0a0a0a]',
+    tagline:      'font-mono text-[0.8rem] text-[#888] mt-6 sm:mt-8 italic',
+    location:     'font-mono text-[0.75rem] text-[#999] mt-8 sm:mt-12',
+    emailLink:    'font-mono text-[#555] text-[0.75rem] underline underline-offset-[3px] hover:text-black',
+    sectionLabel: 'font-mono text-[0.65rem] tracking-[0.15em] text-[#bbb] uppercase mb-12 block',
+    expNum:       'font-mono text-[0.65rem] text-[#bbb] mb-3',
+    expTitle:     'font-mono text-[0.85rem] font-bold text-[#141414]',
+    expTitleLink: 'text-[#141414] underline underline-offset-[3px] decoration-[#ccc]',
+    expDesc:      'font-mono text-[0.75rem] text-[#777] mt-5 leading-loose',
+    expDate:      'font-mono text-[0.7rem] text-[#aaa] mt-5 italic',
+    expBlock:     'mb-8',
+    periodLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#bbb] uppercase mb-12 block',
+    projectLink:  'font-mono flex items-center gap-2 text-[0.75rem] text-[#555] underline underline-offset-[3px] mb-8 cursor-pointer transition-colors duration-200 hover:text-black',
+    socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#bbb] uppercase mb-8 block',
+    socialLink:   'font-mono flex items-center gap-2 text-[0.75rem] text-[#555] underline underline-offset-[3px] mb-6 cursor-pointer transition-colors duration-200 hover:text-black',
+    divider:      'border-0 border-t border-[#e0e0dc] my-14',
+    toggleBtn:    'fixed bottom-6 right-6 bg-white border border-[#ddd] text-[#bbb] font-mono text-[0.65rem] px-3 py-1.5 cursor-pointer tracking-[0.08em] transition-all duration-200 z-50 hover:text-[#141414] hover:border-[#aaa]',
+  },
+
   retro: {
     wrapper:      'bg-[#c0c0c0] text-black',
     name:         'text-[1.8rem] sm:text-[2.2rem] font-black text-[#000080]',
