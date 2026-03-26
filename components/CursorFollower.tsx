@@ -58,7 +58,7 @@ export default function CursorFollower({ theme }: Props) {
 
     const onMove = (e: MouseEvent) => {
       if (!showed) {
-        gsap.to([hLine, vLine, coord, dot], { opacity: 1, duration: 0.25 });
+        gsap.to([hLine, vLine, coord, dot], { opacity: 1, duration: 0.25, overwrite: 'auto' });
         showed = true;
       }
       xLine(e.clientX);  yLine(e.clientY);
@@ -86,8 +86,9 @@ export default function CursorFollower({ theme }: Props) {
 
       // Kill previous timeline cleanly then reset ring to known state
       if (ringTl.current) { ringTl.current.kill(); ringTl.current = null; }
-      gsap.set(ring,  { scale: 0.6, opacity: 0 });
-      gsap.set(coord, { opacity: 0 });   // masquer instantanément — évite tout chevauchement
+      gsap.set(ring, { scale: 0.6, opacity: 0 });
+      gsap.killTweensOf(coord, 'opacity');   // annule tout tween d'opacité actif avant le set
+      gsap.set(coord, { opacity: 0 });
 
       // Build a fresh timeline: fade-in → pulse loop
       ringTl.current = gsap.timeline()
@@ -107,7 +108,8 @@ export default function CursorFollower({ theme }: Props) {
       if (ringTl.current) { ringTl.current.kill(); ringTl.current = null; }
       gsap.to(ring, { opacity: 0, scale: 0.6, duration: 0.2 });
 
-      gsap.set(label, { opacity: 0 });   // masquer instantanément — évite tout chevauchement
+      gsap.killTweensOf(label, 'opacity');   // annule tout tween d'opacité actif avant le set
+      gsap.set(label, { opacity: 0 });
 
       gsap.to([hLine, vLine], { opacity: 1, duration: 0.2, overwrite: 'auto' });
       gsap.to(dot,   { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)', overwrite: 'auto' });
