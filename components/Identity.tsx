@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Theme, ThemeClasses } from '@/lib/theme';
 import HackerLink from './HackerLink';
@@ -25,6 +25,12 @@ interface Props {
 export default function Identity({ theme, t }: Props) {
   const isRetro = theme === 'retro';
   const containerRef = useRef<HTMLDivElement>(null);
+  const [visitors, setVisitors] = useState('004217');
+
+  useEffect(() => {
+    const n = Math.floor(Math.random() * (18000 - 2500 + 1)) + 2500;
+    setVisitors(String(n).padStart(6, '0'));
+  }, []);
 
   useEffect(() => {
     if (theme !== 'modern' || !containerRef.current) return;
@@ -114,7 +120,7 @@ export default function Identity({ theme, t }: Props) {
 
         {isRetro && (
           <div className="font-mono text-[0.65rem] mt-3 bg-black px-1.5 py-0.5 inline-block animate-rainbow">
-            👁 Visiteurs : 004217
+            👁 Visiteurs : {visitors}
           </div>
         )}
 
