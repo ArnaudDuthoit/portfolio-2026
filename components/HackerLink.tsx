@@ -50,7 +50,7 @@ export default function HackerLink({ label, className, href, prefix, active = tr
 
   const handlers = active ? { onMouseEnter: scramble, onMouseLeave: reset } : {};
 
-  const sharedProps = { className, style, 'data-g': dataG, ...handlers };
+  const sharedProps = { className, style, 'data-g': dataG, 'data-cursor-hover': active ? '' : undefined, ...handlers };
 
   if (href) {
     return <a href={href} {...sharedProps}>{prefix}{display}</a>;
