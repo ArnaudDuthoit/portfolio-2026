@@ -159,7 +159,10 @@ export default function Identity({ theme, t }: Props) {
 
       {/* ── BLOC 2 : Réseaux sociaux ── */}
       <div>
-        <div data-g="social-label" className={t.socialLabel}>Me retrouver ailleurs</div>
+        <div data-g="social-label" className={t.socialLabel}>
+          {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
+          Me retrouver ailleurs
+        </div>
         {socials.map(({ name, href }) => (
           <HackerLink
             key={name}

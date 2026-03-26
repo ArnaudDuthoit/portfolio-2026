@@ -87,6 +87,7 @@ export default function Experience({ theme, t }: Props) {
       {/* ── BLOC 1 : En ce moment ── */}
       <div>
         <div data-g="section-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
+          {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
           En ce moment
         </div>
         {current.map((item) => (
@@ -100,6 +101,7 @@ export default function Experience({ theme, t }: Props) {
       <div>
         <div data-g="period-label" className={`${t.periodLabel} ${isRetro ? 'animate-flash' : ''}`}
           style={isRetro ? { animationDelay: '0.8s' } : {}}>
+          {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
           Avant
         </div>
         {past.map((item) => (

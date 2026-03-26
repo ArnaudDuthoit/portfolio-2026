@@ -64,6 +64,7 @@ export default function Projects({ theme, t }: Props) {
       onMouseLeave={() => !isRetro && setHovered(null)}
     >
       <div data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
+        {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
         Projets
       </div>
 
