@@ -11,7 +11,11 @@ const ExternalIcon = () => (
   </svg>
 );
 
-const socials = ['linkedin', 'github', 'strava'];
+const socials = [
+  { name: 'linkedin', href: 'https://www.linkedin.com/in/arnaud-duthoit/' },
+  { name: 'github',   href: 'https://github.com/ArnaudDuthoit' },
+  { name: 'strava',   href: 'https://www.strava.com/athletes/116250148' },
+];
 
 interface Props {
   theme: Theme;
@@ -150,13 +154,13 @@ export default function Identity({ theme, t }: Props) {
       {/* ── BLOC 2 : Réseaux sociaux ── */}
       <div>
         <div data-g="social-label" className={t.socialLabel}>Me retrouver ailleurs</div>
-        {socials.map((name, i) => (
+        {socials.map(({ name, href }) => (
           <HackerLink
             key={name}
             label={name}
+            href={href}
             data-g="social-link"
-            className={`${t.socialLink} ${isRetro ? 'animate-float' : ''}`}
-            style={isRetro ? { animationDelay: `${i * 0.3}s` } : {}}
+            className={t.socialLink}
             prefix={<ExternalIcon />}
             active={!isRetro}
           />

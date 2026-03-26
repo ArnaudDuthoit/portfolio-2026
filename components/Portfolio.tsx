@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Loader from './Loader';
 import Identity from './Identity';
 import Experience from './Experience';
@@ -8,6 +8,8 @@ import Projects from './Projects';
 import RetroAd from './RetroAd';
 import CursorFollower from './CursorFollower';
 import { Theme, themes } from '@/lib/theme';
+
+const VALID_THEMES: Theme[] = ['modern', 'light', 'retro'];
 
 const retroCursor =
   `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 0,16 5,11 8,18 10,17 7,10 13,10' fill='black' stroke='white' stroke-width='1'/%3E%3C/svg%3E") 0 0, default`;
@@ -18,6 +20,19 @@ export default function Portfolio() {
   const [isGlitching, setGlitch] = useState(false);
   const glitchKey                = useRef(0);
 
+  // Restaurer le thème sauvegardé + skip loader si déjà vu
+  useEffect(() => {
+    const saved = localStorage.getItem('portfolio-theme') as Theme | null;
+    if (saved && VALID_THEMES.includes(saved)) setTheme(saved);
+
+    if (sessionStorage.getItem('portfolio-booted') === '1') setLoaded(true);
+  }, []);
+
+  const applyTheme = (next: Theme) => {
+    setTheme(next);
+    localStorage.setItem('portfolio-theme', next);
+  };
+
   const t       = themes[theme];
   const isRetro = theme === 'retro';
   const isModern = theme === 'modern' || theme === 'light';
@@ -27,18 +42,21 @@ export default function Portfolio() {
     if (isGlitching) return;
     glitchKey.current += 1;
     setGlitch(true);
-    setTimeout(() => setTheme(prev => prev === 'retro' ? 'modern' : 'retro'), 320);
+    setTimeout(() => applyTheme(theme === 'retro' ? 'modern' : 'retro'), 320);
     setTimeout(() => setGlitch(false), 750);
   };
 
   // Dark ↔ Light : smooth transition, no glitch
   const handleColorScheme = () => {
-    setTheme(prev => prev === 'modern' ? 'light' : 'modern');
+    applyTheme(theme === 'modern' ? 'light' : 'modern');
   };
 
   return (
     <>
-    {!loaded && <Loader onDone={() => setLoaded(true)} />}
+    {!loaded && <Loader onDone={() => {
+      sessionStorage.setItem('portfolio-booted', '1');
+      setLoaded(true);
+    }} />}
     <div
       className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-20 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[8vh] lg:pb-[8vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
