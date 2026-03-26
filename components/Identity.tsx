@@ -92,7 +92,7 @@ export default function Identity({ theme, t }: Props) {
         {isRetro && (
           <div className="overflow-hidden whitespace-nowrap text-[0.7rem] text-[#800000] mt-2" style={{ fontFamily: '"Comic Sans MS", cursive' }}>
             <span className="inline-block animate-marquee">
-              ✨ Bienvenue sur mon site ✨ — pokemon. football. jeux vidéos. — Aulnoyes Aymeries / Hauts De France ✨
+              ✨ Bienvenue sur mon site ✨ — pokemon. football. jeux vidéos. ✨
             </span>
           </div>
         )}
