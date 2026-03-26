@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Loader from './Loader';
 import Identity from './Identity';
 import Experience from './Experience';
 import Projects from './Projects';
@@ -12,6 +13,7 @@ const retroCursor =
   `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='0,0 0,16 5,11 8,18 10,17 7,10 13,10' fill='black' stroke='white' stroke-width='1'/%3E%3C/svg%3E") 0 0, default`;
 
 export default function Portfolio() {
+  const [loaded,      setLoaded]  = useState(false);
   const [theme, setTheme]        = useState<Theme>('modern');
   const [isGlitching, setGlitch] = useState(false);
   const glitchKey                = useRef(0);
@@ -35,6 +37,8 @@ export default function Portfolio() {
   };
 
   return (
+    <>
+    {!loaded && <Loader onDone={() => setLoaded(true)} />}
     <div
       className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-20 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[8vh] lg:pb-[8vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
@@ -201,5 +205,6 @@ export default function Portfolio() {
         <div className="lg:overflow-y-auto lg:h-full"><Projects  theme={theme} t={t} /></div>
       </div>
     </div>
+    </>
   );
 }
