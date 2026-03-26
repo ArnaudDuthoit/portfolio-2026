@@ -59,6 +59,25 @@ export default function Portfolio() {
 
         {/* Toggle switch dark / light — modern uniquement */}
         {isModern && (
+          <div className="group relative">
+
+            {/* Tooltip */}
+            <div className={`
+              absolute bottom-full mb-2.5 right-0 whitespace-nowrap pointer-events-none
+              opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
+              transition-all duration-200
+              font-mono text-[0.6rem] tracking-[0.06em] px-2 py-1 border
+              ${theme === 'light'
+                ? 'text-[#999] border-[#e0e0dc] bg-[#f5f5f0]'
+                : 'text-[#555] border-[#222] bg-[#111]'
+              }
+            `}>
+              Tes yeux, ton choix.
+              <span className={`absolute top-full right-3 border-4 border-transparent ${
+                theme === 'light' ? 'border-t-[#e0e0dc]' : 'border-t-[#222]'
+              }`} />
+            </div>
+
           <button
             onClick={handleColorScheme}
             aria-label={theme === 'modern' ? 'Passer en mode clair' : 'Passer en mode sombre'}
@@ -99,6 +118,7 @@ export default function Portfolio() {
               <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
             </svg>
           </button>
+          </div>
         )}
 
         {/* Toggle switch moderne / rétro */}
