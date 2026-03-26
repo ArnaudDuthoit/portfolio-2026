@@ -23,7 +23,7 @@ export interface ThemeClasses {
 
 export const themes: Record<Theme, ThemeClasses> = {
   modern: {
-    wrapper:      'bg-[#080808] text-[#e8e8e8]',
+    wrapper:      'theme-modern bg-[#080808] text-[#e8e8e8]',
     name:         'font-mono text-[2rem] sm:text-[2.8rem] font-bold tracking-[-0.03em] text-white',
     tagline:      'font-mono text-[0.8rem] text-[#b0b0b0] mt-6 sm:mt-8 italic',
     location:     'font-mono text-[0.75rem] text-[#aaa] mt-8 sm:mt-12',
@@ -44,7 +44,7 @@ export const themes: Record<Theme, ThemeClasses> = {
   },
 
   light: {
-    wrapper:      'bg-[#f5f5f0] text-[#141414]',
+    wrapper:      'theme-light bg-[#f5f5f0] text-[#141414]',
     name:         'font-mono text-[2rem] sm:text-[2.8rem] font-bold tracking-[-0.03em] text-[#0a0a0a]',
     tagline:      'font-mono text-[0.8rem] text-[#888] mt-6 sm:mt-8 italic',
     location:     'font-mono text-[0.75rem] text-[#999] mt-8 sm:mt-12',

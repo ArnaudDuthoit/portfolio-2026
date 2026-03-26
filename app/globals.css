@@ -150,6 +150,16 @@
 .animate-flash    { animation: flash     2s    ease-in-out      infinite; }
 .animate-retropop { animation: retro-pop 0.4s  cubic-bezier(.36,.07,.19,.97) both; }
 
+/* ─── Sélection de texte custom ─── */
+.theme-modern *::selection {
+  background: #4ade80;
+  color: #080808;
+}
+.theme-light *::selection {
+  background: #141414;
+  color: #f5f5f0;
+}
+
 @layer base {
   * {
     margin: 0;
