@@ -11,9 +11,9 @@ const LINES = [
 ];
 
 // Délais d'apparition de chaque ligne (ms)
-const DELAYS = [120, 520, 920, 1320, 1720];
-const GLITCH_AT = 2100;
-const DONE_AT   = 2550;
+const DELAYS = [200, 800, 1400, 2000, 2600];
+const GLITCH_AT = 3200;
+const DONE_AT   = 3700;
 
 interface Props {
   onDone: () => void;
