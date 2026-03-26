@@ -87,10 +87,10 @@ export default function CursorFollower({ theme }: Props) {
         .to(ring,  { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' })
         .to(ring,  { scale: 1.18, repeat: -1, yoyo: true, duration: 0.55, ease: 'sine.inOut' });
 
-      gsap.to([hLine, vLine], { opacity: 0.5, duration: 0.15, overwrite: true });
-      gsap.to(dot,   { opacity: 0, scale: 0, duration: 0.15, overwrite: true });
-      gsap.to(coord, { opacity: 0, duration: 0.08, overwrite: true });
-      gsap.to(label, { opacity: 1, duration: 0.2, delay: 0.06, overwrite: true });
+      gsap.to([hLine, vLine], { opacity: 0.5, duration: 0.15, overwrite: 'auto' });
+      gsap.to(dot,   { opacity: 0, scale: 0, duration: 0.15, overwrite: 'auto' });
+      gsap.to(coord, { opacity: 0, duration: 0.08, overwrite: 'auto' });
+      gsap.to(label, { opacity: 1, duration: 0.2, delay: 0.06, overwrite: 'auto' });
     };
 
     const onHoverOut = () => {
@@ -101,10 +101,10 @@ export default function CursorFollower({ theme }: Props) {
       if (ringTl.current) { ringTl.current.kill(); ringTl.current = null; }
       gsap.to(ring,  { opacity: 0, scale: 0.6, duration: 0.2 });
 
-      gsap.to([hLine, vLine], { opacity: 1, duration: 0.2, overwrite: true });
-      gsap.to(dot,   { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)', overwrite: true });
-      gsap.to(label, { opacity: 0, duration: 0.08, overwrite: true });
-      gsap.to(coord, { opacity: 1, duration: 0.2, delay: 0.06, overwrite: true });
+      gsap.to([hLine, vLine], { opacity: 1, duration: 0.2, overwrite: 'auto' });
+      gsap.to(dot,   { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)', overwrite: 'auto' });
+      gsap.to(label, { opacity: 0, duration: 0.08, overwrite: 'auto' });
+      gsap.to(coord, { opacity: 1, duration: 0.2, delay: 0.06, overwrite: 'auto' });
     };
 
     // Bind mouseenter/mouseleave on all interactive elements + HackerLink divs
