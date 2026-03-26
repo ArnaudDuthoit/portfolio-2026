@@ -106,7 +106,7 @@ export default function Portfolio() {
 
           {/* Tooltip "Un petit voyage dans le temps ?" */}
           <div className={`
-            absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap pointer-events-none
+            absolute bottom-full mb-2.5 right-0 whitespace-nowrap pointer-events-none
             opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0
             transition-all duration-200
             ${isRetro
@@ -120,7 +120,7 @@ export default function Portfolio() {
           `}>
             Un petit voyage dans le temps ?
             {/* Flèche vers le bas */}
-            <span className={`absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent ${
+            <span className={`absolute top-full right-3 border-4 border-transparent ${
               isRetro
                 ? 'border-t-[#000080]'
                 : theme === 'light' ? 'border-t-[#e0e0dc]' : 'border-t-[#222]'
