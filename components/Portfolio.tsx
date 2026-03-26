@@ -101,13 +101,50 @@ export default function Portfolio() {
           </button>
         )}
 
-        {/* Toggle moderne / rétro */}
+        {/* Toggle switch moderne / rétro */}
         <button
           onClick={handleRetroToggle}
-          className={t.toggleBtn}
+          aria-label={isRetro ? 'Passer en mode moderne' : 'Passer en mode rétro'}
+          className={`relative flex items-center gap-1.5 px-2 py-1.5 border transition-all duration-300 ${
+            isRetro
+              ? 'bg-[#d4d0c8] border-[#808080] text-black'
+              : theme === 'light'
+                ? 'bg-white border-[#ddd]'
+                : 'bg-[#111] border-[#222]'
+          }`}
           style={isRetro ? { border: '2px outset #fff' } : {}}
         >
-          {isRetro ? '💾 MODE MODERNE' : '⌛ MODE RÉTRO'}
+          {/* Icône moderne — terminal >_ */}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+            className={`transition-all duration-300 ${
+              isRetro ? 'text-[#808080]' : theme === 'light' ? 'text-[#141414]' : 'text-[#e8e8e8]'
+            }`}>
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+
+          {/* Track + pill */}
+          <div className={`relative w-8 h-4 rounded-full transition-colors duration-300 ${
+            isRetro ? 'bg-[#000080]' : theme === 'light' ? 'bg-[#141414]' : 'bg-[#333]'
+          }`}>
+            <div className={`absolute top-0.5 w-3 h-3 rounded-full transition-all duration-300 ${
+              isRetro
+                ? 'translate-x-[18px] bg-[#ffff00]'
+                : theme === 'light'
+                  ? 'translate-x-0.5 bg-[#bbb]'
+                  : 'translate-x-0.5 bg-[#666]'
+            }`} />
+          </div>
+
+          {/* Icône rétro — floppy disk */}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+            className={`transition-all duration-300 ${
+              isRetro ? 'text-[#000080]' : theme === 'light' ? 'text-[#bbb]' : 'text-[#444]'
+            }`}>
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
         </button>
       </div>
 
