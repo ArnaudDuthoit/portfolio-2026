@@ -87,7 +87,7 @@ export default function Identity({ theme, t }: Props) {
           {isRetro && <span className="animate-blink text-yellow-400"> ★</span>}
         </div>
 
-        <div data-g="tagline" className={t.tagline}>nerd. running. passionné.</div>
+        {!isRetro && <div data-g="tagline" className={t.tagline}>nerd. running. passionné.</div>}
 
         {isRetro && (
           <div className="overflow-hidden whitespace-nowrap text-[0.7rem] text-[#800000] mt-2" style={{ fontFamily: '"Comic Sans MS", cursive' }}>
