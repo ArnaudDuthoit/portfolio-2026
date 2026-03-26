@@ -67,27 +67,18 @@ export default function Loader({ onDone }: Props) {
         {LINES.map((line, i) => (
           <div
             key={i}
-            className={`font-mono text-[0.78rem] flex items-baseline gap-1.5 transition-all duration-200 ${
+            className={`font-mono text-[0.78rem] transition-all duration-200 ${
               i < visibleCount ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
             }`}
           >
-            {/* Texte principal */}
-            <span className={
-              i === LINES.length - 1
-                ? 'text-white'
-                : 'text-[#555]'
-            }>
+            <span className={i === LINES.length - 1 ? 'text-white' : 'text-[#555]'}>
               {line.text}
             </span>
-
-            {/* Badge [OK] */}
             {line.ok && i < visibleCount && (
-              <span className="text-[#4ade80] tracking-widest">[OK]</span>
+              <span className="text-[#4ade80]"> [OK]</span>
             )}
-
-            {/* Curseur clignotant sur la dernière ligne visible */}
             {i === visibleCount - 1 && i < LINES.length - 1 && (
-              <span className="animate-blink text-[#e8e8e8]">_</span>
+              <span className="animate-blink text-[#e8e8e8]"> _</span>
             )}
           </div>
         ))}
