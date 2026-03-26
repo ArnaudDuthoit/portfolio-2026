@@ -5,6 +5,7 @@ import Identity from './Identity';
 import Experience from './Experience';
 import Projects from './Projects';
 import RetroAd from './RetroAd';
+import CursorFollower from './CursorFollower';
 import { Theme, themes } from '@/lib/theme';
 
 const retroCursor =
@@ -54,6 +55,9 @@ export default function Portfolio() {
           />
         </div>
       )}
+
+      {/* ── Custom cursor (modern only) ── */}
+      <CursorFollower theme={theme} />
 
       {/* ── Retro ad encart ── */}
       {isRetro && <RetroAd />}
