@@ -18,6 +18,7 @@ export default function Portfolio() {
   const [loaded,      setLoaded]  = useState(false);
   const [theme, setTheme]        = useState<Theme>('modern');
   const [isGlitching, setGlitch] = useState(false);
+  const [showMentions, setMentions] = useState(false);
   const glitchKey                = useRef(0);
 
   // Restaurer le thème sauvegardé + skip loader si déjà vu
@@ -216,6 +217,69 @@ export default function Portfolio() {
         </div> {/* /group retro toggle */}
 
       </div> {/* /fixed bottom-right wrapper */}
+
+      {/* ── Mentions légales — lien bas gauche ── */}
+      <button
+        onClick={() => setMentions(true)}
+        className={`fixed bottom-6 left-6 z-50 font-mono text-[0.55rem] tracking-[0.08em] uppercase opacity-40 hover:opacity-100 transition-opacity duration-200 ${
+          isRetro ? 'text-[#000080]' : theme === 'light' ? 'text-[#666]' : 'text-[#555]'
+        }`}
+      >
+        mentions légales
+      </button>
+
+      {/* ── Modale mentions légales ── */}
+      {showMentions && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-6"
+          style={{ background: 'rgba(0,0,0,0.6)' }}
+          onClick={() => setMentions(false)}
+        >
+          <div
+            className={`relative max-w-sm w-full p-6 ${
+              isRetro
+                ? 'bg-[#c0c0c0] text-black font-sans'
+                : theme === 'light'
+                  ? 'bg-[#f5f5f0] text-[#141414]'
+                  : 'bg-[#111] text-[#e8e8e8]'
+            }`}
+            style={isRetro ? { border: '3px outset #fff' } : { border: `1px solid ${theme === 'light' ? '#ddd' : '#222'}` }}
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Titre */}
+            {isRetro ? (
+              <div className="bg-[#000080] text-white font-bold text-[0.75rem] px-2 py-0.5 mb-4 flex justify-between items-center">
+                <span>📄 Mentions légales</span>
+                <button onClick={() => setMentions(false)} className="text-white hover:text-yellow-300 text-xs font-black">✕</button>
+              </div>
+            ) : (
+              <div className="flex justify-between items-center mb-5">
+                <span className={`font-mono text-[0.6rem] tracking-[0.15em] uppercase ${theme === 'light' ? 'text-[#666]' : 'text-[#888]'}`}>
+                  <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 8 }}>//</span>
+                  Mentions légales
+                </span>
+                <button onClick={() => setMentions(false)} className={`font-mono text-[0.7rem] hover:opacity-60 transition-opacity ${theme === 'light' ? 'text-[#666]' : 'text-[#555]'}`}>✕</button>
+              </div>
+            )}
+
+            {/* Contenu */}
+            <div className={`space-y-4 font-mono text-[0.72rem] leading-relaxed ${theme === 'light' ? 'text-[#444]' : isRetro ? 'text-black' : 'text-[#b0b0b0]'}`}>
+              <div>
+                <div className={`text-[0.6rem] uppercase tracking-widest mb-1 ${isRetro ? 'text-[#000080] font-bold' : theme === 'light' ? 'text-[#999]' : 'text-[#555]'}`}>Éditeur</div>
+                <p>Arnaud Duthoit<br />
+                <a href="mailto:contact@arnaudduthoit.fr" className={`underline ${isRetro ? 'text-[#0000ee]' : theme === 'light' ? 'text-[#444]' : 'text-[#ccc]'}`}>contact@arnaudduthoit.fr</a></p>
+              </div>
+              <div>
+                <div className={`text-[0.6rem] uppercase tracking-widest mb-1 ${isRetro ? 'text-[#000080] font-bold' : theme === 'light' ? 'text-[#999]' : 'text-[#555]'}`}>Hébergeur</div>
+                <p>IONOS SE<br />
+                7 place de la Gare<br />
+                57200 Sarreguemines, France<br />
+                <a href="https://www.ionos.fr" target="_blank" rel="noopener noreferrer" className={`underline ${isRetro ? 'text-[#0000ee]' : theme === 'light' ? 'text-[#444]' : 'text-[#ccc]'}`}>www.ionos.fr</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start lg:items-stretch flex-1 lg:overflow-hidden">
         <div className="lg:overflow-y-auto lg:h-full"><Identity  theme={theme} t={t} /></div>
