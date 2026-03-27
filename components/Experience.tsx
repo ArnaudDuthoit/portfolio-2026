@@ -45,9 +45,10 @@ function ExpEntry({ item, t, isRetro }: { item: ExpItem; t: ThemeClasses; isRetr
       <div className={t.expTitle}>
         {item.title} @{' '}
         <HackerLink href="#" label={item.company} className={t.expTitleLink} active={!isRetro} />
+        {!isRetro && <span className={t.expDate} style={{ display: 'inline', marginLeft: '0.75rem' }}>{item.date}</span>}
       </div>
+      {isRetro && <div className={t.expDate}>{item.date}</div>}
       <div className={t.expDesc}>{item.desc}</div>
-      <div className={t.expDate}>{item.date}</div>
     </div>
   );
 }
