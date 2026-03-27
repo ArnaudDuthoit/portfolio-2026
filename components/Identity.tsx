@@ -227,10 +227,10 @@ export default function Identity({ theme, t }: Props) {
             Stack
           </div>
           {[
-            { label: 'CMS',   items: ['WordPress', 'Elementor'] },
-            { label: 'Back',  items: ['PHP', 'Node.js', 'Symfony'] },
-            { label: 'Front', items: ['JS', 'Next.js', 'GSAP'] },
-            { label: 'IA',    items: ['Claude', 'Codex', 'Gemini'] },
+            { label: 'CMS',    items: ['WordPress', 'Elementor'] },
+            { label: 'Dev',    items: ['PHP', 'Node.js', 'Symfony', 'Next.js'] },
+            { label: 'Outils', items: ['n8n', 'GSAP'] },
+            { label: 'IA',     items: ['Claude', 'Codex', 'Gemini'] },
           ].map(({ label, items }) => (
             <div key={label} data-g="stack-item" className="flex items-baseline gap-3 mb-1.5">
               <span style={{
