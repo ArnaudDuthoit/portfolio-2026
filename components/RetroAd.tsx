@@ -22,6 +22,7 @@ export default function RetroAd() {
   const onMouseUp = () => setDragging(false);
 
   return (
+    <div className="hidden lg:block">
     <div
       className="fixed z-40 select-none"
       style={{
@@ -139,6 +140,7 @@ export default function RetroAd() {
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 }

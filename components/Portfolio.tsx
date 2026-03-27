@@ -217,10 +217,10 @@ export default function Portfolio() {
 
       </div> {/* /fixed bottom-right wrapper */}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-14 lg:gap-[6vw] mt-10 lg:mt-0 items-start lg:items-stretch flex-1 lg:overflow-hidden">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start lg:items-stretch flex-1 lg:overflow-hidden">
         <div className="lg:overflow-y-auto lg:h-full"><Identity  theme={theme} t={t} /></div>
         <div className="lg:overflow-y-auto lg:h-full"><Experience theme={theme} t={t} /></div>
-        <div className="lg:overflow-y-auto lg:h-full"><Projects  theme={theme} t={t} /></div>
+        <div className="md:col-span-2 lg:col-span-1 lg:overflow-y-auto lg:h-full"><Projects  theme={theme} t={t} /></div>
       </div>
     </div>
     </>
