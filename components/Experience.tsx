@@ -18,7 +18,7 @@ const current: ExpItem[] = [
     num: '01',
     title: 'Développeur',
     company: "canopea agence de com'",
-    desc: "Canopea vous accompagne dans tous vos projets de communication. J'interviens sur l'ensemble du cycle : analyse du besoin, conception, développement, mise en ligne et formation client.",
+    desc: "Canopea vous accompagne dans tous vos projets de communication. J'interviens sur l'ensemble du cycle de conception de site internet : analyse du besoin, design, développement, mise en ligne et formation client. J'accompagne également les entreprises dans l'implémentation de workflows automatisés par IA, et assure la gestion de campagnes Google Ads.",
     date: 'depuis janvier 2020',
   },
 ];
