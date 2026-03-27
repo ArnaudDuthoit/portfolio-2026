@@ -18,7 +18,7 @@ const current: ExpItem[] = [
     num: '01',
     title: 'Développeur',
     company: "canopea agence de com'",
-    desc: 'Canopea vous accompagne dans tous vos projets de communication.',
+    desc: "Canopea vous accompagne dans tous vos projets de communication. J'interviens sur l'ensemble du cycle : analyse du besoin, conception, développement, mise en ligne et formation client.",
     date: 'depuis janvier 2020',
   },
 ];
