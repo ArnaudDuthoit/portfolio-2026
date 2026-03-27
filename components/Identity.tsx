@@ -126,7 +126,7 @@ export default function Identity({ theme, t }: Props) {
           </div>
         )}
 
-        <div data-g="location" className={t.location}>Aulnoyes Aymeries / Hauts De France</div>
+        <div data-g="location" className={t.location}>Aulnoye-Aymeries / Hauts-de-France</div>
 
         <div data-g="email" className="mt-4">
           <HackerLink

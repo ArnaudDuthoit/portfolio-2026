@@ -21,7 +21,7 @@ const jsonLd = {
   description: DESCRIPTION,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Aulnoyes-Aymeries',
+    addressLocality: 'Aulnoye-Aymeries',
     addressRegion: 'Hauts-de-France',
     addressCountry: 'FR',
   },
