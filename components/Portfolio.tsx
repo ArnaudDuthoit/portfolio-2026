@@ -23,6 +23,7 @@ export default function Portfolio() {
   const glitchKey                = useRef(0);
   const portfolioRef             = useRef<HTMLDivElement>(null);
   const prevThemeRef             = useRef<Theme | null>(null);
+  const animatedRef              = useRef(false);
 
   // Restaurer le thème sauvegardé + skip loader si déjà vu
   useEffect(() => {
@@ -42,8 +43,10 @@ export default function Portfolio() {
     const prev = prevThemeRef.current;
     prevThemeRef.current = theme;
 
-    if (theme !== 'modern' || !portfolioRef.current) return;
-    if (prev !== null && prev !== 'retro') return;
+    if (theme !== 'modern' || !portfolioRef.current || !loaded) return;
+    if (animatedRef.current && prev !== 'retro') return;
+
+    animatedRef.current = true;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -74,7 +77,7 @@ export default function Portfolio() {
     }, portfolioRef);
 
     return () => ctx.revert();
-  }, [theme]);
+  }, [theme, loaded]);
 
   const t       = themes[theme];
   const isRetro = theme === 'retro';
