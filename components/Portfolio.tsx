@@ -24,6 +24,14 @@ export default function Portfolio() {
   const portfolioRef             = useRef<HTMLDivElement>(null);
   const prevThemeRef             = useRef<Theme | null>(null);
   const animatedRef              = useRef(false);
+  // true = souris réelle → animations GSAP actives ; false = mobile/tactile → skip
+  const isMouseRef               = useRef(false);
+
+  // Détecte la souris avant le premier paint (useLayoutEffect s'exécute avant useEffect)
+  // → isMouseRef est prêt quand le useLayoutEffect d'animation s'exécute
+  useLayoutEffect(() => {
+    isMouseRef.current = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  }, []);
 
   // Restaurer le thème sauvegardé + skip loader si déjà vu
   useEffect(() => {
@@ -44,12 +52,14 @@ export default function Portfolio() {
     const prev = prevThemeRef.current;
     prevThemeRef.current = theme;
 
-    if (theme !== 'modern' || !portfolioRef.current) return;
+    if (theme !== 'modern' || !portfolioRef.current || !isMouseRef.current) return;
 
     const ctx = gsap.context(() => {
       // Loader en cours : masquer les éléments immédiatement (avant paint)
+      // [data-g="photo"] est exclu : la photo doit rester visible pour que le
+      // browser la détecte comme LCP et lui applique fetchpriority correctement.
       if (!loaded) {
-        gsap.set('[data-g]', { opacity: 0 });
+        gsap.set('[data-g]:not([data-g="photo"])', { opacity: 0 });
         return;
       }
 
