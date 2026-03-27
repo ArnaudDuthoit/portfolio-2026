@@ -63,7 +63,7 @@ export const themes: Record<Theme, ThemeClasses> = {
     expBlock:     'mb-4',
     periodLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#666] uppercase mb-5 block',
     projectLink:  'font-mono flex items-center gap-2 text-[0.75rem] text-[#444] underline underline-offset-[3px] mb-8 cursor-pointer transition-colors duration-200 hover:text-black',
-    projectsNote: 'font-mono text-[0.6rem] text-[#666] italic -mt-8 mb-10 block',
+    projectsNote: 'font-mono text-[0.6rem] text-[#666] italic -mt-3 mb-6 block',
     socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#666] uppercase mb-5 block',
     socialLink:   'font-mono flex items-center gap-2 text-[0.75rem] text-[#444] underline underline-offset-[3px] mb-4 cursor-pointer transition-colors duration-200 hover:text-black',
     divider:      'border-0 border-t border-[#e0e0dc] my-14',
