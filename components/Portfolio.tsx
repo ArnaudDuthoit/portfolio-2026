@@ -78,6 +78,7 @@ export default function Portfolio() {
 
       // Colonne 3 — Projets (t = 0.8)
         .fromTo('[data-g="projects-label"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 0.8)
+        .fromTo('[data-g="projects-note"]',  { opacity: 0 },         { opacity: 1,        duration: 0.3  }, 0.95)
         .fromTo('[data-g="project-link"]',   { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.06 }, 1.05)
         .fromTo('[data-g="wip-label"]',      { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3  }, 1.5)
         .fromTo('[data-g="wip-item"]',       { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.2,  stagger: 0.07 }, 1.65);

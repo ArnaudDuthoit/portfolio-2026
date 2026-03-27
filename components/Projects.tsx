@@ -38,7 +38,7 @@ export default function Projects({ theme, t }: Props) {
         {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
         Projets
       </div>
-      {t.projectsNote && <span className={t.projectsNote}>travaux choisis — pas tous.</span>}
+      {t.projectsNote && <span data-g="projects-note" className={t.projectsNote}>travaux choisis — pas tous.</span>}
 
       {projects.map(({ name, url }, i) => (
         <div key={name} onMouseEnter={() => !isRetro && setHovered(i)}>
