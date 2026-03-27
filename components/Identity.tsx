@@ -133,15 +133,16 @@ export default function Identity({ theme, t }: Props) {
           Me retrouver ailleurs
         </div>
         {socials.map(({ name, href }) => (
-          <HackerLink
-            key={name}
-            label={name}
-            href={href}
-            data-g="social-link"
-            className={t.socialLink}
-            prefix={<ExternalIcon />}
-            active={!isRetro}
-          />
+          <div key={name}>
+            <HackerLink
+              label={name}
+              href={href}
+              data-g="social-link"
+              className={t.socialLink}
+              prefix={<ExternalIcon />}
+              active={!isRetro}
+            />
+          </div>
         ))}
       </div>
 
