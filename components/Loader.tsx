@@ -71,7 +71,7 @@ export default function Loader({ onDone }: Props) {
               i < visibleCount ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
             }`}
           >
-            <span className={i === LINES.length - 1 ? 'text-white' : 'text-[#555]'}>
+            <span className={i === LINES.length - 1 ? 'text-white' : 'text-[#888]'}>
               {line.text}
             </span>
             {line.ok && i < visibleCount && (
