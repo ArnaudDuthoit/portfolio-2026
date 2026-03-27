@@ -146,7 +146,7 @@ export default function Identity({ theme, t }: Props) {
         {!isRetro ? (
           <div data-g="photo" className="mt-5 w-[130px] h-[160px] overflow-hidden">
             <img
-              src="/Photo arnaud moderne.png"
+              src={theme === 'light' ? '/Photo arnaud light.png' : '/Photo arnaud moderne.png'}
               alt="Arnaud Duthoit"
               className="w-full h-full object-cover object-top"
             />
