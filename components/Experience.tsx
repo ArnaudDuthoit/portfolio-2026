@@ -18,7 +18,7 @@ const current: ExpItem[] = [
     num: '01',
     title: 'Développeur',
     company: "canopea agence de com'",
-    desc: "Canopea vous accompagne dans tous vos projets de communication. J'interviens sur l'ensemble du cycle de conception de site internet : analyse du besoin, design, développement, mise en ligne et formation client. J'accompagne également les entreprises dans l'implémentation de workflows automatisés par IA, et assure la gestion de campagnes Google Ads.",
+    desc: "Canopea vous accompagne dans tous vos projets de communication. Conception de sites internet de A à Z : analyse, design, développement, mise en ligne, formation client. Automatisation de workflows par IA · Google Ads.",
     date: 'depuis janvier 2020',
   },
 ];
@@ -82,7 +82,7 @@ export default function Experience({ theme, t }: Props) {
   }, [theme]);
 
   return (
-    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '3rem' : '5rem' }}>
+    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '3rem' : '3rem' }}>
 
       {/* ── BLOC 1 : En ce moment ── */}
       <div>
