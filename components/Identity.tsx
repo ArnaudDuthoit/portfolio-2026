@@ -144,11 +144,16 @@ export default function Identity({ theme, t }: Props) {
         )}
 
         {!isRetro ? (
-          <div data-g="photo" className="mt-5 w-[130px] h-[160px] overflow-hidden">
+          <div data-g="photo" className="mt-5 w-[130px] h-[160px] overflow-hidden relative">
             <img
-              src={theme === 'light' ? '/Photo arnaud light.png' : '/Photo arnaud moderne.png'}
+              src="/Photo arnaud moderne.png"
               alt="Arnaud Duthoit"
-              className="w-full h-full object-cover object-top"
+              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
+            />
+            <img
+              src="/Photo arnaud light.png"
+              alt="Arnaud Duthoit"
+              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
             />
           </div>
         ) : (
