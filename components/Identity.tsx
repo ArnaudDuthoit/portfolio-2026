@@ -88,17 +88,17 @@ export default function Identity({ theme, t }: Props) {
             <Image
               src="/Photo arnaud moderne.png"
               alt="Arnaud Duthoit"
-              fill
-              sizes="130px"
-              className={`object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
+              width={130}
+              height={160}
+              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
               priority
             />
             <Image
               src="/Photo arnaud light.png"
               alt="Arnaud Duthoit"
-              fill
-              sizes="130px"
-              className={`object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
+              width={130}
+              height={160}
+              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
             />
           </div>
         ) : (
