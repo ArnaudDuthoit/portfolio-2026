@@ -113,7 +113,7 @@ export default function Portfolio() {
     }} />}
     <div
       ref={portfolioRef}
-      className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-20 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[5vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
+      className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[3vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
     >
       {/* ── Glitch overlay ── */}
@@ -274,15 +274,17 @@ export default function Portfolio() {
 
       </div> {/* /fixed bottom-right wrapper */}
 
-      {/* ── Mentions légales — lien bas gauche ── */}
-      <button
-        onClick={() => setMentions(true)}
-        className={`fixed bottom-6 left-6 z-50 font-mono text-[0.55rem] tracking-[0.08em] uppercase transition-colors duration-200 ${
-          isRetro ? 'text-[#000080] hover:text-[#00006a]' : theme === 'light' ? 'text-[#666] hover:text-[#333]' : 'text-[#888] hover:text-[#bbb]'
-        }`}
-      >
-        mentions légales
-      </button>
+      {/* ── Mentions légales — bas de page (non sticky) ── */}
+      <div className="mt-6 pb-2 lg:mt-4 lg:pb-0">
+        <button
+          onClick={() => setMentions(true)}
+          className={`font-mono text-[0.55rem] tracking-[0.08em] uppercase transition-colors duration-200 ${
+            isRetro ? 'text-[#000080] hover:text-[#00006a]' : theme === 'light' ? 'text-[#666] hover:text-[#333]' : 'text-[#888] hover:text-[#bbb]'
+          }`}
+        >
+          mentions légales
+        </button>
+      </div>
 
       {/* ── Modale mentions légales ── */}
       {showMentions && (

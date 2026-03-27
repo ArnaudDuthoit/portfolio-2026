@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Theme } from '@/lib/theme';
 
@@ -14,18 +14,25 @@ export default function CursorFollower({ theme }: Props) {
   const ringRef  = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const ringTl   = useRef<gsap.core.Timeline | null>(null);
-  const active   = theme === 'modern' || theme === 'light';
+  const active   = (theme === 'modern' || theme === 'light');
   const isLight  = theme === 'light';
+  // Ne s'active que sur les appareils avec souris réelle (pas tactile/mobile)
+  const [isMouse, setIsMouse] = useState(false);
   const lineColor  = isLight ? 'rgba(0,0,0,0.12)'   : 'rgba(255,255,255,0.12)';
   const dotColor   = isLight ? '#141414'             : '#ffffff';
   const ringColor  = isLight ? 'rgba(0,0,0,0.85)'   : 'rgba(255,255,255,0.85)';
   const coordColor = isLight ? 'rgba(0,0,0,0.4)'    : 'rgba(255,255,255,0.4)';
   const labelColor = isLight ? 'rgba(0,0,0,0.7)'    : 'rgba(255,255,255,0.8)';
 
+  // Détection souris (client-side uniquement)
+  useEffect(() => {
+    setIsMouse(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  }, []);
+
   useEffect(() => {
     const styleEl = document.getElementById('cursor-none-global');
     if (styleEl) styleEl.remove();
-    if (!active) return;
+    if (!active || !isMouse) return;
 
     const style = document.createElement('style');
     style.id = 'cursor-none-global';
@@ -146,9 +153,9 @@ export default function CursorFollower({ theme }: Props) {
         el.removeEventListener('mouseleave', onHoverOut);
       });
     };
-  }, [active]);
+  }, [active, isMouse]);
 
-  if (!active) return null;
+  if (!active || !isMouse) return null;
 
   return (
     <>
