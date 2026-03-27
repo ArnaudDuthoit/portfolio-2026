@@ -93,12 +93,12 @@ export default function Identity({ theme, t }: Props) {
   }, [theme]);
 
   return (
-    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '3rem' : '2.5rem' }}>
+    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '2.5rem' }}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
         {isRetro && (
-          <div className="bg-[#000080] text-white font-sans text-[0.7rem] font-bold px-1.5 py-0.5 mb-3 animate-flash">
+          <div className="bg-[#000080] text-white font-sans text-[0.7rem] font-bold px-1.5 py-0.5 mb-1 animate-flash">
             🖥️ arnaud_duthoit.exe
           </div>
         )}
@@ -112,7 +112,10 @@ export default function Identity({ theme, t }: Props) {
           {isRetro && <span className="animate-blink text-yellow-400"> ★</span>}
         </div>
 
-        {!isRetro && <div data-g="role" className={t.role}>Développeur Web</div>}
+        {isRetro
+          ? <div className={t.role}>★ Développeur Web ★</div>
+          : <div data-g="role" className={t.role}>Développeur Web</div>
+        }
         {!isRetro && <div data-g="tagline" className={t.tagline}>nerd. running. passionné.</div>}
 
         {isRetro && (
@@ -135,7 +138,7 @@ export default function Identity({ theme, t }: Props) {
         </div>
 
         {isRetro && (
-          <div className="font-mono text-[0.65rem] mt-3 bg-black px-1.5 py-0.5 inline-block animate-rainbow">
+          <div className="font-mono text-[0.65rem] mt-2 bg-black px-1.5 py-0.5 inline-block animate-rainbow">
             👁 Visiteurs : {visitors}
           </div>
         )}
@@ -149,7 +152,7 @@ export default function Identity({ theme, t }: Props) {
             />
           </div>
         ) : (
-          <div className="mt-6 animate-float w-fit">
+          <div className="mt-3 animate-float w-fit">
             <div style={{ border: '3px ridge #fff', padding: '3px', background: '#c0c0c0', display: 'inline-block' }}>
               <div style={{ border: '2px inset #808080', padding: '2px', background: '#c0c0c0' }}>
                 <img
@@ -193,7 +196,31 @@ export default function Identity({ theme, t }: Props) {
       </div>
 
       {/* ── BLOC 3 : Stack ── */}
-      {!isRetro && (
+      {isRetro ? (
+        <div>
+          <div className={t.socialLabel}>💾 Mon arsenal</div>
+          <div style={{ border: '2px inset #808080', background: '#d4d0c8', padding: '5px 8px' }}>
+            {[
+              { label: 'CMS',    items: ['SPIP', 'Joomla'] },
+              { label: 'Code',   items: ['PHP4', 'HTML4', 'CSS2'] },
+              { label: 'Design', items: ['Dreamweaver', 'Flash 8'] },
+              { label: 'DB',     items: ['MySQL', 'phpMyAdmin'] },
+            ].map(({ label, items }) => (
+              <div key={label} className="flex items-baseline gap-2 mb-0.5">
+                <span style={{ fontFamily: 'monospace', fontSize: '0.6rem', color: '#000080', fontWeight: 'bold', minWidth: '44px', textTransform: 'uppercase' }}>
+                  {label}
+                </span>
+                <span style={{ fontFamily: '"Comic Sans MS", cursive', fontSize: '0.72rem', color: '#000' }}>
+                  {items.join(' · ')}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div style={{ fontFamily: 'monospace', fontSize: '0.55rem', color: '#808080', marginTop: '4px' }}>
+            ⚠️ Compatible IE 6.0
+          </div>
+        </div>
+      ) : (
         <div>
           <div data-g="stack-label" className={t.socialLabel}>
             <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
