@@ -274,18 +274,6 @@ export default function Portfolio() {
 
       </div> {/* /fixed bottom-right wrapper */}
 
-      {/* ── Mentions légales — bas de page (non sticky) ── */}
-      <div className="mt-6 pb-2 lg:mt-4 lg:pb-0">
-        <button
-          onClick={() => setMentions(true)}
-          className={`font-mono text-[0.55rem] tracking-[0.08em] uppercase transition-colors duration-200 ${
-            isRetro ? 'text-[#000080] hover:text-[#00006a]' : theme === 'light' ? 'text-[#666] hover:text-[#333]' : 'text-[#888] hover:text-[#bbb]'
-          }`}
-        >
-          mentions légales
-        </button>
-      </div>
-
       {/* ── Modale mentions légales ── */}
       {showMentions && (
         <div
@@ -344,6 +332,18 @@ export default function Portfolio() {
         <section aria-label="Expériences" className="lg:overflow-y-auto lg:h-full"><Experience theme={theme} t={t} /></section>
         <section aria-label="Projets" className="md:col-span-2 lg:col-span-1 lg:overflow-y-auto lg:h-full"><Projects  theme={theme} t={t} /></section>
       </main>
+
+      {/* ── Mentions légales — bas de page ── */}
+      <div className="mt-6 lg:mt-4">
+        <button
+          onClick={() => setMentions(true)}
+          className={`font-mono text-[0.55rem] tracking-[0.08em] uppercase transition-colors duration-200 ${
+            isRetro ? 'text-[#000080] hover:text-[#00006a]' : theme === 'light' ? 'text-[#666] hover:text-[#333]' : 'text-[#888] hover:text-[#bbb]'
+          }`}
+        >
+          mentions légales
+        </button>
+      </div>
     </div>
     </>
   );
