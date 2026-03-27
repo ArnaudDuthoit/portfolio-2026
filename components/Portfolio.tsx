@@ -55,11 +55,9 @@ export default function Portfolio() {
     if (theme !== 'modern' || !portfolioRef.current || !isMouseRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Loader en cours : masquer les éléments immédiatement (avant paint)
-      // [data-g="photo"] est exclu : la photo doit rester visible pour que le
-      // browser la détecte comme LCP et lui applique fetchpriority correctement.
+      // Loader en cours : masquer tous les éléments immédiatement (avant paint)
       if (!loaded) {
-        gsap.set('[data-g]:not([data-g="photo"])', { opacity: 0 });
+        gsap.set('[data-g]', { opacity: 0 });
         return;
       }
 
@@ -70,11 +68,11 @@ export default function Portfolio() {
 
       // Colonne 1 — Identité (t = 0)
       tl.fromTo('[data-g="name"]',         { opacity: 0, y: 30  }, { opacity: 1, y: 0,        duration: 0.65 }, 0)
+        .fromTo('[data-g="photo"]',        { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6  }, 0)
         .fromTo('[data-g="role"]',         { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.3)
         .fromTo('[data-g="tagline"]',      { opacity: 0, y: 15  }, { opacity: 1, y: 0,        duration: 0.35 }, 0.5)
         .fromTo('[data-g="location"]',     { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.65)
         .fromTo('[data-g="email"]',        { opacity: 0, x: -16 }, { opacity: 1, x: 0,        duration: 0.3  }, 0.8)
-        .fromTo('[data-g="photo"]',        { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.45 }, 0.9)
         .fromTo('[data-g="social-label"]', { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.1)
         .fromTo('[data-g="social-link"]',  { opacity: 0, x: -14 }, { opacity: 1, x: 0,        duration: 0.28, stagger: 0.09 }, 1.25)
         .fromTo('[data-g="stack-label"]',  { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.5)
