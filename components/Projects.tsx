@@ -110,7 +110,7 @@ export default function Projects({ theme, t }: Props) {
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
                 <span className="ml-2 flex-1 text-[10px] text-white/30 font-mono truncate">
-                  {project.url.replace('https://', '')}
+                  {project.url?.replace('https://', '')}
                 </span>
               </div>
               <Image
