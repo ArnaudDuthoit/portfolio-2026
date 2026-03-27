@@ -33,7 +33,7 @@ const past: ExpItem[] = [
   },
   {
     num: '02',
-    title: 'Technicien de Production Industrielle',
+    title: 'Technicien de maintenance en production industrielle',
     company: 'Scotts Lawn Service — Hautmont',
     url: 'https://scottsmiraclegro.com/en-us/home',
     desc: "Maintenance préventive et curative des équipements. Mise en place et suivi d'une GMAO.",
