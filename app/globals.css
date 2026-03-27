@@ -172,6 +172,15 @@
   }
 }
 
+/* ─── Focus visible — navigation clavier ─── */
+:focus-visible {
+  outline: 2px solid #4ade80;
+  outline-offset: 3px;
+}
+.theme-light :focus-visible {
+  outline-color: #141414;
+}
+
 /* ─── Accessibilité : respect du paramètre OS ─── */
 @media (prefers-reduced-motion: reduce) {
   *,

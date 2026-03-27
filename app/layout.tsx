@@ -7,6 +7,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '700'],
   style: ['normal', 'italic'],
   variable: '--font-jetbrains-mono',
+  display: 'swap',
 });
 
 const DESCRIPTION =

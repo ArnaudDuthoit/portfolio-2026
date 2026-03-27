@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { Theme, ThemeClasses } from '@/lib/theme';
+import { projects, wipProjects } from '@/lib/projects';
 import HackerLink from './HackerLink';
 
 const ExternalIcon = () => (
@@ -11,18 +12,6 @@ const ExternalIcon = () => (
   </svg>
 );
 
-const projects = [
-  { name: 'Lorem ipsum project' },
-  { name: 'Dolor sit amet' },
-  { name: 'Consectetur adipiscing' },
-  { name: 'Sed do eiusmod tempor' },
-  { name: 'Ut labore et dolore' },
-  { name: 'Magna aliqua project' },
-  { name: 'Enim ad minim' },
-  { name: 'Veniam quis nostrud' },
-  { name: 'Exercitation ullamco' },
-];
-
 interface Props {
   theme: Theme;
   t: ThemeClasses;
@@ -30,7 +19,6 @@ interface Props {
 
 export default function Projects({ theme, t }: Props) {
   const isRetro = theme === 'retro';
-  const containerRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<number | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
@@ -41,26 +29,9 @@ export default function Projects({ theme, t }: Props) {
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
-  // GSAP entrance
-  useEffect(() => {
-    if (theme !== 'modern' || !containerRef.current) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.3 });
-      tl.fromTo('[data-g="projects-label"]',
-        { opacity: 0, x: -24 },
-        { opacity: 1, x: 0, duration: 0.5 }
-      ).fromTo('[data-g="project-link"]',
-        { opacity: 0, x: 20 },
-        { opacity: 1, x: 0, duration: 0.3, stagger: 0.06 },
-        '-=0.2'
-      );
-    }, containerRef);
-    return () => ctx.revert();
-  }, [theme]);
 
   return (
     <div
-      ref={containerRef}
       onMouseLeave={() => !isRetro && setHovered(null)}
     >
       <div data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
@@ -69,25 +40,64 @@ export default function Projects({ theme, t }: Props) {
       </div>
       {t.projectsNote && <span className={t.projectsNote}>travaux choisis — pas tous.</span>}
 
-      {projects.map(({ name }, i) => (
+      {projects.map(({ name, url }, i) => (
         <div key={name} onMouseEnter={() => !isRetro && setHovered(i)}>
           <HackerLink
             label={name}
+            href={url}
+            target="_blank"
             data-g="project-link"
-            className={`${t.projectLink} ${isRetro ? 'animate-retropop' : ''}`}
-            style={isRetro ? { animationDelay: `${i * 0.08}s` } : {}}
+            className={t.projectLink}
             prefix={<ExternalIcon />}
             active={!isRetro}
           />
         </div>
       ))}
 
-      {/* Hover preview — modern mode only */}
-      {!isRetro && hovered !== null && (() => {
+      {/* ── En cours ── */}
+      <div className={isRetro ? 'mt-3' : 'mt-6'}>
+        <div data-g="wip-label" className={`${t.socialLabel} ${isRetro ? 'animate-flash' : ''}`}>
+          {!isRetro && (
+            <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
+          )}
+          En cours
+        </div>
+
+        {wipProjects.map(({ name }, i) => (
+          <div
+            key={name}
+            data-g="wip-item"
+            className="flex items-center gap-2"
+          >
+            {/* Dot clignotant */}
+            {!isRetro ? (
+              <span
+                className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0 animate-pulse"
+                style={{ background: theme === 'light' ? '#aaa' : '#4ade80' }}
+              />
+            ) : (
+              <span className="font-mono text-[0.65rem] text-[#000080] animate-blink flex-shrink-0">▶</span>
+            )}
+            <span className={`
+              font-mono
+              ${isRetro
+                ? 'text-[0.75rem] text-black'
+                : `text-[0.8rem] ${theme === 'light' ? 'text-[#888]' : 'text-[#666]'}`
+              }
+            `}>
+              {name}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Hover preview — modern mode only, projets avec preview uniquement */}
+      {!isRetro && hovered !== null && projects[hovered]?.preview && (() => {
         const W = 320, H = 200;
         const rawLeft = mousePos.x - W - 28;
         const left = rawLeft < 8 ? mousePos.x + 28 : rawLeft;
         const top = Math.max(8, mousePos.y - H / 2);
+        const project = projects[hovered];
         return (
           <div
             className="fixed z-50 pointer-events-none preview-enter"
@@ -100,15 +110,16 @@ export default function Projects({ theme, t }: Props) {
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
                 <span className="ml-2 flex-1 text-[10px] text-white/30 font-mono truncate">
-                  arnaudduthoit.fr/{projects[hovered].name.toLowerCase().replace(/\s+/g, '-')}
+                  {project.url.replace('https://', '')}
                 </span>
               </div>
-              <img
-                src={`https://picsum.photos/seed/${hovered + 77}/320/200`}
-                alt={`Aperçu ${projects[hovered].name}`}
+              <Image
+                src={project.preview}
+                alt={`Aperçu ${project.name}`}
                 width={W}
                 height={H}
                 className="block object-cover"
+                unoptimized
               />
             </div>
           </div>

@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { Theme, ThemeClasses } from '@/lib/theme';
 import HackerLink from './HackerLink';
 
@@ -24,7 +24,6 @@ interface Props {
 
 export default function Identity({ theme, t }: Props) {
   const isRetro = theme === 'retro';
-  const containerRef = useRef<HTMLDivElement>(null);
   const [visitors, setVisitors] = useState('004217');
 
   useEffect(() => {
@@ -32,68 +31,9 @@ export default function Identity({ theme, t }: Props) {
     setVisitors(String(n).padStart(6, '0'));
   }, []);
 
-  useEffect(() => {
-    if (theme !== 'modern' || !containerRef.current) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      tl.fromTo('[data-g="name"]',
-        { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 0.9 }
-      )
-      .fromTo('[data-g="role"]',
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.4 },
-        '-=0.5'
-      )
-      .fromTo('[data-g="tagline"]',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.5 },
-        '-=0.5'
-      )
-      .fromTo('[data-g="location"]',
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.45 },
-        '-=0.3'
-      )
-      .fromTo('[data-g="email"]',
-        { opacity: 0, x: -20 },
-        { opacity: 1, x: 0, duration: 0.4 },
-        '-=0.2'
-      )
-      .fromTo('[data-g="photo"]',
-        { opacity: 0, scale: 0.85 },
-        { opacity: 1, scale: 1, duration: 0.6 },
-        '-=0.1'
-      )
-      .fromTo('[data-g="social-label"]',
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.4 },
-        '-=0.1'
-      )
-      .fromTo('[data-g="social-link"]',
-        { opacity: 0, x: -16 },
-        { opacity: 1, x: 0, duration: 0.35, stagger: 0.1 },
-        '-=0.2'
-      )
-      .fromTo('[data-g="stack-label"]',
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.4 },
-        '-=0.1'
-      )
-      .fromTo('[data-g="stack-item"]',
-        { opacity: 0, x: -10 },
-        { opacity: 1, x: 0, duration: 0.3, stagger: 0.08 },
-        '-=0.2'
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [theme]);
 
   return (
-    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '2.5rem' }}>
+    <div className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '2.5rem' }}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -145,27 +85,32 @@ export default function Identity({ theme, t }: Props) {
 
         {!isRetro ? (
           <div data-g="photo" className="mt-5 w-[130px] h-[160px] overflow-hidden relative">
-            <img
+            <Image
               src="/Photo arnaud moderne.png"
               alt="Arnaud Duthoit"
-              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
+              fill
+              sizes="130px"
+              className={`object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
+              priority
             />
-            <img
+            <Image
               src="/Photo arnaud light.png"
               alt="Arnaud Duthoit"
-              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
+              fill
+              sizes="130px"
+              className={`object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
             />
           </div>
         ) : (
           <div className="mt-3 animate-float w-fit">
             <div style={{ border: '3px ridge #fff', padding: '3px', background: '#c0c0c0', display: 'inline-block' }}>
               <div style={{ border: '2px inset #808080', padding: '2px', background: '#c0c0c0' }}>
-                <img
+                <Image
                   src="/Photo arnaud retro.png"
                   alt="Arnaud Duthoit"
+                  width={140}
+                  height={160}
                   style={{
-                    width: '140px',
-                    height: '160px',
                     objectFit: 'cover',
                     objectPosition: 'top',
                     display: 'block',

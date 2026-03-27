@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
 import { Theme, ThemeClasses } from '@/lib/theme';
 import HackerLink from './HackerLink';
 
@@ -73,35 +71,9 @@ function ExpEntry({ item, t, isRetro }: { item: ExpItem; t: ThemeClasses; isRetr
 
 export default function Experience({ theme, t }: Props) {
   const isRetro = theme === 'retro';
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (theme !== 'modern' || !containerRef.current) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
-
-      tl.fromTo('[data-g="section-label"]',
-        { opacity: 0, x: -24 },
-        { opacity: 1, x: 0, duration: 0.5 }
-      )
-      .fromTo('[data-g="exp-block"]',
-        { opacity: 0, x: 30, rotateX: 8 },
-        { opacity: 1, x: 0, rotateX: 0, duration: 0.6, stagger: 0.15 },
-        '-=0.2'
-      )
-      .fromTo('[data-g="period-label"]',
-        { opacity: 0, x: -24 },
-        { opacity: 1, x: 0, duration: 0.5 },
-        '-=0.1'
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [theme]);
 
   return (
-    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '1.5rem' }}>
+    <div className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '1.5rem' }}>
 
       {/* ── BLOC 1 : En ce moment ── */}
       <div>
@@ -110,7 +82,7 @@ export default function Experience({ theme, t }: Props) {
           En ce moment
         </div>
         {current.map((item) => (
-          <div key={`current-${item.num}`} data-g="exp-block">
+          <div key={`current-${item.company}`} data-g="exp-current">
             <ExpEntry item={item} t={t} isRetro={isRetro} />
           </div>
         ))}
@@ -124,7 +96,7 @@ export default function Experience({ theme, t }: Props) {
           Avant
         </div>
         {past.map((item) => (
-          <div key={`past-${item.num}`} data-g="exp-block">
+          <div key={`past-${item.num}`} data-g="exp-past">
             <ExpEntry item={item} t={t} isRetro={isRetro} />
           </div>
         ))}

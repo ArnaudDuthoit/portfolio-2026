@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import gsap from 'gsap';
 import Loader from './Loader';
 import Identity from './Identity';
 import Experience from './Experience';
@@ -20,6 +21,8 @@ export default function Portfolio() {
   const [isGlitching, setGlitch] = useState(false);
   const [showMentions, setMentions] = useState(false);
   const glitchKey                = useRef(0);
+  const portfolioRef             = useRef<HTMLDivElement>(null);
+  const prevThemeRef             = useRef<Theme | null>(null);
 
   // Restaurer le thème sauvegardé + skip loader si déjà vu
   useEffect(() => {
@@ -33,6 +36,45 @@ export default function Portfolio() {
     setTheme(next);
     localStorage.setItem('portfolio-theme', next);
   };
+
+  // ── Timeline GSAP maître : haut→bas, colonne par colonne ──
+  useEffect(() => {
+    const prev = prevThemeRef.current;
+    prevThemeRef.current = theme;
+
+    if (theme !== 'modern' || !portfolioRef.current) return;
+    if (prev !== null && prev !== 'retro') return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      // Colonne 1 — Identité (t = 0)
+      tl.fromTo('[data-g="name"]',         { opacity: 0, y: 30  }, { opacity: 1, y: 0,        duration: 0.65 }, 0)
+        .fromTo('[data-g="role"]',         { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.3)
+        .fromTo('[data-g="tagline"]',      { opacity: 0, y: 15  }, { opacity: 1, y: 0,        duration: 0.35 }, 0.5)
+        .fromTo('[data-g="location"]',     { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.65)
+        .fromTo('[data-g="email"]',        { opacity: 0, x: -16 }, { opacity: 1, x: 0,        duration: 0.3  }, 0.8)
+        .fromTo('[data-g="photo"]',        { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.45 }, 0.9)
+        .fromTo('[data-g="social-label"]', { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.1)
+        .fromTo('[data-g="social-link"]',  { opacity: 0, x: -14 }, { opacity: 1, x: 0,        duration: 0.28, stagger: 0.09 }, 1.25)
+        .fromTo('[data-g="stack-label"]',  { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.5)
+        .fromTo('[data-g="stack-item"]',   { opacity: 0, x: -8  }, { opacity: 1, x: 0,        duration: 0.22, stagger: 0.07 }, 1.65)
+
+      // Colonne 2 — Expériences (t = 0.4)
+        .fromTo('[data-g="section-label"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 0.4)
+        .fromTo('[data-g="exp-current"]',   { opacity: 0, x: 24  }, { opacity: 1, x: 0, duration: 0.5  }, 0.65)
+        .fromTo('[data-g="period-label"]',  { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 1.05)
+        .fromTo('[data-g="exp-past"]',      { opacity: 0, x: 24  }, { opacity: 1, x: 0, duration: 0.4,  stagger: 0.12 }, 1.3)
+
+      // Colonne 3 — Projets (t = 0.8)
+        .fromTo('[data-g="projects-label"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 0.8)
+        .fromTo('[data-g="project-link"]',   { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.06 }, 1.05)
+        .fromTo('[data-g="wip-label"]',      { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3  }, 1.5)
+        .fromTo('[data-g="wip-item"]',       { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.2,  stagger: 0.07 }, 1.65);
+    }, portfolioRef);
+
+    return () => ctx.revert();
+  }, [theme]);
 
   const t       = themes[theme];
   const isRetro = theme === 'retro';
@@ -59,6 +101,7 @@ export default function Portfolio() {
       setLoaded(true);
     }} />}
     <div
+      ref={portfolioRef}
       className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-20 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[5vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
     >
@@ -104,6 +147,7 @@ export default function Portfolio() {
           <button
             onClick={handleColorScheme}
             aria-label={theme === 'modern' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+            aria-pressed={theme === 'light'}
             className={`relative flex items-center gap-1.5 px-2 py-1.5 border transition-all duration-300 ${
               theme === 'modern'
                 ? 'bg-[#0c0c1a] border-[#2d2b5a]'
@@ -173,6 +217,7 @@ export default function Portfolio() {
         <button
           onClick={handleRetroToggle}
           aria-label={isRetro ? 'Passer en mode moderne' : 'Passer en mode rétro'}
+          aria-pressed={isRetro}
           className={`relative flex items-center gap-1.5 px-2 py-1.5 border transition-all duration-300 ${
             isRetro
               ? 'bg-[#d4d0c8] border-[#808080] text-black'
@@ -250,7 +295,7 @@ export default function Portfolio() {
             {isRetro ? (
               <div className="bg-[#000080] text-white font-bold text-[0.75rem] px-2 py-0.5 mb-4 flex justify-between items-center">
                 <span>📄 Mentions légales</span>
-                <button onClick={() => setMentions(false)} className="text-white hover:text-yellow-300 text-xs font-black">✕</button>
+                <button onClick={() => setMentions(false)} aria-label="Fermer les mentions légales" className="text-white hover:text-yellow-300 text-xs font-black">✕</button>
               </div>
             ) : (
               <div className="flex justify-between items-center mb-5">
@@ -258,7 +303,7 @@ export default function Portfolio() {
                   <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 8 }}>//</span>
                   Mentions légales
                 </span>
-                <button onClick={() => setMentions(false)} className={`font-mono text-[0.7rem] hover:opacity-60 transition-opacity ${theme === 'light' ? 'text-[#666]' : 'text-[#555]'}`}>✕</button>
+                <button onClick={() => setMentions(false)} aria-label="Fermer les mentions légales" className={`font-mono text-[0.7rem] hover:opacity-60 transition-opacity ${theme === 'light' ? 'text-[#666]' : 'text-[#555]'}`}>✕</button>
               </div>
             )}
 
@@ -281,11 +326,11 @@ export default function Portfolio() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start lg:items-stretch flex-1 lg:overflow-hidden">
-        <div className="lg:overflow-y-auto lg:h-full"><Identity  theme={theme} t={t} /></div>
-        <div className="lg:overflow-y-auto lg:h-full"><Experience theme={theme} t={t} /></div>
-        <div className="md:col-span-2 lg:col-span-1 lg:overflow-y-auto lg:h-full"><Projects  theme={theme} t={t} /></div>
-      </div>
+      <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start lg:items-stretch flex-1 lg:overflow-hidden">
+        <section aria-label="Identité" className="lg:overflow-y-auto lg:h-full"><Identity  theme={theme} t={t} /></section>
+        <section aria-label="Expériences" className="lg:overflow-y-auto lg:h-full"><Experience theme={theme} t={t} /></section>
+        <section aria-label="Projets" className="md:col-span-2 lg:col-span-1 lg:overflow-y-auto lg:h-full"><Projects  theme={theme} t={t} /></section>
+      </main>
     </div>
     </>
   );
