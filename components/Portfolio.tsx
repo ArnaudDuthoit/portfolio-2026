@@ -44,12 +44,18 @@ export default function Portfolio() {
     const prev = prevThemeRef.current;
     prevThemeRef.current = theme;
 
-    if (theme !== 'modern' || !portfolioRef.current || !loaded) return;
-    if (animatedRef.current && prev !== 'retro') return;
-
-    animatedRef.current = true;
+    if (theme !== 'modern' || !portfolioRef.current) return;
 
     const ctx = gsap.context(() => {
+      // Loader en cours : masquer les éléments immédiatement (avant paint)
+      if (!loaded) {
+        gsap.set('[data-g]', { opacity: 0 });
+        return;
+      }
+
+      if (animatedRef.current && prev !== 'retro') return;
+      animatedRef.current = true;
+
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       // Colonne 1 — Identité (t = 0)
