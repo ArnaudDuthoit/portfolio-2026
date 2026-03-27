@@ -92,6 +92,7 @@ export default function Identity({ theme, t }: Props) {
               height={160}
               className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
               priority
+              fetchPriority="high"
             />
             <Image
               src="/Photo arnaud light.png"
