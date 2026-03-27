@@ -106,30 +106,30 @@ export default function Portfolio() {
             aria-label={theme === 'modern' ? 'Passer en mode clair' : 'Passer en mode sombre'}
             className={`relative flex items-center gap-1.5 px-2 py-1.5 border transition-all duration-300 ${
               theme === 'modern'
-                ? 'bg-[#111] border-[#222]'
-                : 'bg-white border-[#ddd]'
+                ? 'bg-[#0c0c1a] border-[#2d2b5a]'
+                : 'bg-[#fffdf5] border-[#fcd34d]'
             }`}
           >
             {/* Icône lune */}
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
-              className={`transition-all duration-300 ${theme === 'light' ? 'text-[#bbb]' : 'text-[#555]'}`}>
+              className={`transition-all duration-300 ${theme === 'light' ? 'text-[#d1d5db]' : 'text-[#818cf8]'}`}>
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
 
             {/* Track + pill */}
             <div className={`relative w-8 h-4 rounded-full transition-colors duration-300 ${
-              theme === 'light' ? 'bg-[#141414]' : 'bg-[#333]'
+              theme === 'light' ? 'bg-[#fbbf24]' : 'bg-[#312e81]'
             }`}>
               <div className={`absolute top-0.5 w-3 h-3 rounded-full transition-all duration-300 ${
                 theme === 'light'
                   ? 'translate-x-[18px] bg-white'
-                  : 'translate-x-0.5 bg-[#666]'
+                  : 'translate-x-0.5 bg-[#818cf8]'
               }`} />
             </div>
 
             {/* Icône soleil */}
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
-              className={`transition-all duration-300 ${theme === 'light' ? 'text-[#141414]' : 'text-[#333]'}`}>
+              className={`transition-all duration-300 ${theme === 'light' ? 'text-[#f59e0b]' : 'text-[#2a2a2a]'}`}>
               <circle cx="12" cy="12" r="4"/>
               <line x1="12" y1="2"  x2="12" y2="5"/>
               <line x1="12" y1="19" x2="12" y2="22"/>
@@ -177,15 +177,15 @@ export default function Portfolio() {
             isRetro
               ? 'bg-[#d4d0c8] border-[#808080] text-black'
               : theme === 'light'
-                ? 'bg-white border-[#ddd]'
-                : 'bg-[#111] border-[#222]'
+                ? 'bg-white border-[#86efac]'
+                : 'bg-[#060e06] border-[#14532d]'
           }`}
           style={isRetro ? { border: '2px outset #fff' } : {}}
         >
           {/* Icône moderne — terminal >_ */}
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
             className={`transition-all duration-300 ${
-              isRetro ? 'text-[#808080]' : theme === 'light' ? 'text-[#141414]' : 'text-[#e8e8e8]'
+              isRetro ? 'text-[#808080]' : theme === 'light' ? 'text-[#16a34a]' : 'text-[#4ade80]'
             }`}>
             <polyline points="4 17 10 11 4 5"/>
             <line x1="12" y1="19" x2="20" y2="19"/>
@@ -193,21 +193,21 @@ export default function Portfolio() {
 
           {/* Track + pill */}
           <div className={`relative w-8 h-4 rounded-full transition-colors duration-300 ${
-            isRetro ? 'bg-[#000080]' : theme === 'light' ? 'bg-[#141414]' : 'bg-[#333]'
+            isRetro ? 'bg-[#000080]' : theme === 'light' ? 'bg-[#16a34a]' : 'bg-[#14532d]'
           }`}>
             <div className={`absolute top-0.5 w-3 h-3 rounded-full transition-all duration-300 ${
               isRetro
                 ? 'translate-x-[18px] bg-[#ffff00]'
                 : theme === 'light'
-                  ? 'translate-x-0.5 bg-[#bbb]'
-                  : 'translate-x-0.5 bg-[#666]'
+                  ? 'translate-x-0.5 bg-white'
+                  : 'translate-x-0.5 bg-[#4ade80]'
             }`} />
           </div>
 
           {/* Icône rétro — floppy disk */}
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
             className={`transition-all duration-300 ${
-              isRetro ? 'text-[#000080]' : theme === 'light' ? 'text-[#bbb]' : 'text-[#444]'
+              isRetro ? 'text-[#000080]' : theme === 'light' ? 'text-[#d1d5db]' : 'text-[#1a2a1a]'
             }`}>
             <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
             <polyline points="17 21 17 13 7 13 7 21"/>
