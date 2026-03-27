@@ -58,7 +58,7 @@ export default function Portfolio() {
       setLoaded(true);
     }} />}
     <div
-      className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-20 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[8vh] lg:pb-[8vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
+      className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-20 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[5vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
     >
       {/* ── Glitch overlay ── */}

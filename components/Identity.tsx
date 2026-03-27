@@ -93,7 +93,7 @@ export default function Identity({ theme, t }: Props) {
   }, [theme]);
 
   return (
-    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '3rem' : '5rem' }}>
+    <div ref={containerRef} className="flex flex-col" style={{ gap: isRetro ? '3rem' : '2.5rem' }}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -125,7 +125,7 @@ export default function Identity({ theme, t }: Props) {
 
         <div data-g="location" className={t.location}>Aulnoyes Aymeries / Hauts De France</div>
 
-        <div data-g="email" className="mt-6">
+        <div data-g="email" className="mt-4">
           <HackerLink
             href="mailto:contact@arnaudduthoit.fr"
             label="contact@arnaudduthoit.fr"
@@ -141,7 +141,7 @@ export default function Identity({ theme, t }: Props) {
         )}
 
         {!isRetro ? (
-          <div data-g="photo" className="mt-10 w-[160px] h-[200px] overflow-hidden">
+          <div data-g="photo" className="mt-5 w-[130px] h-[160px] overflow-hidden">
             <img
               src="/Photo arnaud moderne.png"
               alt="Arnaud Duthoit"
@@ -203,9 +203,9 @@ export default function Identity({ theme, t }: Props) {
             { label: 'CMS',   items: ['WordPress', 'Elementor'] },
             { label: 'Back',  items: ['PHP', 'Node.js', 'Symfony'] },
             { label: 'Front', items: ['JS', 'Next.js', 'GSAP'] },
-            { label: 'IA',    items: ['Claude', 'Codex', 'Gemini', 'Antigravity'] },
+            { label: 'IA',    items: ['Claude', 'Codex', 'Gemini'] },
           ].map(({ label, items }) => (
-            <div key={label} data-g="stack-item" className="flex items-baseline gap-3 mb-3">
+            <div key={label} data-g="stack-item" className="flex items-baseline gap-3 mb-1.5">
               <span style={{
                 fontFamily: 'monospace',
                 fontSize: '0.58rem',
