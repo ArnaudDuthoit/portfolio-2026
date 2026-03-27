@@ -73,7 +73,7 @@ export default function Projects({ theme, t }: Props) {
             {!isRetro ? (
               <span
                 className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0 animate-pulse"
-                style={{ background: theme === 'light' ? '#aaa' : '#4ade80' }}
+                style={{ background: theme === 'light' ? '#888' : '#4ade80' }}
               />
             ) : (
               <span className="font-mono text-[0.65rem] text-[#000080] animate-blink flex-shrink-0">▶</span>
@@ -82,7 +82,7 @@ export default function Projects({ theme, t }: Props) {
               font-mono
               ${isRetro
                 ? 'text-[0.75rem] text-black'
-                : `text-[0.8rem] ${theme === 'light' ? 'text-[#888]' : 'text-[#666]'}`
+                : `text-[0.8rem] ${theme === 'light' ? 'text-[#666]' : 'text-[#888]'}`
               }
             `}>
               {name}
