@@ -8,13 +8,14 @@ interface Props {
   label: string;
   className?: string;
   href?: string;
+  target?: string;
   prefix?: React.ReactNode;
   active?: boolean;
   style?: React.CSSProperties;
   'data-g'?: string;
 }
 
-export default function HackerLink({ label, className, href, prefix, active = true, style, 'data-g': dataG }: Props) {
+export default function HackerLink({ label, className, href, target, prefix, active = true, style, 'data-g': dataG }: Props) {
   const [display, setDisplay] = useState(label);
   const rafRef = useRef(0);
   const iter = useRef(0);
@@ -53,7 +54,7 @@ export default function HackerLink({ label, className, href, prefix, active = tr
   const sharedProps = { className, style, 'data-g': dataG, 'data-cursor-hover': active ? '' : undefined, ...handlers };
 
   if (href) {
-    return <a href={href} {...sharedProps}>{prefix}{display}</a>;
+    return <a href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} {...sharedProps}>{prefix}{display}</a>;
   }
 
   return <div {...sharedProps}>{prefix}{display}</div>;
