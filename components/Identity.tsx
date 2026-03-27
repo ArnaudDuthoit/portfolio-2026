@@ -238,7 +238,7 @@ export default function Identity({ theme, t }: Props) {
                 fontSize: '0.58rem',
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
-                color: theme === 'light' ? '#bbb' : '#444',
+                color: theme === 'light' ? '#666' : '#888',
                 minWidth: '32px',
               }}>
                 {label}

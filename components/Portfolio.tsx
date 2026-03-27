@@ -90,8 +90,8 @@ export default function Portfolio() {
               transition-all duration-200
               font-mono text-[0.6rem] tracking-[0.06em] px-2 py-1 border
               ${theme === 'light'
-                ? 'text-[#999] border-[#e0e0dc] bg-[#f5f5f0]'
-                : 'text-[#555] border-[#222] bg-[#111]'
+                ? 'text-[#555] border-[#e0e0dc] bg-[#f5f5f0]'
+                : 'text-[#888] border-[#222] bg-[#111]'
               }
             `}>
               Tes yeux, ton choix.
@@ -155,8 +155,8 @@ export default function Portfolio() {
               ? 'font-retro-body text-[0.75rem] text-[#000080] bg-[#ffffc0] border-2 border-[#000080] px-2 py-1'
               : `font-mono text-[0.6rem] tracking-[0.06em] px-2 py-1 border ${
                   theme === 'light'
-                    ? 'text-[#999] border-[#e0e0dc] bg-[#f5f5f0]'
-                    : 'text-[#555] border-[#222] bg-[#111]'
+                    ? 'text-[#555] border-[#e0e0dc] bg-[#f5f5f0]'
+                    : 'text-[#888] border-[#222] bg-[#111]'
                 }`
             }
           `}>
