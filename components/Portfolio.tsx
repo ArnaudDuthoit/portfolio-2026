@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import Loader from './Loader';
 import Identity from './Identity';
@@ -39,7 +39,8 @@ export default function Portfolio() {
   };
 
   // ── Timeline GSAP maître : haut→bas, colonne par colonne ──
-  useEffect(() => {
+  // useLayoutEffect : s'exécute avant le paint → pas de flash entre loader et animation
+  useLayoutEffect(() => {
     const prev = prevThemeRef.current;
     prevThemeRef.current = theme;
 
