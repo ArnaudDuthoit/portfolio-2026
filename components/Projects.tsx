@@ -114,7 +114,7 @@ export default function Projects({ theme, t }: Props) {
                 </span>
               </div>
               <Image
-                src={project.preview}
+                src={project.preview!}
                 alt={`Aperçu ${project.name}`}
                 width={W}
                 height={H}
