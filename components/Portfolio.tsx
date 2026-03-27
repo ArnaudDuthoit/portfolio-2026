@@ -278,7 +278,7 @@ export default function Portfolio() {
       <button
         onClick={() => setMentions(true)}
         className={`fixed bottom-6 left-6 z-50 font-mono text-[0.55rem] tracking-[0.08em] uppercase transition-colors duration-200 ${
-          isRetro ? 'text-[#000080] hover:text-[#00006a]' : theme === 'light' ? 'text-[#666] hover:text-[#333]' : 'text-[#777] hover:text-[#aaa]'
+          isRetro ? 'text-[#000080] hover:text-[#00006a]' : theme === 'light' ? 'text-[#666] hover:text-[#333]' : 'text-[#888] hover:text-[#bbb]'
         }`}
       >
         mentions légales
