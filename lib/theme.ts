@@ -3,6 +3,7 @@ export type Theme = 'modern' | 'light' | 'retro';
 export interface ThemeClasses {
   wrapper: string;
   name: string;
+  role: string;
   tagline: string;
   location: string;
   emailLink: string;
@@ -15,6 +16,7 @@ export interface ThemeClasses {
   expBlock: string;
   periodLabel: string;
   projectLink: string;
+  projectsNote: string;
   socialLabel: string;
   socialLink: string;
   divider: string;
@@ -25,6 +27,7 @@ export const themes: Record<Theme, ThemeClasses> = {
   modern: {
     wrapper:      'theme-modern bg-[#080808] text-[#e8e8e8]',
     name:         'font-mono text-[2rem] sm:text-[2.8rem] font-bold tracking-[-0.03em] text-white',
+    role:         'font-mono text-[0.68rem] tracking-[0.1em] text-[#4ade80] uppercase mt-2',
     tagline:      'font-mono text-[0.8rem] text-[#b0b0b0] mt-6 sm:mt-8 italic',
     location:     'font-mono text-[0.75rem] text-[#aaa] mt-8 sm:mt-12',
     emailLink:    'font-mono text-[#ccc] text-[0.75rem] underline underline-offset-[3px] hover:text-white',
@@ -37,6 +40,7 @@ export const themes: Record<Theme, ThemeClasses> = {
     expBlock:     'mb-8',
     periodLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#888] uppercase mb-12 block',
     projectLink:  'font-mono flex items-center gap-2 text-[0.75rem] text-[#bbb] underline underline-offset-[3px] mb-8 cursor-pointer transition-colors duration-200 hover:text-white',
+    projectsNote: 'font-mono text-[0.6rem] text-[#444] italic -mt-8 mb-10 block',
     socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#888] uppercase mb-8 block',
     socialLink:   'font-mono flex items-center gap-2 text-[0.75rem] text-[#bbb] underline underline-offset-[3px] mb-6 cursor-pointer transition-colors duration-200 hover:text-white',
     divider:      'border-0 border-t border-[#1a1a1a] my-14',
@@ -46,6 +50,7 @@ export const themes: Record<Theme, ThemeClasses> = {
   light: {
     wrapper:      'theme-light bg-[#f5f5f0] text-[#141414]',
     name:         'font-mono text-[2rem] sm:text-[2.8rem] font-bold tracking-[-0.03em] text-[#0a0a0a]',
+    role:         'font-mono text-[0.68rem] tracking-[0.1em] text-[#888] uppercase mt-2',
     tagline:      'font-mono text-[0.8rem] text-[#666] mt-6 sm:mt-8 italic',
     location:     'font-mono text-[0.75rem] text-[#777] mt-8 sm:mt-12',
     emailLink:    'font-mono text-[#444] text-[0.75rem] underline underline-offset-[3px] hover:text-black',
@@ -58,6 +63,7 @@ export const themes: Record<Theme, ThemeClasses> = {
     expBlock:     'mb-8',
     periodLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#888] uppercase mb-12 block',
     projectLink:  'font-mono flex items-center gap-2 text-[0.75rem] text-[#444] underline underline-offset-[3px] mb-8 cursor-pointer transition-colors duration-200 hover:text-black',
+    projectsNote: 'font-mono text-[0.6rem] text-[#aaa] italic -mt-8 mb-10 block',
     socialLabel:  'font-mono text-[0.65rem] tracking-[0.12em] text-[#888] uppercase mb-8 block',
     socialLink:   'font-mono flex items-center gap-2 text-[0.75rem] text-[#444] underline underline-offset-[3px] mb-6 cursor-pointer transition-colors duration-200 hover:text-black',
     divider:      'border-0 border-t border-[#e0e0dc] my-14',
@@ -67,6 +73,7 @@ export const themes: Record<Theme, ThemeClasses> = {
   retro: {
     wrapper:      'bg-[#c0c0c0] text-black',
     name:         'text-[1.8rem] sm:text-[2.2rem] font-black text-[#000080]',
+    role:         '',
     tagline:      'font-retro-body text-[0.85rem] text-[#800000] mt-2.5 italic',
     location:     'font-retro-body text-[0.8rem] text-[#000080] mt-5',
     emailLink:    'text-[#0000ee] text-[0.8rem] underline hover:text-[#800080]',
@@ -79,6 +86,7 @@ export const themes: Record<Theme, ThemeClasses> = {
     expBlock:     'mb-8 bg-[#d4d0c8] p-3',
     periodLabel:  'font-sans font-bold text-[0.75rem] text-white bg-[#800000] px-1.5 py-0.5 inline-block mb-4 mt-4',
     projectLink:  'font-sans flex items-center gap-1.5 text-[0.8rem] text-[#0000ee] underline mb-3 cursor-pointer hover:text-[#800080]',
+    projectsNote: '',
     socialLabel:  'font-sans font-bold text-[0.75rem] text-white bg-[#000080] px-2 py-0.5 inline-block mb-4 uppercase',
     socialLink:   'font-sans flex items-center gap-1.5 text-[0.8rem] text-[#0000ee] underline mb-2.5 cursor-pointer hover:text-[#800080]',
     divider:      'border-0 border-t-2 border-[#808080] my-6',

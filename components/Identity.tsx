@@ -42,6 +42,11 @@ export default function Identity({ theme, t }: Props) {
         { opacity: 0, y: 50 },
         { opacity: 1, y: 0, duration: 0.9 }
       )
+      .fromTo('[data-g="role"]',
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.4 },
+        '-=0.5'
+      )
       .fromTo('[data-g="tagline"]',
         { opacity: 0, y: 20 },
         { opacity: 1, y: 0, duration: 0.5 },
@@ -71,6 +76,16 @@ export default function Identity({ theme, t }: Props) {
         { opacity: 0, x: -16 },
         { opacity: 1, x: 0, duration: 0.35, stagger: 0.1 },
         '-=0.2'
+      )
+      .fromTo('[data-g="stack-label"]',
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.4 },
+        '-=0.1'
+      )
+      .fromTo('[data-g="stack-item"]',
+        { opacity: 0, x: -10 },
+        { opacity: 1, x: 0, duration: 0.3, stagger: 0.08 },
+        '-=0.2'
       );
     }, containerRef);
 
@@ -97,6 +112,7 @@ export default function Identity({ theme, t }: Props) {
           {isRetro && <span className="animate-blink text-yellow-400"> ★</span>}
         </div>
 
+        {!isRetro && <div data-g="role" className={t.role}>Développeur Web</div>}
         {!isRetro && <div data-g="tagline" className={t.tagline}>nerd. running. passionné.</div>}
 
         {isRetro && (
@@ -175,6 +191,41 @@ export default function Identity({ theme, t }: Props) {
           />
         ))}
       </div>
+
+      {/* ── BLOC 3 : Stack ── */}
+      {!isRetro && (
+        <div>
+          <div data-g="stack-label" className={t.socialLabel}>
+            <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
+            Stack
+          </div>
+          {[
+            { label: 'CMS',  items: ['WordPress', 'Elementor'] },
+            { label: 'Code', items: ['PHP', 'CSS', 'JS'] },
+            { label: 'IA',   items: ['Claude', 'Codex', 'Gemini', 'Antigravity'] },
+          ].map(({ label, items }) => (
+            <div key={label} data-g="stack-item" className="flex items-baseline gap-3 mb-3">
+              <span style={{
+                fontFamily: 'monospace',
+                fontSize: '0.58rem',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: theme === 'light' ? '#bbb' : '#444',
+                minWidth: '32px',
+              }}>
+                {label}
+              </span>
+              <span style={{
+                fontFamily: 'monospace',
+                fontSize: '0.72rem',
+                color: theme === 'light' ? '#555' : '#b0b0b0',
+              }}>
+                {items.join(' · ')}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
 
     </div>
   );
