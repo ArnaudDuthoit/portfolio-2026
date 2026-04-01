@@ -21,9 +21,11 @@ export default function Projects({ theme, t }: Props) {
   const isRetro = theme === 'retro';
   const [hovered, setHovered] = useState<number | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isPointer, setIsPointer] = useState(false);
 
-  // Track mouse globally
+  // Track mouse globally + detect real pointer device
   useEffect(() => {
+    setIsPointer(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
     const onMove = (e: MouseEvent) => setMousePos({ x: e.clientX, y: e.clientY });
     window.addEventListener('mousemove', onMove);
     return () => window.removeEventListener('mousemove', onMove);
@@ -32,7 +34,7 @@ export default function Projects({ theme, t }: Props) {
 
   return (
     <div
-      onMouseLeave={() => !isRetro && setHovered(null)}
+      onMouseLeave={() => !isRetro && isPointer && setHovered(null)}
     >
       <div data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
         {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
@@ -41,7 +43,7 @@ export default function Projects({ theme, t }: Props) {
       {t.projectsNote && <span data-g="projects-note" className={t.projectsNote}>travaux choisis — pas tous.</span>}
 
       {projects.map(({ name, url }, i) => (
-        <div key={name} onMouseEnter={() => !isRetro && setHovered(i)}>
+        <div key={name} onMouseEnter={() => !isRetro && isPointer && setHovered(i)}>
           <HackerLink
             label={name}
             href={url}
@@ -92,7 +94,7 @@ export default function Projects({ theme, t }: Props) {
       </div>
 
       {/* Hover preview — modern mode only, projets avec preview uniquement */}
-      {!isRetro && hovered !== null && projects[hovered]?.preview && (() => {
+      {!isRetro && isPointer && hovered !== null && projects[hovered]?.preview && (() => {
         const W = 320, H = 200;
         const rawLeft = mousePos.x - W - 28;
         const left = rawLeft < 8 ? mousePos.x + 28 : rawLeft;
