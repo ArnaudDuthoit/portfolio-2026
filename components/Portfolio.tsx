@@ -95,6 +95,31 @@ export default function Portfolio() {
     return () => ctx.revert();
   }, [theme, loaded]);
 
+  // ── Glow background : radial gradient vert qui suit le curseur (dark seulement) ──
+  useEffect(() => {
+    const el = portfolioRef.current;
+    if (!el || !isMouseRef.current) return;
+
+    if (theme !== 'modern') {
+      el.style.backgroundImage = '';
+      return;
+    }
+
+    const onMove = (e: MouseEvent) => {
+      el.style.backgroundImage =
+        `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(74,222,128,0.05), transparent 80%)`;
+    };
+    const onLeave = () => { el.style.backgroundImage = ''; };
+
+    window.addEventListener('mousemove', onMove);
+    document.documentElement.addEventListener('mouseleave', onLeave);
+    return () => {
+      el.style.backgroundImage = '';
+      window.removeEventListener('mousemove', onMove);
+      document.documentElement.removeEventListener('mouseleave', onLeave);
+    };
+  }, [theme]);
+
   const t       = themes[theme];
   const isRetro = theme === 'retro';
   const isModern = theme === 'modern' || theme === 'light';
