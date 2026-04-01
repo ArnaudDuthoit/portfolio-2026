@@ -173,13 +173,13 @@
 
 @keyframes click-flash {
   0%,100%  { opacity: 0;    }
-  4%       { opacity: 0.55; }
+  4%       { opacity: 0.18; }
   8%       { opacity: 0;    }
-  14%      { opacity: 0.35; }
+  14%      { opacity: 0.12; }
   20%      { opacity: 0;    }
-  28%      { opacity: 0.20; }
+  28%      { opacity: 0.08; }
   36%      { opacity: 0;    }
-  45%      { opacity: 0.10; }
+  45%      { opacity: 0.04; }
   55%      { opacity: 0;    }
 }
 
