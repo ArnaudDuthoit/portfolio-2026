@@ -18,9 +18,11 @@ const retroCursor =
 export default function Portfolio() {
   const [loaded,      setLoaded]  = useState(false);
   const [theme, setTheme]        = useState<Theme>('modern');
-  const [isGlitching, setGlitch] = useState(false);
-  const [showMentions, setMentions] = useState(false);
-  const glitchKey                = useRef(0);
+  const [isGlitching,    setGlitch]       = useState(false);
+  const [isClickGlitch,  setClickGlitch]  = useState(false);
+  const [showMentions,   setMentions]     = useState(false);
+  const glitchKey       = useRef(0);
+  const clickGlitchKey  = useRef(0);
   const portfolioRef             = useRef<HTMLDivElement>(null);
   const prevThemeRef             = useRef<Theme | null>(null);
   const animatedRef              = useRef(false);
@@ -133,6 +135,14 @@ export default function Portfolio() {
     setTimeout(() => setGlitch(false), 750);
   };
 
+  // Click glitch — destruction effect (dark mode only)
+  const handleClickGlitch = () => {
+    if (theme !== 'modern' || isGlitching) return;
+    clickGlitchKey.current += 1;
+    setClickGlitch(true);
+    setTimeout(() => setClickGlitch(false), 450);
+  };
+
   // Dark ↔ Light : smooth transition, no glitch
   const handleColorScheme = () => {
     applyTheme(theme === 'modern' ? 'light' : 'modern');
@@ -146,15 +156,25 @@ export default function Portfolio() {
     }} />}
     <div
       ref={portfolioRef}
-      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[3vh] ${!isRetro ? 'lg:h-screen lg:overflow-hidden' : ''} ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
+      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[3vh] ${!isRetro ? 'lg:h-screen lg:overflow-hidden' : ''} ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''} ${isClickGlitch ? 'click-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
+      onClick={handleClickGlitch}
     >
-      {/* ── Glitch overlay ── */}
+      {/* ── Glitch overlay (theme switch) ── */}
       {isGlitching && (
         <div key={glitchKey.current} className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
           <div className="switch-layer-r absolute inset-0" style={{ background: '#ff0033', mixBlendMode: 'screen' }} />
           <div className="switch-layer-c absolute inset-0" style={{ background: '#00ffee', mixBlendMode: 'screen' }} />
           <div className="switch-flash absolute inset-0 bg-white" />
+        </div>
+      )}
+
+      {/* ── Click glitch overlay (dark mode) ── */}
+      {isClickGlitch && (
+        <div key={clickGlitchKey.current} className="fixed inset-0 z-[49] pointer-events-none overflow-hidden">
+          <div className="click-layer-r absolute inset-0" style={{ background: '#ff0033', mixBlendMode: 'screen' }} />
+          <div className="click-layer-c absolute inset-0" style={{ background: '#00ffee', mixBlendMode: 'screen' }} />
+          <div className="click-flash absolute inset-0 bg-white" />
         </div>
       )}
 
