@@ -20,6 +20,7 @@ export default function Portfolio() {
   const [theme, setTheme]        = useState<Theme>('modern');
   const [isGlitching,    setGlitch]       = useState(false);
   const [isClickGlitch,  setClickGlitch]  = useState(false);
+  const [clickPos,       setClickPos]     = useState<{ x: number; y: number } | null>(null);
   const [showMentions,   setMentions]     = useState(false);
   const glitchKey       = useRef(0);
   const clickGlitchKey  = useRef(0);
@@ -136,9 +137,10 @@ export default function Portfolio() {
   };
 
   // Click glitch — destruction effect (dark mode only)
-  const handleClickGlitch = () => {
+  const handleClickGlitch = (e: React.MouseEvent) => {
     if (theme !== 'modern' || isGlitching) return;
     clickGlitchKey.current += 1;
+    setClickPos({ x: e.clientX, y: e.clientY });
     setClickGlitch(true);
     setTimeout(() => setClickGlitch(false), 450);
   };
@@ -169,14 +171,21 @@ export default function Portfolio() {
         </div>
       )}
 
-      {/* ── Click glitch overlay (dark mode) ── */}
-      {isClickGlitch && (
-        <div key={clickGlitchKey.current} className="fixed inset-0 z-[49] pointer-events-none overflow-hidden">
-          <div className="click-layer-r absolute inset-0" style={{ background: '#ff0033', mixBlendMode: 'screen' }} />
-          <div className="click-layer-c absolute inset-0" style={{ background: '#00ffee', mixBlendMode: 'screen' }} />
-          <div className="click-flash absolute inset-0 bg-white" />
-        </div>
-      )}
+      {/* ── Click glitch overlay (dark mode) — zone locale autour du clic ── */}
+      {isClickGlitch && clickPos && (() => {
+        const S = 500;
+        return (
+          <div
+            key={clickGlitchKey.current}
+            className="fixed z-[49] pointer-events-none overflow-hidden"
+            style={{ left: clickPos.x - S / 2, top: clickPos.y - S / 2, width: S, height: S }}
+          >
+            <div className="click-layer-r absolute inset-0" style={{ background: '#ff0033', mixBlendMode: 'screen' }} />
+            <div className="click-layer-c absolute inset-0" style={{ background: '#00ffee', mixBlendMode: 'screen' }} />
+            <div className="click-flash absolute inset-0 bg-white" />
+          </div>
+        );
+      })()}
 
       {/* ── Custom cursor (modern & light only) ── */}
       <CursorFollower theme={theme} />
