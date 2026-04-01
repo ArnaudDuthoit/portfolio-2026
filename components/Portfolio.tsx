@@ -121,7 +121,7 @@ export default function Portfolio() {
     }} />}
     <div
       ref={portfolioRef}
-      className={`relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[3vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
+      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[3vh] ${!isRetro ? 'lg:h-screen lg:overflow-hidden' : ''} ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
     >
       {/* ── Glitch overlay ── */}
@@ -335,10 +335,10 @@ export default function Portfolio() {
         </div>
       )}
 
-      <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start lg:items-stretch flex-1 lg:overflow-hidden">
-        <section aria-label="Identité" className="lg:overflow-y-auto lg:h-full"><Identity  theme={theme} t={t} /></section>
-        <section aria-label="Expériences" className="lg:overflow-y-auto lg:h-full"><Experience theme={theme} t={t} /></section>
-        <section aria-label="Projets" className="md:col-span-2 lg:col-span-1 lg:overflow-y-auto lg:h-full"><Projects  theme={theme} t={t} /></section>
+      <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'lg:items-stretch flex-1 lg:overflow-hidden' : ''}`}>
+        <section aria-label="Identité"    className={!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}><Identity  theme={theme} t={t} /></section>
+        <section aria-label="Expériences" className={!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}><Experience theme={theme} t={t} /></section>
+        <section aria-label="Projets"     className={`md:col-span-2 lg:col-span-1 ${!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}`}><Projects  theme={theme} t={t} /></section>
       </main>
 
       {/* ── Mentions légales — bas de page ── */}
