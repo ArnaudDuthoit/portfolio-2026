@@ -98,7 +98,7 @@ export default function Portfolio() {
   // ── Glow background : radial gradient vert qui suit le curseur (dark seulement) ──
   useEffect(() => {
     const el = portfolioRef.current;
-    if (!el || !isMouseRef.current) return;
+    if (!el) return;
 
     if (theme !== 'modern') {
       el.style.backgroundImage = '';
@@ -107,7 +107,7 @@ export default function Portfolio() {
 
     const onMove = (e: MouseEvent) => {
       el.style.backgroundImage =
-        `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(74,222,128,0.05), transparent 80%)`;
+        `radial-gradient(700px circle at ${e.clientX}px ${e.clientY}px, rgba(74,222,128,0.10), transparent 80%)`;
     };
     const onLeave = () => { el.style.backgroundImage = ''; };
 
