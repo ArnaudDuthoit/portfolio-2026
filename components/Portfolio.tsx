@@ -107,7 +107,7 @@ export default function Portfolio() {
 
     const onMove = (e: MouseEvent) => {
       el.style.backgroundImage =
-        `radial-gradient(700px circle at ${e.clientX}px ${e.clientY}px, rgba(74,222,128,0.10), transparent 80%)`;
+        `radial-gradient(400px circle at ${e.clientX}px ${e.clientY}px, rgba(74,222,128,0.18), transparent 80%)`;
     };
     const onLeave = () => { el.style.backgroundImage = ''; };
 
