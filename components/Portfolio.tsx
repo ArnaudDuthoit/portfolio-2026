@@ -173,7 +173,7 @@ export default function Portfolio() {
 
       {/* ── Click glitch overlay (dark mode) — zone locale autour du clic ── */}
       {isClickGlitch && clickPos && (() => {
-        const S = 500;
+        const S = 280;
         return (
           <div
             key={clickGlitchKey.current}
