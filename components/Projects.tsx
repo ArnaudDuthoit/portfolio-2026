@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Theme, ThemeClasses } from '@/lib/theme';
-import { projects, wipProjects } from '@/lib/projects';
+import { projects, wipProjects, type Project } from '@/lib/projects';
 import HackerLink from './HackerLink';
 
 const ExternalIcon = () => (
@@ -19,7 +19,7 @@ interface Props {
 
 export default function Projects({ theme, t }: Props) {
   const isRetro = theme === 'retro';
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [hovered, setHovered] = useState<Project | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isPointer, setIsPointer] = useState(false);
 
@@ -42,21 +42,39 @@ export default function Projects({ theme, t }: Props) {
       </div>
       {t.projectsNote && <span data-g="projects-note" className={t.projectsNote}>travaux choisis — pas tous.</span>}
 
-      {projects.map(({ name, url }, i) => (
-        <div key={name} onMouseEnter={() => !isRetro && isPointer && setHovered(i)}>
-          <HackerLink
-            label={name}
-            href={url}
-            target="_blank"
-            data-g="project-link"
-            className={t.projectLink}
-            prefix={<ExternalIcon />}
-            active={!isRetro}
-          />
-        </div>
-      ))}
+      <div className="lg:columns-2 lg:gap-x-[4vw]">
+      {projects.map((project) => {
+        const items = project.also ? [project, project.also] : [project];
+        return (
+          <div key={project.name} data-g="project-link" className={`${t.projectRow} break-inside-avoid`}>
+            <div className="flex flex-wrap items-baseline gap-x-3">
+              {items.map((item, j) => (
+                <span key={item.name} className="contents">
+                  {j > 0 && (
+                    <span aria-hidden className={`font-mono text-[0.75rem] ${isRetro ? 'text-[#800000]' : theme === 'light' ? 'text-[#999]' : 'text-[#555]'}`}>/</span>
+                  )}
+                  <span onMouseEnter={() => !isRetro && isPointer && setHovered(item)}>
+                    <HackerLink
+                      label={item.name}
+                      href={item.url}
+                      target="_blank"
+                      className={t.projectLink}
+                      prefix={<ExternalIcon />}
+                      active={!isRetro}
+                    />
+                  </span>
+                </span>
+              ))}
+            </div>
+            {project.desc && <div className={t.projectDesc}>{project.desc}</div>}
+          </div>
+        );
+      })}
 
-      {/* ── En cours ── */}
+      </div>
+
+      {/* ── En cours (masqué si vide) ── */}
+      {wipProjects.length > 0 && (
       <div className={isRetro ? 'mt-3' : 'mt-6'}>
         <div data-g="wip-label" className={`${t.socialLabel} ${isRetro ? 'animate-flash' : ''}`}>
           {!isRetro && (
@@ -92,14 +110,15 @@ export default function Projects({ theme, t }: Props) {
           </div>
         ))}
       </div>
+      )}
 
       {/* Hover preview — modern mode only, projets avec preview uniquement */}
-      {!isRetro && isPointer && hovered !== null && projects[hovered]?.preview && (() => {
+      {!isRetro && isPointer && hovered?.preview && (() => {
         const W = 320, H = 200;
         const rawLeft = mousePos.x - W - 28;
         const left = rawLeft < 8 ? mousePos.x + 28 : rawLeft;
         const top = Math.max(8, mousePos.y - H / 2);
-        const project = projects[hovered];
+        const project = hovered;
         return (
           <div
             className="fixed z-50 pointer-events-none preview-enter"

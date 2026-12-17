@@ -4,7 +4,6 @@ import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import Loader from './Loader';
 import Identity from './Identity';
-import Experience from './Experience';
 import Projects from './Projects';
 import RetroAd from './RetroAd';
 import CursorFollower from './CursorFollower';
@@ -81,18 +80,12 @@ export default function Portfolio() {
         .fromTo('[data-g="stack-label"]',  { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.5)
         .fromTo('[data-g="stack-item"]',   { opacity: 0, x: -8  }, { opacity: 1, x: 0,        duration: 0.22, stagger: 0.07 }, 1.65)
 
-      // Colonne 2 — Expériences (t = 0.4)
-        .fromTo('[data-g="section-label"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 0.4)
-        .fromTo('[data-g="exp-current"]',   { opacity: 0, x: 24  }, { opacity: 1, x: 0, duration: 0.5  }, 0.65)
-        .fromTo('[data-g="period-label"]',  { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 1.05)
-        .fromTo('[data-g="exp-past"]',      { opacity: 0, x: 24  }, { opacity: 1, x: 0, duration: 0.4,  stagger: 0.12 }, 1.3)
-
-      // Colonne 3 — Projets (t = 0.8)
-        .fromTo('[data-g="projects-label"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 0.8)
-        .fromTo('[data-g="projects-note"]',  { opacity: 0 },         { opacity: 1,        duration: 0.3  }, 0.95)
-        .fromTo('[data-g="project-link"]',   { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.06 }, 1.05)
-        .fromTo('[data-g="wip-label"]',      { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3  }, 1.5)
-        .fromTo('[data-g="wip-item"]',       { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.2,  stagger: 0.07 }, 1.65);
+      // Colonne 2 — Projets (t = 0.4)
+        .fromTo('[data-g="projects-label"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 0.4)
+        .fromTo('[data-g="projects-note"]',  { opacity: 0 },         { opacity: 1,        duration: 0.3  }, 0.55)
+        .fromTo('[data-g="project-link"]',   { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06 }, 0.65)
+        .fromTo('[data-g="wip-label"]',      { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3  }, 1.35)
+        .fromTo('[data-g="wip-item"]',       { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.2,  stagger: 0.07 }, 1.5);
     }, portfolioRef);
 
     return () => ctx.revert();
@@ -391,8 +384,7 @@ export default function Portfolio() {
 
       <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'lg:items-stretch flex-1 lg:overflow-hidden' : ''}`}>
         <section aria-label="Identité"    className={!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}><Identity  theme={theme} t={t} /></section>
-        <section aria-label="Expériences" className={!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}><Experience theme={theme} t={t} /></section>
-        <section aria-label="Projets"     className={`md:col-span-2 lg:col-span-1 ${!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}`}><Projects  theme={theme} t={t} /></section>
+        <section aria-label="Projets"     className={`lg:col-span-2 ${!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}`}><Projects  theme={theme} t={t} /></section>
       </main>
 
       {/* ── Mentions légales — bas de page ── */}

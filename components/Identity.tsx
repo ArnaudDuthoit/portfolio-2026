@@ -52,10 +52,18 @@ export default function Identity({ theme, t }: Props) {
           {isRetro && <span className="animate-blink text-yellow-400"> ★</span>}
         </div>
 
-        {isRetro
-          ? <div className={t.role}>★ Développeur Web ★</div>
-          : <div data-g="role" className={t.role}>Développeur Web</div>
-        }
+        <div data-g="role" className={t.role}>
+          {isRetro && '★ '}Développeur @{' '}
+          <HackerLink
+            href="https://canopea-webmarketing.fr"
+            label="canopea agence de com'"
+            target="_blank"
+            className={isRetro ? t.expTitleLink : 'underline underline-offset-[3px] hover:opacity-80'}
+            active={!isRetro}
+          />
+          {isRetro && ' ★'}
+        </div>
+        <div data-g="role" className={`${t.expDate} mt-1`}>depuis janvier 2020</div>
         {!isRetro && <div data-g="tagline" className={t.tagline}>nerd. running. passionné.</div>}
 
         {isRetro && (
