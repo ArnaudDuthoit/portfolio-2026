@@ -1,0 +1,4 @@
+# Portfolio : récupère le nouveau code sur GitHub et reconstruit le conteneur portfolio s'il y en a (toutes les 5 minutes).
+# Journal : /root/portfolio-maj/maj.log
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+*/5 * * * * root /root/portfolio-maj/maj-auto.sh
