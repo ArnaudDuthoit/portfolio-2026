@@ -10,32 +10,56 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const TITLE = 'Arnaud Duthoit — Développeur web & intégrateur IA';
+
 const DESCRIPTION =
-  'Développeur Web dans les Hauts-de-France. De l\'analyse du besoin à la formation client, je gère votre projet de A à Z : design, développement, mise en ligne et suivi. WordPress, Next.js, PHP.';
+  'Développeur web & intégrateur IA dans les Hauts-de-France : création et refonte de sites, référencement, automatisations et outils sur mesure. Getlink, Europorte, TPS…';
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Arnaud Duthoit',
-  url: 'https://arnaudduthoit.fr',
-  jobTitle: 'Développeur Web',
-  description: DESCRIPTION,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Aulnoye-Aymeries',
-    addressRegion: 'Hauts-de-France',
-    addressCountry: 'FR',
-  },
-  sameAs: [
-    'https://www.linkedin.com/in/arnaud-duthoit/',
-    'https://github.com/ArnaudDuthoit',
-    'https://www.strava.com/athletes/116250148',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://arnaudduthoit.fr/#person',
+      name: 'Arnaud Duthoit',
+      url: 'https://arnaudduthoit.fr',
+      image: 'https://arnaudduthoit.fr/og.png',
+      email: 'mailto:contact@arnaudduthoit.fr',
+      jobTitle: 'Développeur web & intégrateur IA',
+      description: DESCRIPTION,
+      worksFor: {
+        '@type': 'Organization',
+        name: "Canopea - Agence de Com'",
+        url: 'https://canopea-webmarketing.fr',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Aulnoye-Aymeries',
+        addressRegion: 'Hauts-de-France',
+        addressCountry: 'FR',
+      },
+      sameAs: [
+        'https://www.linkedin.com/in/arnaud-duthoit/',
+        'https://github.com/ArnaudDuthoit',
+      ],
+      knowsAbout: [
+        'Création de sites internet', 'Référencement naturel (SEO)', 'Automatisation', 'Intelligence artificielle',
+        'WordPress', 'Elementor', 'Next.js', 'PHP', 'Node.js', 'Symfony', 'n8n',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://arnaudduthoit.fr/#website',
+      url: 'https://arnaudduthoit.fr',
+      name: 'Arnaud Duthoit',
+      inLanguage: 'fr-FR',
+      publisher: { '@id': 'https://arnaudduthoit.fr/#person' },
+    },
   ],
-  knowsAbout: ['WordPress', 'Elementor', 'Next.js', 'PHP', 'Node.js', 'Symfony', 'CSS', 'JavaScript', 'MySQL'],
 };
 
 export const metadata: Metadata = {
-  title: 'Arnaud Duthoit — Développeur Web',
+  title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL('https://arnaudduthoit.fr'),
   alternates: {
@@ -43,17 +67,17 @@ export const metadata: Metadata = {
   },
   authors: [{ name: 'Arnaud Duthoit', url: 'https://arnaudduthoit.fr' }],
   openGraph: {
-    title: 'Arnaud Duthoit — Développeur Web',
+    title: TITLE,
     description: DESCRIPTION,
     url: 'https://arnaudduthoit.fr',
     siteName: 'Arnaud Duthoit',
     locale: 'fr_FR',
     type: 'website',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Arnaud Duthoit — Développeur Web' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: TITLE }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Arnaud Duthoit — Développeur Web',
+    title: TITLE,
     description: DESCRIPTION,
     images: ['/og.png'],
   },

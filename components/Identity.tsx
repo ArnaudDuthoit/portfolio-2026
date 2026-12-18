@@ -54,14 +54,16 @@ export default function Identity({ theme, t }: Props) {
           </div>
         )}
 
-        <div
+        <h1
           data-g="name"
           className={`${t.name} ${isRetro ? 'animate-glitch' : ''}`}
           style={isRetro ? { fontFamily: '"Arial Black", Arial, sans-serif', textShadow: '2px 2px #fff, 3px 3px #000' } : {}}
         >
           Arnaud Duthoit
-          {isRetro && <span className="animate-blink text-yellow-400"> ★</span>}
-        </div>
+          {isRetro && <span className="animate-blink text-yellow-400" aria-hidden> ★</span>}
+          {/* Complète le titre pour Google et les lecteurs d'écran, sans changer l'affichage */}
+          <span className="sr-only"> — Développeur web &amp; intégrateur IA dans les Hauts-de-France</span>
+        </h1>
 
         <div data-g="role" className={t.role}>
           {isRetro && '★ '}Développeur @{' '}

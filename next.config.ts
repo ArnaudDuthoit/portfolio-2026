@@ -6,6 +6,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  // SEO : une seule adresse pour Google (www.arnaudduthoit.fr -> arnaudduthoit.fr, 301 permanent)
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.arnaudduthoit.fr' }],
+        destination: 'https://arnaudduthoit.fr/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {
