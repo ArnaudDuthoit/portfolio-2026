@@ -17,6 +17,17 @@ const socials = [
   { name: 'strava',   href: 'https://www.strava.com/athletes/116250148' },
 ];
 
+// Retire la marge haute d'une classe de thème (ex. « mt-5 ») pour l'utiliser dans un bloc compact
+const noTopMargin = (cls: string) => cls.replace(/\bmt-\S+/, '');
+
+const about = [
+  "Développeur web & Intégrateur IA, j’aide les entreprises à créer, optimiser et faire évoluer leur présence en ligne.",
+  "Après plusieurs années dans la maintenance industrielle, j’ai gardé une approche très terrain : comprendre les besoins, analyser les problèmes et construire des solutions fiables, utiles et simples à prendre en main.",
+  "Aujourd’hui, j’accompagne les clients sur la création de sites internet, la visibilité en ligne, la communication digitale, l’analyse des performances et l’amélioration continue de leurs outils numériques.",
+  "Je développe aussi des automatisations et des outils clé en main, parfois intégrant l’intelligence artificielle, pour aider les entreprises à gagner du temps, structurer leurs données et simplifier leurs processus.",
+  "Mon objectif : concevoir des solutions concrètes, cohérentes et adaptées aux vrais besoins de chaque activité.",
+];
+
 interface Props {
   theme: Theme;
   t: ThemeClasses;
@@ -33,7 +44,7 @@ export default function Identity({ theme, t }: Props) {
 
 
   return (
-    <div className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '2.5rem' }}>
+    <div className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '1.5rem' }}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -64,8 +75,8 @@ export default function Identity({ theme, t }: Props) {
           {isRetro && ' ★'}
         </div>
         <div data-g="role" className={`${t.expDate} mt-1`}>depuis janvier 2020</div>
-        {!isRetro && <div data-g="tagline" className={t.tagline}>nerd. running. passionné.</div>}
-
+        {isRetro ? (
+          <>
         {isRetro && (
           <div className="overflow-hidden whitespace-nowrap text-[0.7rem] text-[#800000] mt-2" style={{ fontFamily: '"Comic Sans MS", cursive' }}>
             <span className="inline-block animate-marquee">
@@ -91,26 +102,7 @@ export default function Identity({ theme, t }: Props) {
           </div>
         )}
 
-        {!isRetro ? (
-          <div data-g="photo" className="mt-5 w-[130px] h-[160px] overflow-hidden relative">
-            <Image
-              src="/Photo arnaud moderne.png"
-              alt="Arnaud Duthoit"
-              width={130}
-              height={160}
-              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
-              priority
-              fetchPriority="high"
-            />
-            <Image
-              src="/Photo arnaud light.png"
-              alt="Arnaud Duthoit"
-              width={130}
-              height={160}
-              className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
-            />
-          </div>
-        ) : (
+        {isRetro && (
           <div className="mt-3 animate-float w-fit">
             <div style={{ border: '3px ridge #fff', padding: '3px', background: '#c0c0c0', display: 'inline-block' }}>
               <div style={{ border: '2px inset #808080', padding: '2px', background: '#c0c0c0' }}>
@@ -133,87 +125,88 @@ export default function Identity({ theme, t }: Props) {
             </div>
           </div>
         )}
-      </div>
-
-      {/* ── BLOC 2 : Réseaux sociaux ── */}
-      <div>
-        <div data-g="social-label" className={t.socialLabel}>
-          {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
-          Me retrouver ailleurs
-        </div>
-        {socials.map(({ name, href }) => (
-          <div key={name}>
-            <HackerLink
-              label={name}
-              href={href}
-              data-g="social-link"
-              className={t.socialLink}
-              prefix={<ExternalIcon />}
-              active={!isRetro}
-            />
-          </div>
-        ))}
-      </div>
-
-      {/* ── BLOC 3 : Stack ── */}
-      {isRetro ? (
-        <div>
-          <div className={t.socialLabel}>💾 Mon arsenal</div>
-          <div style={{ border: '2px inset #808080', background: '#d4d0c8', padding: '5px 8px' }}>
-            {[
-              { label: 'CMS',    items: ['SPIP', 'Joomla'] },
-              { label: 'Code',   items: ['PHP4', 'HTML4', 'CSS2'] },
-              { label: 'Design', items: ['Dreamweaver', 'Flash 8'] },
-              { label: 'DB',     items: ['MySQL', 'phpMyAdmin'] },
-            ].map(({ label, items }) => (
-              <div key={label} className="flex items-baseline gap-2 mb-0.5">
-                <span style={{ fontFamily: 'monospace', fontSize: '0.6rem', color: '#000080', fontWeight: 'bold', minWidth: '44px', textTransform: 'uppercase' }}>
-                  {label}
-                </span>
-                <span style={{ fontFamily: '"Comic Sans MS", cursive', fontSize: '0.72rem', color: '#000' }}>
-                  {items.join(' · ')}
-                </span>
+          </>
+        ) : (
+          /* Moderne : photo à gauche, coordonnées + réseaux à droite (gain de hauteur) */
+          <div className="mt-4 flex gap-4 items-start">
+            <div data-g="photo" className="w-[110px] h-[135px] flex-shrink-0 overflow-hidden relative">
+              <Image
+                src="/Photo arnaud moderne.png"
+                alt="Arnaud Duthoit"
+                width={110}
+                height={135}
+                className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-0' : 'opacity-100'}`}
+                priority
+                fetchPriority="high"
+              />
+              <Image
+                src="/Photo arnaud light.png"
+                alt="Arnaud Duthoit"
+                width={110}
+                height={135}
+                className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
+              />
+            </div>
+            <div className="min-w-0">
+              <div data-g="tagline" className={noTopMargin(t.tagline)}>nerd. running. passionné.</div>
+              <div data-g="location" className={`${noTopMargin(t.location)} mt-3`}>Aulnoye-Aymeries / Hauts-de-France</div>
+              <div data-g="email" className="mt-2">
+                <HackerLink
+                  href="mailto:contact@arnaudduthoit.fr"
+                  label="contact@arnaudduthoit.fr"
+                  className={t.emailLink}
+                  active
+                />
               </div>
-            ))}
+              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+                {socials.map(({ name, href }) => (
+                  <HackerLink
+                    key={name}
+                    label={name}
+                    href={href}
+                    target="_blank"
+                    data-g="social-link"
+                    className={t.socialLink.replace(/\bmb-\S+/, '')}
+                    prefix={<ExternalIcon />}
+                    active
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-          <div style={{ fontFamily: 'monospace', fontSize: '0.55rem', color: '#808080', marginTop: '4px' }}>
-            ⚠️ Compatible IE 6.0
-          </div>
-        </div>
-      ) : (
+        )}
+      </div>
+
+      {/* ── Réseaux sociaux : bloc vertical en rétro uniquement ── */}
+      {isRetro && (
         <div>
-          <div data-g="stack-label" className={t.socialLabel}>
-            <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
-            Stack
-          </div>
-          {[
-            { label: 'CMS',    items: ['WordPress', 'Elementor'] },
-            { label: 'Dev',    items: ['PHP', 'Node.js', 'Symfony', 'Next.js'] },
-            { label: 'Outils', items: ['n8n', 'GSAP'] },
-            { label: 'IA',     items: ['Claude', 'Codex', 'Gemini'] },
-          ].map(({ label, items }) => (
-            <div key={label} data-g="stack-item" className="flex items-baseline gap-3 mb-1.5">
-              <span style={{
-                fontFamily: 'monospace',
-                fontSize: '0.58rem',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: theme === 'light' ? '#666' : '#888',
-                minWidth: '32px',
-              }}>
-                {label}
-              </span>
-              <span style={{
-                fontFamily: 'monospace',
-                fontSize: '0.72rem',
-                color: theme === 'light' ? '#555' : '#b0b0b0',
-              }}>
-                {items.join(' · ')}
-              </span>
+          <div className={t.socialLabel}>Me retrouver ailleurs</div>
+          {socials.map(({ name, href }) => (
+            <div key={name}>
+              <HackerLink label={name} href={href} className={t.socialLink} prefix={<ExternalIcon />} active={false} />
             </div>
           ))}
         </div>
       )}
+
+      {/* ── À propos ── */}
+      <div>
+        <div data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3`}>
+          {isRetro
+            ? '📝 À propos'
+            : <><span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>À propos</>}
+        </div>
+        <div
+          className={isRetro
+            ? 'font-retro-body text-[0.75rem] leading-snug text-black space-y-2'
+            : `font-mono text-[0.7rem] leading-normal space-y-2 ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
+          style={isRetro ? { border: '2px inset #808080', background: '#d4d0c8', padding: '6px 8px' } : {}}
+        >
+          {about.map((para, i) => (
+            <p key={i} data-g="about-p">{para}</p>
+          ))}
+        </div>
+      </div>
 
     </div>
   );

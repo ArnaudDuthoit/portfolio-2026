@@ -75,10 +75,9 @@ export default function Portfolio() {
         .fromTo('[data-g="tagline"]',      { opacity: 0, y: 15  }, { opacity: 1, y: 0,        duration: 0.35 }, 0.5)
         .fromTo('[data-g="location"]',     { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.65)
         .fromTo('[data-g="email"]',        { opacity: 0, x: -16 }, { opacity: 1, x: 0,        duration: 0.3  }, 0.8)
-        .fromTo('[data-g="social-label"]', { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.1)
-        .fromTo('[data-g="social-link"]',  { opacity: 0, x: -14 }, { opacity: 1, x: 0,        duration: 0.28, stagger: 0.09 }, 1.25)
-        .fromTo('[data-g="stack-label"]',  { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.5)
-        .fromTo('[data-g="stack-item"]',   { opacity: 0, x: -8  }, { opacity: 1, x: 0,        duration: 0.22, stagger: 0.07 }, 1.65)
+        .fromTo('[data-g="social-link"]',  { opacity: 0, x: -14 }, { opacity: 1, x: 0,        duration: 0.28, stagger: 0.09 }, 1.0)
+        .fromTo('[data-g="about-label"]',  { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 1.3)
+        .fromTo('[data-g="about-p"]',      { opacity: 0, y: 8   }, { opacity: 1, y: 0,        duration: 0.3,  stagger: 0.08 }, 1.4)
 
       // Colonne 2 — Projets (t = 0.4)
         .fromTo('[data-g="projects-label"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35 }, 0.4)
