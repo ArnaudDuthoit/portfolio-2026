@@ -245,6 +245,17 @@
   }
 }
 
+/* ─── Page 404 : « 404 » qui glitche par intermittence (rouge / cyan, comme le switch de thème) ─── */
+@keyframes glitch-404 {
+  0%, 84%, 100% { text-shadow: none; transform: none; }
+  86% { text-shadow: -4px 0 #ff0033, 4px 0 #00ffee; transform: translateX(-3px); }
+  88% { text-shadow: 4px 0 #ff0033, -4px 0 #00ffee; transform: translateX(3px) skewX(6deg); }
+  90% { text-shadow: none; transform: none; }
+  93% { text-shadow: -2px 0 #ff0033, 2px 0 #00ffee; transform: translateX(-1px); }
+  95% { text-shadow: none; transform: none; }
+}
+.glitch-404 { animation: glitch-404 3.2s steps(1, end) infinite; }
+
 /* ─── Mobile : texte plus lisible (le site est dimensionné en rem : tout grossit de 25 %) ─── */
 @media (max-width: 639px) {
   html {

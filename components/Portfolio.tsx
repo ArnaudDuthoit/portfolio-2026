@@ -332,7 +332,7 @@ export default function Portfolio() {
 
       <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'lg:items-stretch flex-1 lg:overflow-hidden' : ''}`}>
         <section aria-label="Identité"    className={!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}><Identity  theme={theme} t={t} /></section>
-        <section aria-label="Projets"     className={`lg:col-span-2 ${!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}`}><Projects  theme={theme} t={t} /></section>
+        <section id="projets" aria-label="Projets"     className={`lg:col-span-2 ${!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}`}><Projects  theme={theme} t={t} /></section>
       </main>
 
       {/* ── Pied de page : mentions légales, confidentialité, cookies ── */}
