@@ -5,6 +5,8 @@ export interface Project {
   /** Ligne courte sous le nom : secteur · nature de la mission */
   desc?: string;
   wip?: boolean;
+  /** Projets en cours : nature du chantier (refonte, construction…) */
+  status?: string;
   /** Second site affiché sur la même ligne (ex. deux sites d'un même client) */
   also?: Project;
 }
@@ -70,6 +72,12 @@ export const projects: Project[] = [
     desc: 'Artisan couvreur · site vitrine',
   },
   {
+    name: 'Le Phoenix Dansant',
+    url: 'https://lephoenixdansant.fr/',
+    preview: '/previews/Le Phoenix Dansant.png',
+    desc: 'Association de Qi Gong & Tai Chi · site one-page',
+  },
+  {
     name: 'Creux de Genthod',
     url: 'https://creuxdegenthod.com/',
     preview: '/previews/Creux de Genthod.png',
@@ -96,6 +104,7 @@ export const projects: Project[] = [
 ];
 
 export const wipProjects: Project[] = [
-  { name: "Mas d'Hortense", wip: true },
-  { name: 'Eco Technique', wip: true },
+  { name: 'DH Coaching',     url: 'https://dh-formation-action.fr/',    status: 'refonte',      wip: true },
+  { name: "Mas d'Hortense",  url: 'https://lemasdhortense-boutique.fr/', status: 'construction', wip: true },
+  { name: 'Eco Technique',   url: 'https://eco-technique.fr/',          status: 'refonte',      wip: true },
 ];

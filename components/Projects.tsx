@@ -83,11 +83,11 @@ export default function Projects({ theme, t }: Props) {
           En cours
         </div>
 
-        {wipProjects.map(({ name }, i) => (
+        {wipProjects.map(({ name, url, status }) => (
           <div
             key={name}
             data-g="wip-item"
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 mb-1.5"
           >
             {/* Dot clignotant */}
             {!isRetro ? (
@@ -105,7 +105,23 @@ export default function Projects({ theme, t }: Props) {
                 : `text-[0.8rem] ${theme === 'light' ? 'text-[#666]' : 'text-[#888]'}`
               }
             `}>
-              {name}
+              {url ? (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`underline underline-offset-[3px] transition-colors duration-200 ${
+                    isRetro ? 'text-[#0000ee] hover:text-[#800080]' : theme === 'light' ? 'hover:text-black' : 'hover:text-white'
+                  }`}
+                >
+                  {name}
+                </a>
+              ) : name}
+              {status && (
+                <span className={`ml-2 ${isRetro ? 'text-[#800000] italic' : 'italic text-[0.7rem]'}`}>
+                  · {status}
+                </span>
+              )}
             </span>
           </div>
         ))}
