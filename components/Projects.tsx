@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Theme, ThemeClasses } from '@/lib/theme';
 import { projects, wipProjects, type Project } from '@/lib/projects';
 import HackerLink from './HackerLink';
+import ContactButton from './ContactButton';
 
 const ExternalIcon = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
@@ -127,6 +128,16 @@ export default function Projects({ theme, t }: Props) {
         ))}
       </div>
       )}
+
+      {/* ── Appel à l'action en fin de liste ── */}
+      <div data-g="cta" className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${isRetro ? 'mt-4' : 'mt-8'}`}>
+        <span className={isRetro
+          ? 'font-retro-body text-[0.8rem] text-[#800000]'
+          : `font-mono text-[0.75rem] ${theme === 'light' ? 'text-[#444]' : 'text-[#ccc]'}`}>
+          Un projet de site ou d'automatisation ?
+        </span>
+        <ContactButton theme={theme} label="parlons-en" />
+      </div>
 
       {/* Hover preview — modern mode only, projets avec preview uniquement */}
       {!isRetro && isPointer && hovered?.preview && (() => {

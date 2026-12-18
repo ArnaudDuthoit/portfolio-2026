@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const LINES = [
   { text: '> initialisation arnaudduthoit.fr',  ok: false },
@@ -10,10 +10,11 @@ const LINES = [
   { text: '> bienvenue.',                         ok: false },
 ];
 
-// Délais d'apparition de chaque ligne (ms)
-const DELAYS = [200, 800, 1400, 2000, 2600];
-const GLITCH_AT = 3200;
-const DONE_AT   = 3700;
+// Délais d'apparition de chaque ligne (ms) — séquence courte (~1,3 s au total), passable au clic ou à Échap
+const DELAYS = [60, 220, 380, 540, 700];
+const GLITCH_AT = 850;
+const DONE_AT   = 1050;
+const FADE_MS   = 300;
 
 interface Props {
   onDone: () => void;
@@ -23,6 +24,7 @@ export default function Loader({ onDone }: Props) {
   const [visibleCount, setVisibleCount] = useState(0);
   const [glitching,    setGlitching]    = useState(false);
   const [fading,       setFading]       = useState(false);
+  const skipRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -33,18 +35,41 @@ export default function Loader({ onDone }: Props) {
 
     timers.push(setTimeout(() => setGlitching(true), GLITCH_AT));
 
-    timers.push(setTimeout(() => {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
       setFading(true);
-      setTimeout(onDone, 450);
-    }, DONE_AT));
+      timers.push(setTimeout(onDone, FADE_MS));
+    };
+    timers.push(setTimeout(finish, DONE_AT));
 
-    return () => timers.forEach(clearTimeout);
+    // Passer l'intro : Échap, Entrée, Espace
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish();
+    };
+    window.addEventListener('keydown', onKey);
+    skipRef.current = finish;
+
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener('keydown', onKey);
+    };
   }, [onDone]);
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-[#080808] flex flex-col items-center justify-center transition-opacity duration-[450ms] ${fading ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      onClick={() => skipRef.current()}
+      className={`fixed inset-0 z-[9999] bg-[#080808] flex flex-col items-center justify-center cursor-pointer transition-opacity duration-300 ${fading ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
     >
+      {/* Passer l'intro */}
+      <button
+        type="button"
+        onClick={e => { e.stopPropagation(); skipRef.current(); }}
+        className="absolute bottom-6 right-6 z-20 font-mono text-[0.7rem] tracking-[0.08em] text-[#888] hover:text-white transition-colors"
+      >
+        [ passer · échap ]
+      </button>
       {/* Bruit de fond */}
       <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
         style={{

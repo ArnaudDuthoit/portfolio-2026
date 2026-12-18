@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Theme, ThemeClasses } from '@/lib/theme';
 import HackerLink from './HackerLink';
+import ContactButton from './ContactButton';
 
 const ExternalIcon = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
@@ -65,6 +66,16 @@ export default function Identity({ theme, t }: Props) {
           <span className="sr-only"> — Développeur web &amp; intégrateur IA dans les Hauts-de-France</span>
         </h1>
 
+        {/* Offre : ce que le visiteur peut confier, pour qui et où */}
+        <p
+          data-g="offer"
+          className={isRetro
+            ? 'font-sans font-bold text-[0.85rem] text-[#000080] mt-2 leading-snug'
+            : `font-mono text-[0.78rem] leading-snug mt-3 mb-2 ${theme === 'light' ? 'text-[#141414]' : 'text-[#e8e8e8]'}`}
+        >
+          Sites internet, référencement et automatisations IA pour les entreprises des Hauts-de-France.
+        </p>
+
         <div data-g="role" className={t.role}>
           {isRetro && '★ '}Développeur @{' '}
           <HackerLink
@@ -113,7 +124,7 @@ export default function Identity({ theme, t }: Props) {
           <div className="min-w-0">
             <div className={noTopMargin(t.location)}>Aulnoye-Aymeries / Hauts-de-France</div>
             <div className="mt-2">
-              <HackerLink href="mailto:contact@arnaudduthoit.fr" label="contact@arnaudduthoit.fr" className={t.emailLink} active={false} />
+              <ContactButton theme={theme} />
             </div>
             <div className="font-mono text-[0.65rem] mt-2 bg-black px-1.5 py-0.5 inline-block animate-rainbow">
               👁 Visiteurs : {visitors}
@@ -156,15 +167,9 @@ export default function Identity({ theme, t }: Props) {
               />
             </div>
             <div className="min-w-0">
-              <div data-g="tagline" className={noTopMargin(t.tagline)}>nerd. running. passionné.</div>
-              <div data-g="location" className={`${noTopMargin(t.location)} mt-3`}>Aulnoye-Aymeries / Hauts-de-France</div>
-              <div data-g="email" className="mt-2">
-                <HackerLink
-                  href="mailto:contact@arnaudduthoit.fr"
-                  label="contact@arnaudduthoit.fr"
-                  className={t.emailLink}
-                  active
-                />
+              <div data-g="location" className={noTopMargin(t.location)}>Aulnoye-Aymeries / Hauts-de-France</div>
+              <div className="mt-3">
+                <ContactButton theme={theme} data-g="email" />
               </div>
               <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
                 {socials.map(({ name, href }) => (
@@ -201,6 +206,7 @@ export default function Identity({ theme, t }: Props) {
           {about.map((para, i) => (
             <p key={i} data-g="about-p">{para}</p>
           ))}
+          {!isRetro && <p data-g="about-p" className="italic opacity-80">nerd. running. passionné.</p>}
         </div>
       </div>
 

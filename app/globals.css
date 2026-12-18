@@ -244,3 +244,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ─── Mobile : texte plus lisible (le site est dimensionné en rem : tout grossit de 25 %) ─── */
+@media (max-width: 639px) {
+  html {
+    font-size: 20px;
+  }
+}

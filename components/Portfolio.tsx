@@ -40,7 +40,7 @@ export default function Portfolio() {
     const saved = localStorage.getItem('portfolio-theme') as Theme | null;
     if (saved && VALID_THEMES.includes(saved)) setTheme(saved);
 
-    if (sessionStorage.getItem('portfolio-booted') === '1') setLoaded(true);
+    if (localStorage.getItem('portfolio-booted') === '1') setLoaded(true);
   }, []);
 
   const applyTheme = (next: Theme) => {
@@ -71,8 +71,8 @@ export default function Portfolio() {
       // Colonne 1 — Identité (t = 0)
       tl.fromTo('[data-g="name"]',         { opacity: 0, y: 30  }, { opacity: 1, y: 0,        duration: 0.65 }, 0)
         .fromTo('[data-g="photo"]',        { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6  }, 0)
-        .fromTo('[data-g="role"]',         { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.3)
-        .fromTo('[data-g="tagline"]',      { opacity: 0, y: 15  }, { opacity: 1, y: 0,        duration: 0.35 }, 0.5)
+        .fromTo('[data-g="offer"]',        { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.35 }, 0.3)
+        .fromTo('[data-g="role"]',         { opacity: 0, y: 10  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.5)
         .fromTo('[data-g="location"]',     { opacity: 0, y: 12  }, { opacity: 1, y: 0,        duration: 0.3  }, 0.65)
         .fromTo('[data-g="email"]',        { opacity: 0, x: -16 }, { opacity: 1, x: 0,        duration: 0.3  }, 0.8)
         .fromTo('[data-g="social-link"]',  { opacity: 0, x: -14 }, { opacity: 1, x: 0,        duration: 0.28, stagger: 0.09 }, 1.0)
@@ -84,7 +84,8 @@ export default function Portfolio() {
         .fromTo('[data-g="projects-note"]',  { opacity: 0 },         { opacity: 1,        duration: 0.3  }, 0.55)
         .fromTo('[data-g="project-link"]',   { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06 }, 0.65)
         .fromTo('[data-g="wip-label"]',      { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3  }, 1.35)
-        .fromTo('[data-g="wip-item"]',       { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.2,  stagger: 0.07 }, 1.5);
+        .fromTo('[data-g="wip-item"]',       { opacity: 0, x: 20  }, { opacity: 1, x: 0, duration: 0.2,  stagger: 0.07 }, 1.5)
+        .fromTo('[data-g="cta"]',            { opacity: 0, y: 10  }, { opacity: 1, y: 0, duration: 0.35 }, 1.75);
     }, portfolioRef);
 
     return () => ctx.revert();
@@ -145,7 +146,7 @@ export default function Portfolio() {
   return (
     <>
     {!loaded && <Loader onDone={() => {
-      sessionStorage.setItem('portfolio-booted', '1');
+      localStorage.setItem('portfolio-booted', '1');
       setLoaded(true);
     }} />}
     <div
@@ -186,7 +187,7 @@ export default function Portfolio() {
       {isRetro && <RetroAd />}
 
       {/* ── Groupe de toggles en bas à droite ── */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2">
+      <div className="order-last self-end mt-4 md:order-none md:self-auto md:mt-0 md:fixed md:bottom-6 md:right-6 z-50 flex items-center gap-2">
 
         {/* Toggle switch dark / light — modern uniquement */}
         {isModern && (
