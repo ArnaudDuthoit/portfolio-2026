@@ -129,14 +129,14 @@ export default function Identity({ theme, t }: Props) {
             <div className="font-mono text-[0.65rem] mt-2 bg-black px-1.5 py-0.5 inline-block animate-rainbow">
               👁 Visiteurs : {visitors}
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            <div className="mt-1 flex flex-wrap gap-x-4">
               {socials.map(({ name, href }) => (
                 <HackerLink
                   key={name}
                   label={name}
                   href={href}
                   target="_blank"
-                  className={t.socialLink.replace(/\bmb-\S+/, '')}
+                  className={`${t.socialLink.replace(/\bmb-\S+/, '')} py-1 min-h-6`}
                   prefix={<ExternalIcon />}
                   active={false}
                 />
@@ -171,7 +171,7 @@ export default function Identity({ theme, t }: Props) {
               <div className="mt-3">
                 <ContactButton theme={theme} data-g="email" />
               </div>
-              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+              <div className="mt-2 flex flex-wrap gap-x-4">
                 {socials.map(({ name, href }) => (
                   <HackerLink
                     key={name}
@@ -179,7 +179,7 @@ export default function Identity({ theme, t }: Props) {
                     href={href}
                     target="_blank"
                     data-g="social-link"
-                    className={t.socialLink.replace(/\bmb-\S+/, '')}
+                    className={`${t.socialLink.replace(/\bmb-\S+/, '')} py-1 min-h-6`}
                     prefix={<ExternalIcon />}
                     active
                   />

@@ -44,6 +44,15 @@ export default function MentionsLegales() {
             Contact : <a href="mailto:contact@arnaudduthoit.fr" className={link}>contact@arnaudduthoit.fr</a>
           </p>
           <p>Directeur de la publication : Arnaud Duthoit.</p>
+          <p>
+            Ce site est un site personnel de présentation, sans activité commerciale : son éditeur ne vend ni ne
+            facture aucune prestation en son nom (pas de numéro SIREN). Les projets présentés ont été réalisés au sein
+            de l’agence{' '}
+            <a href="https://canopea-webmarketing.fr" target="_blank" rel="noopener noreferrer" className={link}>
+              Canopea - Agence de Com’
+            </a>
+            , qui prend en charge les demandes de projet reçues par ce site.
+          </p>
         </Section>
 
         <Section title="Hébergeur">
@@ -71,6 +80,10 @@ export default function MentionsLegales() {
             <a href="mailto:contact@arnaudduthoit.fr" className={link}>contact@arnaudduthoit.fr</a>). Le site ne
             comporte ni formulaire ni compte utilisateur : il collecte le moins de données possible.
           </p>
+          <p>
+            Finalités des traitements : mesurer l’audience du site (uniquement avec votre accord) et répondre aux
+            messages que vous envoyez. Aucune donnée n’est utilisée à des fins publicitaires ni revendue.
+          </p>
 
           <h3 className={h3}>Mesure d’audience (Google Analytics)</h3>
           <p>
@@ -97,7 +110,8 @@ export default function MentionsLegales() {
           <p>
             Les boutons de contact ouvrent votre messagerie vers contact@arnaudduthoit.fr. Les informations que vous
             envoyez servent uniquement à vous répondre ; elles sont conservées le temps de nos échanges, puis trois
-            ans au plus après le dernier contact, et ne sont jamais cédées.
+            ans au plus après le dernier contact. Si votre demande porte sur un projet, elle est transmise à l’agence
+            Canopea, qui le prendra en charge ; elles ne sont jamais cédées à des tiers à d’autres fins.
           </p>
 
           <h3 className={h3}>Vos droits</h3>

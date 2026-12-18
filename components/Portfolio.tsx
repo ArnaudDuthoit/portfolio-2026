@@ -336,7 +336,7 @@ export default function Portfolio() {
       </main>
 
       {/* ── Pied de page : mentions légales, confidentialité, cookies ── */}
-      <div className={`mt-6 lg:mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.55rem] tracking-[0.08em] uppercase ${
+      <div className={`mt-6 lg:mt-3 flex flex-wrap gap-x-5 font-mono text-[0.55rem] [&>*]:py-1.5 [&>*]:inline-block tracking-[0.08em] uppercase ${
         isRetro ? 'text-[#000080]' : theme === 'light' ? 'text-[#666]' : 'text-[#888]'
       }`}>
         {[

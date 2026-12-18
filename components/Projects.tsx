@@ -137,6 +137,11 @@ export default function Projects({ theme, t }: Props) {
           Un projet de site ou d'automatisation ?
         </span>
         <ContactButton theme={theme} label="parlons-en" />
+        <p className={`basis-full ${isRetro
+          ? 'font-retro-body text-[0.7rem] text-[#000080]'
+          : `font-mono text-[0.62rem] ${theme === 'light' ? 'text-[#666]' : 'text-[#888]'}`}`}>
+          Les projets sont réalisés et facturés par l’agence Canopea.
+        </p>
       </div>
 
       {/* Hover preview — modern mode only, projets avec preview uniquement */}

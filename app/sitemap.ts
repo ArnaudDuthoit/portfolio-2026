@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://arnaudduthoit.fr',
+      url: 'https://arnaudduthoit.fr/',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
