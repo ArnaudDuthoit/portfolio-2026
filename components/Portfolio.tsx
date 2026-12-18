@@ -157,7 +157,7 @@ export default function Portfolio() {
     >
       {/* ── Glitch overlay (theme switch) ── */}
       {isGlitching && (
-        <div key={glitchKey.current} className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
+        <div key={`switch-${glitchKey.current}`} className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
           <div className="switch-layer-r absolute inset-0" style={{ background: '#ff0033', mixBlendMode: 'screen' }} />
           <div className="switch-layer-c absolute inset-0" style={{ background: '#00ffee', mixBlendMode: 'screen' }} />
           <div className="switch-flash absolute inset-0 bg-white" />
@@ -169,7 +169,7 @@ export default function Portfolio() {
         const S = 120;
         return (
           <div
-            key={clickGlitchKey.current}
+            key={`click-${clickGlitchKey.current}`}
             className="fixed z-[49] pointer-events-none overflow-hidden"
             style={{ left: clickPos.x - S / 2, top: clickPos.y - S / 2, width: S, height: S }}
           >
