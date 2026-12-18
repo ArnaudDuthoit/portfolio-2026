@@ -1,0 +1,12 @@
+# robots.txt — arnaudduthoit.fr
+# Site personnel d'Arnaud Duthoit, développeur web & intégrateur IA (Hauts-de-France).
+#
+# Tout le site est ouvert à l'exploration, y compris /_next/ (CSS, JS, images) :
+# Google en a besoin pour afficher la page comme un visiteur.
+# Les moteurs de recherche et les assistants IA (Google, Bing, ChatGPT, Claude,
+# Perplexity…) sont les bienvenus : ce site est fait pour être trouvé.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://arnaudduthoit.fr/sitemap.xml
