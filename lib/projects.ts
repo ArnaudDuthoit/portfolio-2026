@@ -53,6 +53,17 @@ export const projects: Project[] = [
     },
   },
   {
+    name: 'Hôtel Sagitta',
+    url: 'https://hotelsagitta.ch/',
+    preview: '/previews/Hotel Sagitta.png',
+    desc: 'Hôtels 3★ à Genève (ReyGroup) · deux sites',
+    also: {
+      name: 'Hôtel Drake Longchamp',
+      url: 'https://hdlge.ch/',
+      preview: '/previews/Hotel Drake Longchamp.png',
+    },
+  },
+  {
     name: "Couverture de l'Helpe",
     url: 'https://couverture-helpe.fr/',
     preview: "/previews/Couverture de l'Helpe.png",
