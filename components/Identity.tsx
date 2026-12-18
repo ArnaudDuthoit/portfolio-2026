@@ -85,32 +85,16 @@ export default function Identity({ theme, t }: Props) {
           </div>
         )}
 
-        <div data-g="location" className={t.location}>Aulnoye-Aymeries / Hauts-de-France</div>
-
-        <div data-g="email" className="mt-4">
-          <HackerLink
-            href="mailto:contact@arnaudduthoit.fr"
-            label="contact@arnaudduthoit.fr"
-            className={t.emailLink}
-            active={!isRetro}
-          />
-        </div>
-
-        {isRetro && (
-          <div className="font-mono text-[0.65rem] mt-2 bg-black px-1.5 py-0.5 inline-block animate-rainbow">
-            👁 Visiteurs : {visitors}
-          </div>
-        )}
-
-        {isRetro && (
-          <div className="mt-3 animate-float w-fit">
+        {/* Rétro : même disposition que le moderne (photo à gauche, coordonnées + réseaux à droite) */}
+        <div className="mt-3 flex gap-3 items-start">
+          <div className="animate-float flex-shrink-0">
             <div style={{ border: '3px ridge #fff', padding: '3px', background: '#c0c0c0', display: 'inline-block' }}>
               <div style={{ border: '2px inset #808080', padding: '2px', background: '#c0c0c0' }}>
                 <Image
                   src="/Photo arnaud retro.png"
                   alt="Arnaud Duthoit"
-                  width={140}
-                  height={160}
+                  width={100}
+                  height={115}
                   style={{
                     objectFit: 'cover',
                     objectPosition: 'top',
@@ -120,11 +104,33 @@ export default function Identity({ theme, t }: Props) {
                 />
               </div>
             </div>
-            <div style={{ fontFamily: 'monospace', fontSize: '0.6rem', color: '#000080', textAlign: 'center', marginTop: '2px' }}>
-              📁 arnaud.gif [140×160]
+            <div style={{ fontFamily: 'monospace', fontSize: '0.55rem', color: '#000080', textAlign: 'center', marginTop: '2px' }}>
+              📁 arnaud.gif
             </div>
           </div>
-        )}
+          <div className="min-w-0">
+            <div className={noTopMargin(t.location)}>Aulnoye-Aymeries / Hauts-de-France</div>
+            <div className="mt-2">
+              <HackerLink href="mailto:contact@arnaudduthoit.fr" label="contact@arnaudduthoit.fr" className={t.emailLink} active={false} />
+            </div>
+            <div className="font-mono text-[0.65rem] mt-2 bg-black px-1.5 py-0.5 inline-block animate-rainbow">
+              👁 Visiteurs : {visitors}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+              {socials.map(({ name, href }) => (
+                <HackerLink
+                  key={name}
+                  label={name}
+                  href={href}
+                  target="_blank"
+                  className={t.socialLink.replace(/\bmb-\S+/, '')}
+                  prefix={<ExternalIcon />}
+                  active={false}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
           </>
         ) : (
           /* Moderne : photo à gauche, coordonnées + réseaux à droite (gain de hauteur) */
@@ -176,18 +182,6 @@ export default function Identity({ theme, t }: Props) {
           </div>
         )}
       </div>
-
-      {/* ── Réseaux sociaux : bloc vertical en rétro uniquement ── */}
-      {isRetro && (
-        <div>
-          <div className={t.socialLabel}>Me retrouver ailleurs</div>
-          {socials.map(({ name, href }) => (
-            <div key={name}>
-              <HackerLink label={name} href={href} className={t.socialLink} prefix={<ExternalIcon />} active={false} />
-            </div>
-          ))}
-        </div>
-      )}
 
       {/* ── À propos ── */}
       <div>
