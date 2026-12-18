@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: 'standalone',
   compress: true,
+  poweredByHeader: false,   // ne pas annoncer « Next.js » dans les en-têtes HTTP
   images: {
     formats: ['image/avif', 'image/webp'],
   },
