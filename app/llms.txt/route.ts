@@ -1,4 +1,4 @@
-import { projects, wipProjects } from '@/lib/projects';
+import { projects, personalProjects, wipProjects } from '@/lib/projects';
 
 // /llms.txt — résumé du site au format https://llmstxt.org, lisible par les assistants IA.
 // Généré à partir de lib/projects.ts : la liste reste à jour toute seule.
@@ -33,6 +33,10 @@ Compétences : WordPress, Elementor, Next.js, PHP, Node.js, Symfony, n8n, GSAP, 
 ## Réalisations
 
 ${projectLines.join('\n')}
+
+## Projet perso
+
+${personalProjects.map(p => `- [${p.name}](${p.url}): ${p.desc ?? ''}`).join('\n')}
 
 ## Projets en cours
 

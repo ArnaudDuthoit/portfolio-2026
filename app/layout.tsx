@@ -14,7 +14,7 @@ const jetbrainsMono = JetBrains_Mono({
 const TITLE = 'Arnaud Duthoit — Développeur web & intégrateur IA';
 
 const DESCRIPTION =
-  'Développeur web & intégrateur IA dans les Hauts-de-France : création et refonte de sites, référencement, automatisations et outils sur mesure. Getlink, Europorte, TPS…';
+  'Développeur web & intégrateur IA dans les Hauts-de-France : sites, référencement, automatisations et outils sur mesure. Getlink, Europorte, TPS…';
 
 const jsonLd = {
   '@context': 'https://schema.org',

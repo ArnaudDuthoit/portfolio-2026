@@ -22,9 +22,9 @@ const socials = [
 const noTopMargin = (cls: string) => cls.replace(/\bmt-\S+/, '');
 
 const about = [
-  "Développeur web & Intégrateur IA, j’aide les entreprises à créer, optimiser et faire évoluer leur présence en ligne.",
+  "Développeur web & Intégrateur IA, je conçois, optimise et fais évoluer des sites et des outils en ligne.",
   "Après plusieurs années dans la maintenance industrielle, j’ai gardé une approche très terrain : comprendre les besoins, analyser les problèmes et construire des solutions fiables, utiles et simples à prendre en main.",
-  "Aujourd’hui, j’accompagne les clients sur la création de sites internet, la visibilité en ligne, la communication digitale, l’analyse des performances et l’amélioration continue de leurs outils numériques.",
+  "Aujourd’hui, je travaille au plus près des métiers sur la création de sites internet, la visibilité en ligne, la communication digitale, l’analyse des performances et l’amélioration continue de leurs outils numériques.",
   "Je développe aussi des automatisations et des outils clé en main, parfois intégrant l’intelligence artificielle, pour aider les entreprises à gagner du temps, structurer leurs données et simplifier leurs processus.",
   "Mon objectif : concevoir des solutions concrètes, cohérentes et adaptées aux vrais besoins de chaque activité.",
 ];
@@ -73,7 +73,7 @@ export default function Identity({ theme, t }: Props) {
             ? 'font-sans font-bold text-[0.85rem] text-[#000080] mt-2 leading-snug'
             : `font-mono text-[0.78rem] leading-snug mt-3 mb-2 ${theme === 'light' ? 'text-[#141414]' : 'text-[#e8e8e8]'}`}
         >
-          Sites internet, référencement et automatisations IA pour les entreprises des Hauts-de-France.
+          Sites internet, référencement et automatisations IA, de l’analyse du besoin à la mise en ligne.
         </p>
 
         <div data-g="role" className={t.role}>
