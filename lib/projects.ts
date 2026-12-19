@@ -7,6 +7,8 @@ export interface Project {
   wip?: boolean;
   /** Projets en cours : nature du chantier (refonte, construction…) */
   status?: string;
+  /** Projet phare : affiché en tête, en plus grand */
+  featured?: boolean;
   /** Second site affiché sur la même ligne (ex. deux sites d'un même client) */
   also?: Project;
 }
@@ -15,18 +17,21 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'Getlink Group',
+    featured: true,
     url: 'https://www.getlinkgroup.com/',
     preview: '/previews/Getlink Group.png',
     desc: 'Groupe coté · refonte technique & infra Azure',
   },
   {
     name: 'Europorte',
+    featured: true,
     url: 'https://www.europorte.com/',
     preview: '/previews/Europorte.png',
     desc: 'Fret ferroviaire · site corporate, mise en production',
   },
   {
     name: 'TPS',
+    featured: true,
     url: 'https://www.tolesperforees.fr/',
     preview: '/previews/TPS.png',
     desc: 'Tôlerie industrielle · site FR/EN/NL + calculateur sur mesure',
@@ -107,4 +112,13 @@ export const wipProjects: Project[] = [
   { name: 'DH Coaching',     url: 'https://dh-formation-action.fr/',    status: 'refonte',      wip: true },
   { name: "Mas d'Hortense",  url: 'https://lemasdhortense-boutique.fr/', status: 'construction', wip: true },
   { name: 'Eco Technique',   url: 'https://eco-technique.fr/',          status: 'refonte',      wip: true },
+];
+
+// Projets personnels : outils conçus et livrés de bout en bout, hors agence
+export const personalProjects: Project[] = [
+  {
+    name: 'Ma Boucle',
+    url: 'https://github.com/ArnaudDuthoit/ma-boucle',
+    desc: 'Générateur de boucles de course · 3 boucles notées sur 100, routes sûres, export GPX (Garmin, Strava), appli installable',
+  },
 ];

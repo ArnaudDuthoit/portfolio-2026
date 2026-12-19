@@ -1,6 +1,6 @@
 import { Theme } from '@/lib/theme';
 
-const MAILTO = 'mailto:contact@arnaudduthoit.fr?subject=' + encodeURIComponent('Projet — contact depuis arnaudduthoit.fr');
+const MAILTO = 'mailto:contact@arnaudduthoit.fr?subject=' + encodeURIComponent('Contact depuis arnaudduthoit.fr');
 
 interface Props {
   theme: Theme;
@@ -9,7 +9,7 @@ interface Props {
 }
 
 // Bouton d'appel à l'action, décliné dans le style de chaque thème
-export default function ContactButton({ theme, label = 'discuter de votre projet', 'data-g': dataG }: Props) {
+export default function ContactButton({ theme, label = 'me contacter', 'data-g': dataG }: Props) {
   const styles: Record<Theme, string> = {
     modern:
       'font-mono text-[0.75rem] px-3 py-1.5 border border-[#4ade80] text-[#4ade80] hover:bg-[#4ade80] hover:text-[#080808]',
