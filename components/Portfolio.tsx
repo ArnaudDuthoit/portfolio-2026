@@ -102,17 +102,23 @@ export default function Portfolio() {
       return;
     }
 
-    const onMove = (e: MouseEvent) => {
+    // Position du curseur dans la fenêtre ; la page peut défiler, on ajoute donc scrollY
+    let last: { x: number; y: number } | null = null;
+    const draw = () => {
+      if (!last) return;
       el.style.backgroundImage =
-        `radial-gradient(400px circle at ${e.clientX}px ${e.clientY}px, rgba(74,222,128,0.18), transparent 80%)`;
+        `radial-gradient(400px circle at ${last.x}px ${last.y + window.scrollY}px, rgba(74,222,128,0.18), transparent 80%)`;
     };
-    const onLeave = () => { el.style.backgroundImage = ''; };
+    const onMove = (e: MouseEvent) => { last = { x: e.clientX, y: e.clientY }; draw(); };
+    const onLeave = () => { last = null; el.style.backgroundImage = ''; };
 
     window.addEventListener('mousemove', onMove);
+    window.addEventListener('scroll', draw, { passive: true });
     document.documentElement.addEventListener('mouseleave', onLeave);
     return () => {
       el.style.backgroundImage = '';
       window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('scroll', draw);
       document.documentElement.removeEventListener('mouseleave', onLeave);
     };
   }, [theme]);
@@ -152,7 +158,7 @@ export default function Portfolio() {
     }} />}
     <div
       ref={portfolioRef}
-      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:pb-[3vh] ${!isRetro ? 'lg:h-screen lg:overflow-hidden' : ''} ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''} ${isClickGlitch ? 'click-jitter' : ''}`}
+      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:[@media(max-height:800px)]:pt-[3vh] lg:pb-[3vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''} ${isClickGlitch ? 'click-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
       onClick={handleClickGlitch}
     >
@@ -330,9 +336,9 @@ export default function Portfolio() {
 
       </div> {/* /fixed bottom-right wrapper */}
 
-      <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12 lg:gap-[6vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'lg:items-stretch flex-1 lg:overflow-hidden' : ''}`}>
-        <section aria-label="Identité"    className={!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}><Identity  theme={theme} t={t} /></section>
-        <section id="projets" aria-label="Projets"     className={`lg:col-span-2 ${!isRetro ? 'lg:overflow-y-auto lg:h-full' : ''}`}><Projects  theme={theme} t={t} /></section>
+      <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] gap-10 md:gap-12 lg:gap-[5vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'flex-1' : ''}`}>
+        <section aria-label="Identité"><Identity  theme={theme} t={t} /></section>
+        <section id="projets" aria-label="Projets"><Projects  theme={theme} t={t} /></section>
       </main>
 
       {/* ── Pied de page : mentions légales, confidentialité, cookies ── */}
