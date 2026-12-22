@@ -2,7 +2,7 @@ export interface Project {
   name: string;
   url?: string;
   preview?: string;
-  /** Ligne courte sous le nom : secteur · nature de la mission */
+  /** Toujours « activité du client · type de site + prestations » (lieu seulement pour hôtels et restaurants) */
   desc?: string;
   wip?: boolean;
   /** Projets en cours : nature du chantier (refonte, construction…) */
@@ -20,69 +20,69 @@ export const projects: Project[] = [
     featured: true,
     url: 'https://www.getlinkgroup.com/',
     preview: '/previews/Getlink Group.png',
-    desc: 'Groupe coté · refonte technique & infra Azure',
+    desc: 'Transport transmanche · migration et refonte technique',
   },
   {
     name: 'Europorte',
     featured: true,
     url: 'https://www.europorte.com/',
     preview: '/previews/Europorte.png',
-    desc: 'Fret ferroviaire · site corporate, mise en production',
+    desc: 'Fret ferroviaire · migration et refonte technique',
   },
   {
-    name: 'TPS',
+    name: 'Tôles Perforées Système',
     featured: true,
     url: 'https://www.tolesperforees.fr/',
     preview: '/previews/TPS.png',
-    desc: 'Tôlerie industrielle · site FR/EN/NL + calculateur sur mesure',
+    desc: 'Tôlerie industrielle · site vitrine + calculateur VSP + catalogue perforation',
   },
   {
     name: 'Fossé SA',
     url: 'https://www.fosse-constructeurbois.fr/',
     preview: '/previews/Fosse SA.png',
-    desc: 'Construction bois · refonte complète',
+    desc: 'Construction bois · refonte du site vitrine',
   },
   {
     name: 'Caisserie CBM',
     url: 'https://caisserie-cbm.fr/',
     preview: '/previews/CBM Emballage Industriel.png',
-    desc: 'Emballage industriel · site, SEO & LinkedIn',
+    desc: 'Emballage industriel · site vitrine + SEO & LinkedIn',
   },
   {
     name: 'Ets Copin',
     url: 'https://copin-chauffage.fr/',
     preview: '/previews/Ets Copin.png',
-    desc: 'Chauffagiste · deux sites, deux secteurs',
+    desc: 'Plomberie & chauffage · site vitrine',
     also: {
       name: 'Copin Valenciennes',
       url: 'https://copin-chauffage-valenciennes.fr/',
       preview: '/previews/Copin Valenciennes.png',
-      desc: 'Même client · secteur de Valenciennes',
+      desc: 'Chauffage & climatisation · site vitrine',
     },
   },
   {
     name: 'Hôtel Sagitta',
     url: 'https://hotelsagitta.ch/',
     preview: '/previews/Hotel Sagitta.png',
-    desc: 'Hôtels 3★ à Genève (ReyGroup) · deux sites',
+    desc: 'Hôtel 3★ à Genève · site vitrine',
     also: {
       name: 'Hôtel Drake Longchamp',
       url: 'https://hdlge.ch/',
       preview: '/previews/Hotel Drake Longchamp.png',
-      desc: 'Même groupe · second hôtel à Genève',
+      desc: 'Hôtel 3★ à Genève · site vitrine',
     },
   },
   {
     name: "Couverture de l'Helpe",
     url: 'https://couverture-helpe.fr/',
     preview: "/previews/Couverture de l'Helpe.png",
-    desc: 'Artisan couvreur · site vitrine',
+    desc: 'Couverture & toiture · site vitrine',
   },
   {
     name: 'Le Phoenix Dansant',
     url: 'https://lephoenixdansant.fr/',
     preview: '/previews/Le Phoenix Dansant.png',
-    desc: 'Association de Qi Gong & Tai Chi · site one-page',
+    desc: 'Qi Gong & Tai Chi · site one-page',
   },
   {
     name: 'Creux de Genthod',
@@ -94,13 +94,13 @@ export const projects: Project[] = [
     name: "Le Mas d'Hortense",
     url: 'https://lemasdhortense-boutique.fr/',
     preview: '/previews/Le Mas d Hortense.png',
-    desc: 'Déco artisanale du Nord · boutique en ligne',
+    desc: 'Décoration artisanale · boutique en ligne',
   },
   {
     name: 'Qavjar',
     url: 'https://qavjar.com/',
     preview: '/previews/Qavjar.png',
-    desc: 'Caviar & vodka premium · site vitrine en anglais',
+    desc: 'Caviar & vodka premium · site vitrine EN/FR/DE',
   },
   {
     name: 'Sunset Fitness',
@@ -120,6 +120,6 @@ export const personalProjects: Project[] = [
   {
     name: 'Ma Boucle',
     url: 'https://boucle.arnaudduthoit.fr/',
-    desc: 'Générateur de boucles de course · 3 boucles notées sur 100, routes sûres, export GPX (Garmin, Strava), appli installable',
+    desc: 'Course à pied · générateur de parcours + GPX',
   },
 ];

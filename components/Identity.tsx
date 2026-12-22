@@ -66,6 +66,11 @@ export default function Identity({ theme, t }: Props) {
           <span className="sr-only"> — Développeur web &amp; intégrateur IA dans les Hauts-de-France</span>
         </h1>
 
+        {/* Signature (en rétro, c'est le bandeau défilant qui joue ce rôle) */}
+        {!isRetro && (
+          <p data-g="offer" className={`${noTopMargin(t.tagline)} mt-1`}>nerd. running. passionné.</p>
+        )}
+
         {/* Offre : ce que le visiteur peut confier, pour qui et où */}
         <p
           data-g="offer"
@@ -206,7 +211,6 @@ export default function Identity({ theme, t }: Props) {
           {about.map((para, i) => (
             <p key={i} data-g="about-p">{para}</p>
           ))}
-          {!isRetro && <p data-g="about-p" className="italic opacity-80">nerd. running. passionné.</p>}
         </div>
       </div>
 
