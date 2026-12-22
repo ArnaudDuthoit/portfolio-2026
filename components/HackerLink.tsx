@@ -54,7 +54,7 @@ export default function HackerLink({ label, className, href, target, prefix, act
   const sharedProps = { className, style, 'data-g': dataG, 'data-cursor-hover': active ? '' : undefined, ...handlers };
 
   if (href) {
-    return <a href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} {...sharedProps}>{prefix}{display}</a>;
+    return <a href={href} target={target} rel={target === '_blank' ? 'noopener noreferrer' : undefined} {...sharedProps}>{prefix}{display}{target === '_blank' && <span className="sr-only"> (nouvel onglet)</span>}</a>;
   }
 
   return <div {...sharedProps}>{prefix}{display}</div>;

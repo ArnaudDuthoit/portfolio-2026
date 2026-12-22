@@ -41,7 +41,7 @@ export default function Projects({ theme, t }: Props) {
   const gridCls = `grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 ${isRetro ? 'gap-y-2' : 'gap-y-3'}`;
 
   const slashes = !isRetro && (
-    <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
+    <span aria-hidden style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
   );
 
   // Une case de projet ; « big » agrandit le nom et la description (projets phares)
@@ -74,10 +74,10 @@ export default function Projects({ theme, t }: Props) {
     <div
       onMouseLeave={() => !isRetro && isPointer && setHovered(null)}
     >
-      <div data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
+      <h2 data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
         {slashes}
         Projets
-      </div>
+      </h2>
       {t.projectsNote && <span data-g="projects-note" className={t.projectsNote}>travaux choisis — pas tous.</span>}
 
       {/* ── Projets phares : en tête, en plus grand ── */}
@@ -100,10 +100,10 @@ export default function Projects({ theme, t }: Props) {
       {/* ── Projet perso ── */}
       {personalProjects.length > 0 && (
       <div>
-        <div data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
+        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
           {slashes}
           Projet perso
-        </div>
+        </h2>
         {personalProjects.map(project => renderProject(project))}
       </div>
       )}
@@ -111,10 +111,10 @@ export default function Projects({ theme, t }: Props) {
       {/* ── En cours (masqué si vide) ── */}
       {wipProjects.length > 0 && (
       <div>
-        <div data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
+        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
           {slashes}
           En cours
-        </div>
+        </h2>
 
         {wipProjects.map(({ name, url, status }) => (
           <div
@@ -148,6 +148,7 @@ export default function Projects({ theme, t }: Props) {
                   }`}
                 >
                   {name}
+                  <span className="sr-only"> (nouvel onglet)</span>
                 </a>
               ) : name}
               {status && (
