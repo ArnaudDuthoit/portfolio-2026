@@ -34,37 +34,39 @@ export default function Projects({ theme, t }: Props) {
 
 
   const featured = projects.filter(p => p.featured);
-  const others = projects.filter(p => !p.featured);
+  // Les seconds sites d'un même client ont leur propre case, pour que la grille reste régulière
+  const others = projects.filter(p => !p.featured).flatMap(p => (p.also ? [p, p.also] : [p]));
 
-  // Une ligne de projet ; « big » agrandit le nom et la description (projets phares)
-  const renderProject = (project: Project, big: boolean) => {
-    const items = project.also ? [project, project.also] : [project];
-    const linkCls = big && !isRetro ? `${t.projectLink} !text-[0.95rem]` : t.projectLink;
-    const descCls = big && !isRetro ? `${t.projectDesc} !text-[0.75rem]` : t.projectDesc;
-    const rowCls = big ? t.projectRow : `${isRetro ? 'mb-2' : 'mb-3'}`;
+  // Même grille de 3 colonnes pour toutes les rubriques : les titres et les projets s'alignent
+  const gridCls = `grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 ${isRetro ? 'gap-y-2' : 'gap-y-3'}`;
+
+  const slashes = !isRetro && (
+    <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
+  );
+
+  // Une case de projet ; « big » agrandit le nom et la description (projets phares)
+  // Description « secteur · mission » : une ligne chacun sur PC, à la suite sur mobile
+  const renderProject = (project: Project, big = false) => {
+    const [sector, ...mission] = (project.desc ?? '').split(' · ');
     return (
-      <div key={project.name} data-g="project-link" className={`${rowCls} break-inside-avoid`}>
-        <div className="flex flex-wrap items-baseline gap-x-3">
-          {items.map((item, j) => (
-            <span key={item.name} className="contents">
-              {j > 0 && (
-                <span aria-hidden className={`font-mono text-[0.75rem] ${isRetro ? 'text-[#800000]' : theme === 'light' ? 'text-[#999]' : 'text-[#555]'}`}>/</span>
-              )}
-              <span onMouseEnter={() => !isRetro && isPointer && setHovered(item)}>
-                <HackerLink
-                  label={item.name}
-                  href={item.url}
-                  target="_blank"
-                  className={linkCls}
-                  prefix={<ExternalIcon />}
-                  active={!isRetro}
-                />
-              </span>
-            </span>
-          ))}
+    <div key={project.name} data-g="project-link" className="min-w-0">
+      <span onMouseEnter={() => !isRetro && isPointer && setHovered(project)}>
+        <HackerLink
+          label={project.name}
+          href={project.url}
+          target="_blank"
+          className={big && !isRetro ? `${t.projectLink} !text-[0.95rem]` : t.projectLink}
+          prefix={<ExternalIcon />}
+          active={!isRetro}
+        />
+      </span>
+      {project.desc && (
+        <div className={big && !isRetro ? `${t.projectDesc} !text-[0.7rem]` : t.projectDesc}>
+          <span className="lg:block">{sector}</span>
+          {mission.length > 0 && <><span className="lg:hidden"> · </span><span className="lg:block">{mission.join(' · ')}</span></>}
         </div>
-        {project.desc && <div className={descCls}>{project.desc}</div>}
-      </div>
+      )}
+    </div>
     );
   };
 
@@ -73,48 +75,44 @@ export default function Projects({ theme, t }: Props) {
       onMouseLeave={() => !isRetro && isPointer && setHovered(null)}
     >
       <div data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
-        {!isRetro && <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>}
+        {slashes}
         Projets
       </div>
       {t.projectsNote && <span data-g="projects-note" className={t.projectsNote}>travaux choisis — pas tous.</span>}
 
       {/* ── Projets phares : en tête, en plus grand ── */}
-      <div className={isRetro ? 'mb-3' : 'mb-8'}>
+      <div className={`${gridCls} ${isRetro ? 'mb-4' : 'mb-8'}`}>
         {featured.map(project => renderProject(project, true))}
       </div>
 
-      {/* ── Autres réalisations : liste compacte sur deux colonnes ── */}
-      <div data-g="projects-note" className={`${t.sectionLabel} !text-[0.6rem] !mb-3`}>
+      {/* ── Autres réalisations ── */}
+      <div data-g="projects-note" className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4'}`}>
+        {slashes}
         Autres réalisations
       </div>
-      <div className="lg:columns-2 lg:gap-x-[4vw]">
-        {others.map(project => renderProject(project, false))}
+      <div className={gridCls}>
+        {others.map(project => renderProject(project))}
       </div>
+
+      {/* ── Dernière rangée : projet perso, en cours, contact ── */}
+      <div className={`grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 gap-y-6 ${isRetro ? 'mt-4' : 'mt-8'}`}>
 
       {/* ── Projet perso ── */}
       {personalProjects.length > 0 && (
-      <div className={isRetro ? 'mt-3' : 'mt-6'}>
-        <div data-g="wip-label" className={`${t.socialLabel} ${isRetro ? 'animate-flash' : ''}`}>
-          {!isRetro && (
-            <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
-          )}
+      <div>
+        <div data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
+          {slashes}
           Projet perso
         </div>
-        {personalProjects.map(project => (
-          <div key={project.name} data-g="wip-item">
-            {renderProject(project, false)}
-          </div>
-        ))}
+        {personalProjects.map(project => renderProject(project))}
       </div>
       )}
 
       {/* ── En cours (masqué si vide) ── */}
       {wipProjects.length > 0 && (
-      <div className={isRetro ? 'mt-3' : 'mt-6'}>
-        <div data-g="wip-label" className={`${t.socialLabel} ${isRetro ? 'animate-flash' : ''}`}>
-          {!isRetro && (
-            <span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
-          )}
+      <div>
+        <div data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
+          {slashes}
           En cours
         </div>
 
@@ -137,7 +135,7 @@ export default function Projects({ theme, t }: Props) {
               font-mono
               ${isRetro
                 ? 'text-[0.75rem] text-black'
-                : `text-[0.8rem] ${theme === 'light' ? 'text-[#666]' : 'text-[#888]'}`
+                : `text-[0.75rem] ${theme === 'light' ? 'text-[#444]' : 'text-[#bbb]'}`
               }
             `}>
               {url ? (
@@ -153,7 +151,7 @@ export default function Projects({ theme, t }: Props) {
                 </a>
               ) : name}
               {status && (
-                <span className={`ml-2 ${isRetro ? 'text-[#800000] italic' : 'italic text-[0.7rem]'}`}>
+                <span className={`ml-2 ${isRetro ? 'text-[#800000] italic' : 'italic text-[0.65rem]'}`}>
                   · {status}
                 </span>
               )}
@@ -163,14 +161,15 @@ export default function Projects({ theme, t }: Props) {
       </div>
       )}
 
-      {/* ── Appel à l'action en fin de liste ── */}
-      <div data-g="cta" className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${isRetro ? 'mt-4' : 'mt-8'}`}>
-        <span className={isRetro
-          ? 'font-retro-body text-[0.8rem] text-[#800000]'
-          : `font-mono text-[0.75rem] ${theme === 'light' ? 'text-[#444]' : 'text-[#ccc]'}`}>
+      {/* ── Appel à l'action ── */}
+      <div data-g="cta">
+        <div className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4'}`}>
+          {slashes}
           Envie d’échanger ?
-        </span>
-        <ContactButton theme={theme} />
+        </div>
+        <div><ContactButton theme={theme} /></div>
+      </div>
+
       </div>
 
       {/* Hover preview — modern mode only, projets avec preview uniquement */}

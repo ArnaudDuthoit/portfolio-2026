@@ -9,7 +9,7 @@ export interface Project {
   status?: string;
   /** Projet phare : affiché en tête, en plus grand */
   featured?: boolean;
-  /** Second site affiché sur la même ligne (ex. deux sites d'un même client) */
+  /** Second site d'un même client : affiché juste après, dans sa propre case */
   also?: Project;
 }
 
@@ -57,6 +57,7 @@ export const projects: Project[] = [
       name: 'Copin Valenciennes',
       url: 'https://copin-chauffage-valenciennes.fr/',
       preview: '/previews/Copin Valenciennes.png',
+      desc: 'Même client · secteur de Valenciennes',
     },
   },
   {
@@ -68,6 +69,7 @@ export const projects: Project[] = [
       name: 'Hôtel Drake Longchamp',
       url: 'https://hdlge.ch/',
       preview: '/previews/Hotel Drake Longchamp.png',
+      desc: 'Même groupe · second hôtel à Genève',
     },
   },
   {

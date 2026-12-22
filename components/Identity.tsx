@@ -45,7 +45,7 @@ export default function Identity({ theme, t }: Props) {
 
 
   return (
-    <div className="flex flex-col" style={{ gap: isRetro ? '1.5rem' : '1.5rem' }}>
+    <div className="flex flex-col gap-6 lg:[@media(max-height:800px)]:gap-4">
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -148,7 +148,7 @@ export default function Identity({ theme, t }: Props) {
         ) : (
           /* Moderne : photo à gauche, coordonnées + réseaux à droite (gain de hauteur) */
           <div className="mt-4 flex gap-4 items-start">
-            <div data-g="photo" className="w-[110px] h-[135px] flex-shrink-0 overflow-hidden relative">
+            <div data-g="photo" className="w-[110px] h-[135px] lg:[@media(max-height:800px)]:w-[90px] lg:[@media(max-height:800px)]:h-[110px] flex-shrink-0 overflow-hidden relative">
               <Image
                 src="/Photo arnaud moderne.png"
                 alt="Arnaud Duthoit"
