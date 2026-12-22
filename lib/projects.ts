@@ -91,10 +91,10 @@ export const projects: Project[] = [
     desc: 'Restaurant au bord du Léman · site vitrine',
   },
   {
-    name: 'Château la Marlière',
-    url: 'https://chateaudelamarliere.com/',
-    preview: '/previews/Chateau Marlière Fourmies.png',
-    desc: 'Hôtel à Fourmies · site vitrine',
+    name: "Le Mas d'Hortense",
+    url: 'https://lemasdhortense-boutique.fr/',
+    preview: '/previews/Le Mas d Hortense.png',
+    desc: 'Déco artisanale du Nord · boutique en ligne',
   },
   {
     name: 'Qavjar',
@@ -112,7 +112,6 @@ export const projects: Project[] = [
 
 export const wipProjects: Project[] = [
   { name: 'DH Coaching',     url: 'https://dh-formation-action.fr/',    status: 'refonte',      wip: true },
-  { name: "Mas d'Hortense",  url: 'https://lemasdhortense-boutique.fr/', status: 'construction', wip: true },
   { name: 'Eco Technique',   url: 'https://eco-technique.fr/',          status: 'refonte',      wip: true },
 ];
 
