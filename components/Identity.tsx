@@ -24,7 +24,8 @@ const noTopMargin = (cls: string) => cls.replace(/\bmt-\S+/, '');
 const about = [
   "Développeur web & Intégrateur IA, je conçois, optimise et fais évoluer des sites et des outils en ligne.",
   "Après plusieurs années dans la maintenance industrielle, j’ai gardé une approche très terrain : comprendre les besoins, analyser les problèmes et construire des solutions fiables, utiles et simples à prendre en main.",
-  "Aujourd’hui, je travaille au plus près des métiers sur la création de sites internet, la visibilité en ligne, la communication digitale, l’analyse des performances et l’amélioration continue de leurs outils numériques.",
+  "Aujourd’hui, je travaille au plus près des métiers sur la création de sites vitrines et e-commerce, la visibilité en ligne, la communication digitale, l’analyse des performances et l’amélioration continue de leurs outils numériques.",
+  "Je mène chaque projet de bout en bout, du cadrage à la mise en production puis au suivi, en intégrant dès le départ la sécurité, le RGPD et l’accessibilité, avec le RGAA comme référence.",
   "Je développe aussi des automatisations et des outils clé en main, parfois intégrant l’intelligence artificielle, pour aider les entreprises à gagner du temps, structurer leurs données et simplifier leurs processus.",
   "Mon objectif : concevoir des solutions concrètes, cohérentes et adaptées aux vrais besoins de chaque activité.",
 ];
@@ -197,11 +198,11 @@ export default function Identity({ theme, t }: Props) {
 
       {/* ── À propos ── */}
       <div>
-        <div data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3`}>
+        <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3`}>
           {isRetro
             ? '📝 À propos'
-            : <><span style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>À propos</>}
-        </div>
+            : <><span aria-hidden style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>À propos</>}
+        </h2>
         <div
           className={isRetro
             ? 'font-retro-body text-[0.75rem] leading-snug text-black space-y-2'

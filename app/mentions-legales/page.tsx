@@ -50,7 +50,7 @@ export default function MentionsLegales() {
             de l’agence{' '}
             <a href="https://canopea-webmarketing.fr" target="_blank" rel="noopener noreferrer" className={link}>
               Canopea - Agence de Com’
-            </a>
+            <span className="sr-only"> (nouvel onglet)</span></a>
             , qui prend en charge les demandes de projet reçues par ce site.
           </p>
         </Section>
@@ -62,7 +62,7 @@ export default function MentionsLegales() {
             7, place de la Gare, BP 70109, 57201 Sarreguemines Cedex, France
             <br />
             Téléphone : 08 05 54 21 80 ·{' '}
-            <a href="https://www.ionos.fr" target="_blank" rel="noopener noreferrer" className={link}>www.ionos.fr</a>
+            <a href="https://www.ionos.fr" target="_blank" rel="noopener noreferrer" className={link}>www.ionos.fr<span className="sr-only"> (nouvel onglet)</span></a>
           </p>
         </Section>
 
@@ -120,7 +120,7 @@ export default function MentionsLegales() {
             données, ainsi que du droit de retirer votre consentement. Écrivez à{' '}
             <a href="mailto:contact@arnaudduthoit.fr" className={link}>contact@arnaudduthoit.fr</a>. Si vous estimez
             que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (
-            <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className={link}>www.cnil.fr</a>).
+            <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className={link}>www.cnil.fr<span className="sr-only"> (nouvel onglet)</span></a>).
           </p>
         </Section>
 

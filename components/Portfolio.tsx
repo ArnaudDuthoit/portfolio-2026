@@ -41,7 +41,8 @@ export default function Portfolio() {
     const saved = localStorage.getItem('portfolio-theme') as Theme | null;
     if (saved && VALID_THEMES.includes(saved)) setTheme(saved);
 
-    if (localStorage.getItem('portfolio-booted') === '1') setLoaded(true);
+    // Intro passée si déjà vue, ou si le visiteur a demandé moins d'animations (réglage système)
+    if (localStorage.getItem('portfolio-booted') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) setLoaded(true);
   }, []);
 
   const applyTheme = (next: Theme) => {
