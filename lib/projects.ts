@@ -119,7 +119,7 @@ export const wipProjects: Project[] = [
 export const personalProjects: Project[] = [
   {
     name: 'Ma Boucle',
-    url: 'https://github.com/ArnaudDuthoit/ma-boucle',
+    url: 'https://boucle.arnaudduthoit.fr/',
     desc: 'Générateur de boucles de course · 3 boucles notées sur 100, routes sûres, export GPX (Garmin, Strava), appli installable',
   },
 ];

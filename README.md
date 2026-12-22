@@ -10,7 +10,7 @@ une méthode : comprendre le processus métier d'abord, automatiser ensuite, et 
 - **Projets phares** : Getlink Group, Europorte et TPS (site FR/EN/NL avec calculateur sur mesure).
 - **Autres réalisations** : sites vitrines, refontes et SEO pour des entreprises, artisans, hôtels et associations.
 - **En cours** : les chantiers du moment.
-- **Projet perso** : [Ma Boucle](https://github.com/ArnaudDuthoit/ma-boucle), un générateur de boucles de course à pied.
+- **Projet perso** : [Ma Boucle](https://boucle.arnaudduthoit.fr/), un générateur de boucles de course à pied.
 
 ## Organisation du dépôt
 
