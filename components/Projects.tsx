@@ -8,7 +8,7 @@ import HackerLink from './HackerLink';
 import ContactButton from './ContactButton';
 
 const ExternalIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden className="shrink-0 self-start mt-[0.3em]">
     <path d="M7 1h4v4M11 1L5 7M2 3h3M2 3v7h7V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
   </svg>
 );

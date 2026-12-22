@@ -10,7 +10,7 @@ const SITE = 'https://arnaudduthoit.fr';
 export function GET() {
   const projectLines = projects.flatMap(p => {
     const main = `- [${p.name}](${p.url}): ${p.desc ?? ''}`.trimEnd();
-    return p.also ? [main, `- [${p.also.name}](${p.also.url}): même client que ${p.name}`] : [main];
+    return p.also ? [main, `- [${p.also.name}](${p.also.url}): ${p.also.desc ?? ''} (même client que ${p.name})`] : [main];
   });
 
   const wipLines = wipProjects.map(p =>
