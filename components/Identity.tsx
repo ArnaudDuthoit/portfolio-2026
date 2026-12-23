@@ -45,7 +45,7 @@ export default function Identity({ theme, t }: Props) {
 
   return (
     // PC : la colonne prend la hauteur des projets, l'espace restant est réparti entre les paragraphes
-    <div className={`flex flex-col gap-6 ${isRetro ? '' : 'lg:h-full'}`}>
+    <div className={`flex flex-col gap-6 ${isRetro ? '' : 'lg:h-full compact:gap-3'}`}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -57,7 +57,7 @@ export default function Identity({ theme, t }: Props) {
 
         <h1
           data-g="name"
-          className={`${t.name} ${isRetro ? 'animate-glitch' : ''}`}
+          className={`${t.name} ${isRetro ? 'animate-glitch' : 'compact:leading-tight'}`}
           style={isRetro ? { fontFamily: '"Arial Black", Arial, sans-serif', textShadow: '2px 2px #fff, 3px 3px #000' } : {}}
         >
           Arnaud Duthoit
@@ -152,7 +152,7 @@ export default function Identity({ theme, t }: Props) {
           </>
         ) : (
           /* Moderne : photo à gauche, coordonnées + réseaux à droite (gain de hauteur) */
-          <div className="mt-4 flex gap-4 items-start">
+          <div className="mt-4 compact:mt-3 flex gap-4 items-start">
             <div data-g="photo" className="w-[110px] h-[135px] lg:[@media(max-height:800px)]:w-[90px] lg:[@media(max-height:800px)]:h-[110px] flex-shrink-0 overflow-hidden relative">
               <Image
                 src="/Photo arnaud moderne.png"
@@ -197,7 +197,7 @@ export default function Identity({ theme, t }: Props) {
 
       {/* ── À propos ── */}
       <div className={isRetro ? '' : 'lg:flex-1 lg:flex lg:flex-col'}>
-        <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3`}>
+        <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3 ${isRetro ? '' : 'compact:mb-2'}`}>
           {isRetro
             ? '📝 À propos'
             : <><span aria-hidden style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>À propos</>}
@@ -205,7 +205,7 @@ export default function Identity({ theme, t }: Props) {
         <div
           className={isRetro
             ? 'font-retro-body text-[0.75rem] leading-snug text-black space-y-2'
-            : `font-mono text-[0.7rem] leading-relaxed flex flex-col gap-2 lg:flex-1 lg:justify-between ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
+            : `font-mono text-[0.7rem] leading-relaxed compact:leading-normal flex flex-col gap-2 compact:gap-1.5 lg:flex-1 lg:justify-between ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
           style={isRetro ? { border: '2px inset #808080', background: '#d4d0c8', padding: '6px 8px' } : {}}
         >
           {about.map((para, i) => (
