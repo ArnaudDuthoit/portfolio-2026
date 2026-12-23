@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* « compact: » — PC à écran peu haut : espacements resserrés pour que tout tienne sans défiler */
+@custom-variant compact {
+  @media (min-width: 64rem) and (max-height: 700px), (min-width: 64rem) and (max-width: 1400px) and (max-height: 770px) {
+    @slot;
+  }
+}
+
 @theme {
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-retro-body: "Comic Sans MS", "Comic Sans", cursive;

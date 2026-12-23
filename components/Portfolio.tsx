@@ -159,7 +159,7 @@ export default function Portfolio() {
     }} />}
     <div
       ref={portfolioRef}
-      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:[@media(max-height:800px)]:pt-[3vh] lg:pb-[3vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''} ${isClickGlitch ? 'click-jitter' : ''}`}
+      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:[@media(max-height:800px)]:pt-[3vh] lg:pb-[3vh] compact:pb-[1vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''} ${isClickGlitch ? 'click-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
       onClick={handleClickGlitch}
     >
@@ -337,13 +337,13 @@ export default function Portfolio() {
 
       </div> {/* /fixed bottom-right wrapper */}
 
-      <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] gap-10 md:gap-12 lg:gap-[5vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'flex-1' : ''}`}>
+      <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] gap-10 md:gap-12 lg:gap-[5vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'flex-1 content-start lg:items-stretch' : ''}`}>
         <section aria-label="Identité"><Identity  theme={theme} t={t} /></section>
         <section id="projets" aria-label="Projets"><Projects  theme={theme} t={t} /></section>
       </main>
 
       {/* ── Pied de page : mentions légales, confidentialité, cookies ── */}
-      <div className={`mt-6 lg:mt-3 flex flex-wrap gap-x-5 font-mono text-[0.55rem] [&>*]:py-1.5 [&>*]:inline-block tracking-[0.08em] uppercase ${
+      <div className={`mt-6 lg:mt-3 ${isRetro ? '' : 'compact:mt-1'} flex flex-wrap gap-x-5 font-mono text-[0.55rem] [&>*]:py-1.5 [&>*]:inline-block tracking-[0.08em] uppercase ${
         isRetro ? 'text-[#000080]' : theme === 'light' ? 'text-[#666]' : 'text-[#888]'
       }`}>
         {[

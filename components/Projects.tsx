@@ -38,7 +38,7 @@ export default function Projects({ theme, t }: Props) {
   const others = projects.filter(p => !p.featured).flatMap(p => (p.also ? [p, p.also] : [p]));
 
   // Même grille de 3 colonnes pour toutes les rubriques : les titres et les projets s'alignent
-  const gridCls = `grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 ${isRetro ? 'gap-y-2' : 'gap-y-3'}`;
+  const gridCls = `grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 ${isRetro ? 'gap-y-2' : 'gap-y-3 compact:gap-y-1.5'}`;
 
   const slashes = !isRetro && (
     <span aria-hidden style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
@@ -72,35 +72,42 @@ export default function Projects({ theme, t }: Props) {
 
   return (
     <div
+      className={isRetro ? '' : 'lg:h-full lg:flex lg:flex-col'}
       onMouseLeave={() => !isRetro && isPointer && setHovered(null)}
     >
-      <h2 data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : ''}`}>
-        {slashes}
-        Projets
-      </h2>
-      {t.projectsNote && <span data-g="projects-note" className={t.projectsNote}>travaux choisis — pas tous.</span>}
+      {/* Titre et note sur une ligne. PC : le repère invisible a la taille du nom « Arnaud Duthoit »,
+          ce qui cale les deux textes sur la même ligne de base */}
+      <div className={isRetro ? '' : 'flex flex-wrap items-baseline gap-x-4 mb-5 lg:mb-3 compact:mb-1.5'}>
+        {!isRetro && <span aria-hidden className={`${t.name} hidden lg:inline-block compact:leading-tight w-0 -mr-4`}>&#8203;</span>}
+        <h2 data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-0'}`}>
+          {slashes}
+          Projets
+        </h2>
+        {t.projectsNote && <span data-g="projects-note" className={`${t.projectsNote} ${isRetro ? '' : '!m-0'}`}>travaux choisis — pas tous.</span>}
+      </div>
 
       {/* ── Projets phares : en tête, en plus grand ── */}
-      <div className={`${gridCls} ${isRetro ? 'mb-4' : 'mb-8'}`}>
+      <div className={`${gridCls} ${isRetro ? 'mb-4' : 'mb-8 compact:mb-4'}`}>
         {featured.map(project => renderProject(project, true))}
       </div>
 
       {/* ── Autres réalisations ── */}
-      <div data-g="projects-note" className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4'}`}>
+      <div data-g="projects-note" className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4 compact:!mb-2'}`}>
         {slashes}
         Autres réalisations
       </div>
-      <div className={gridCls}>
+      {/* Si le texte de gauche est plus haut, ces rangées s'espacent pour que les deux colonnes finissent ensemble */}
+      <div className={`${gridCls} ${isRetro ? '' : 'lg:flex-1 lg:content-between'}`}>
         {others.map(project => renderProject(project))}
       </div>
 
       {/* ── Dernière rangée : projet perso, en cours, contact ── */}
-      <div className={`grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 gap-y-6 ${isRetro ? 'mt-4' : 'mt-8'}`}>
+      <div className={`grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 gap-y-6 ${isRetro ? 'mt-4' : 'mt-8 compact:mt-4'}`}>
 
       {/* ── Projet perso ── */}
       {personalProjects.length > 0 && (
       <div>
-        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
+        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4 compact:!mb-2'}`}>
           {slashes}
           Projet perso
         </h2>
@@ -111,7 +118,7 @@ export default function Projects({ theme, t }: Props) {
       {/* ── En cours (masqué si vide) ── */}
       {wipProjects.length > 0 && (
       <div>
-        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4'}`}>
+        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4 compact:!mb-2'}`}>
           {slashes}
           En cours
         </h2>
@@ -164,7 +171,7 @@ export default function Projects({ theme, t }: Props) {
 
       {/* ── Appel à l'action ── */}
       <div data-g="cta">
-        <div className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4'}`}>
+        <div className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4 compact:!mb-2'}`}>
           {slashes}
           Envie d’échanger ?
         </div>

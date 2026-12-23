@@ -22,12 +22,10 @@ const socials = [
 const noTopMargin = (cls: string) => cls.replace(/\bmt-\S+/, '');
 
 const about = [
-  "Développeur web & Intégrateur IA, je conçois, optimise et fais évoluer des sites et des outils en ligne.",
-  "Après plusieurs années dans la maintenance industrielle, j’ai gardé une approche très terrain : comprendre les besoins, analyser les problèmes et construire des solutions fiables, utiles et simples à prendre en main.",
-  "Aujourd’hui, je travaille au plus près des métiers sur la création de sites vitrines et e-commerce, la visibilité en ligne, la communication digitale, l’analyse des performances et l’amélioration continue de leurs outils numériques.",
-  "Je mène chaque projet de bout en bout, du cadrage à la mise en production puis au suivi, en intégrant dès le départ la sécurité, le RGPD et l’accessibilité, avec le RGAA comme référence.",
-  "Je développe aussi des automatisations et des outils clé en main, parfois intégrant l’intelligence artificielle, pour aider les entreprises à gagner du temps, structurer leurs données et simplifier leurs processus.",
-  "Mon objectif : concevoir des solutions concrètes, cohérentes et adaptées aux vrais besoins de chaque activité.",
+  "Développeur web & intégrateur IA, je crée et fais évoluer des sites vitrines, des boutiques en ligne et des outils clé en main.",
+  "De mes années dans la maintenance industrielle, j’ai gardé une approche terrain : comprendre le besoin, analyser le problème, livrer une solution fiable et simple à prendre en main.",
+  "Je mène chaque projet de bout en bout, du cadrage au suivi, en intégrant dès le départ la sécurité, le RGPD et l’accessibilité. J’optimise aussi les performances, pour des sites rapides et bien référencés.",
+  "Je développe aussi des automatisations, avec l’IA quand elle est utile, pour faire gagner du temps aux entreprises et simplifier leurs processus.",
 ];
 
 interface Props {
@@ -46,7 +44,8 @@ export default function Identity({ theme, t }: Props) {
 
 
   return (
-    <div className="flex flex-col gap-6 lg:[@media(max-height:800px)]:gap-4">
+    // PC : la colonne prend la hauteur des projets, l'espace restant est réparti entre les paragraphes
+    <div className={`flex flex-col gap-6 ${isRetro ? '' : 'lg:h-full compact:gap-3'}`}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -58,7 +57,7 @@ export default function Identity({ theme, t }: Props) {
 
         <h1
           data-g="name"
-          className={`${t.name} ${isRetro ? 'animate-glitch' : ''}`}
+          className={`${t.name} ${isRetro ? 'animate-glitch' : 'compact:leading-tight'}`}
           style={isRetro ? { fontFamily: '"Arial Black", Arial, sans-serif', textShadow: '2px 2px #fff, 3px 3px #000' } : {}}
         >
           Arnaud Duthoit
@@ -153,7 +152,7 @@ export default function Identity({ theme, t }: Props) {
           </>
         ) : (
           /* Moderne : photo à gauche, coordonnées + réseaux à droite (gain de hauteur) */
-          <div className="mt-4 flex gap-4 items-start">
+          <div className="mt-4 compact:mt-3 flex gap-4 items-start">
             <div data-g="photo" className="w-[110px] h-[135px] lg:[@media(max-height:800px)]:w-[90px] lg:[@media(max-height:800px)]:h-[110px] flex-shrink-0 overflow-hidden relative">
               <Image
                 src="/Photo arnaud moderne.png"
@@ -197,8 +196,8 @@ export default function Identity({ theme, t }: Props) {
       </div>
 
       {/* ── À propos ── */}
-      <div>
-        <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3`}>
+      <div className={isRetro ? '' : 'lg:flex-1 lg:flex lg:flex-col'}>
+        <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3 ${isRetro ? '' : 'compact:mb-2'}`}>
           {isRetro
             ? '📝 À propos'
             : <><span aria-hidden style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>À propos</>}
@@ -206,7 +205,7 @@ export default function Identity({ theme, t }: Props) {
         <div
           className={isRetro
             ? 'font-retro-body text-[0.75rem] leading-snug text-black space-y-2'
-            : `font-mono text-[0.7rem] leading-normal space-y-2 ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
+            : `font-mono text-[0.7rem] leading-relaxed compact:leading-normal flex flex-col gap-2 compact:gap-1.5 lg:flex-1 lg:justify-between ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
           style={isRetro ? { border: '2px inset #808080', background: '#d4d0c8', padding: '6px 8px' } : {}}
         >
           {about.map((para, i) => (
