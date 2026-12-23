@@ -75,11 +75,16 @@ export default function Projects({ theme, t }: Props) {
       className={isRetro ? '' : 'lg:h-full lg:flex lg:flex-col'}
       onMouseLeave={() => !isRetro && isPointer && setHovered(null)}
     >
-      <h2 data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : 'compact:mb-5'}`}>
-        {slashes}
-        Projets
-      </h2>
-      {t.projectsNote && <span data-g="projects-note" className={`${t.projectsNote} ${isRetro ? '' : 'compact:mb-3'}`}>travaux choisis — pas tous.</span>}
+      {/* Titre et note sur une ligne. PC : le repère invisible a la taille du nom « Arnaud Duthoit »,
+          ce qui cale les deux textes sur la même ligne de base */}
+      <div className={isRetro ? '' : 'flex flex-wrap items-baseline gap-x-4 mb-5 lg:mb-3 compact:mb-1.5'}>
+        {!isRetro && <span aria-hidden className={`${t.name} hidden lg:inline-block compact:leading-tight w-0 -mr-4`}>&#8203;</span>}
+        <h2 data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-0'}`}>
+          {slashes}
+          Projets
+        </h2>
+        {t.projectsNote && <span data-g="projects-note" className={`${t.projectsNote} ${isRetro ? '' : '!m-0'}`}>travaux choisis — pas tous.</span>}
+      </div>
 
       {/* ── Projets phares : en tête, en plus grand ── */}
       <div className={`${gridCls} ${isRetro ? 'mb-4' : 'mb-8 compact:mb-4'}`}>
