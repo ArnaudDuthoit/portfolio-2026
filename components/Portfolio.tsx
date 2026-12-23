@@ -159,7 +159,7 @@ export default function Portfolio() {
     }} />}
     <div
       ref={portfolioRef}
-      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 lg:px-[8vw] lg:pt-[5vh] lg:[@media(max-height:800px)]:pt-[3vh] lg:pb-[3vh] compact:pb-[1vh] ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''} ${isClickGlitch ? 'click-jitter' : ''}`}
+      className={`relative min-h-screen flex flex-col transition-colors duration-500 px-5 pt-8 pb-8 sm:px-10 sm:pt-10 ${isRetro ? 'lg:px-[8vw] lg:pt-[5vh] lg:[@media(max-height:800px)]:pt-[3vh] lg:pb-[3vh] compact:pb-[1vh]' : 'spacing-scale lg:px-[6vw] lg:pt-(--sp-l) lg:pb-(--sp-xs)'} ${t.wrapper} ${isGlitching ? 'switch-jitter' : ''} ${isClickGlitch ? 'click-jitter' : ''}`}
       style={isRetro ? { cursor: retroCursor } : {}}
       onClick={handleClickGlitch}
     >
@@ -343,7 +343,7 @@ export default function Portfolio() {
       </main>
 
       {/* ── Pied de page : mentions légales, confidentialité, cookies ── */}
-      <div className={`mt-6 lg:mt-3 ${isRetro ? '' : 'compact:mt-1'} flex flex-wrap gap-x-5 font-mono text-[0.55rem] [&>*]:py-1.5 [&>*]:inline-block tracking-[0.08em] uppercase ${
+      <div className={`mt-6 ${isRetro ? 'lg:mt-3' : 'lg:mt-(--sp-s)'} flex flex-wrap gap-x-5 font-mono text-[0.55rem] [&>*]:py-1.5 [&>*]:inline-block tracking-[0.08em] uppercase ${
         isRetro ? 'text-[#000080]' : theme === 'light' ? 'text-[#666]' : 'text-[#888]'
       }`}>
         {[

@@ -7,6 +7,26 @@
   }
 }
 
+/* Échelle d'espacement unique (thèmes moderne et clair) : tout part de --u, qui suit la hauteur d'écran sur PC.
+   xs : lignes d'un même groupe · s : titre → contenu · m : entre deux éléments · l : entre deux rubriques */
+.spacing-scale {
+  --u: 6px;
+  --sp-xs: var(--u);
+  --sp-s: calc(var(--u) * 2);
+  --sp-m: calc(var(--u) * 3);
+  --sp-l: calc(var(--u) * 6);
+}
+@media (min-width: 64rem) {
+  /* 510px ≈ hauteur des textes seuls ; plus sur un écran étroit, où ils passent sur davantage de lignes */
+  .spacing-scale { --text-h: 510px; --u: clamp(3px, calc((100svh - var(--text-h)) / 32), 11px); }
+}
+@media (min-width: 64rem) and (max-width: 1320px) {
+  .spacing-scale { --text-h: 540px; }
+}
+@media (min-width: 64rem) and (max-width: 1150px) {
+  .spacing-scale { --text-h: 630px; }
+}
+
 @theme {
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-retro-body: "Comic Sans MS", "Comic Sans", cursive;

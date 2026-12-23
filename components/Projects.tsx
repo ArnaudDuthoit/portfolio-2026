@@ -38,11 +38,14 @@ export default function Projects({ theme, t }: Props) {
   const others = projects.filter(p => !p.featured).flatMap(p => (p.also ? [p, p.also] : [p]));
 
   // Même grille de 3 colonnes pour toutes les rubriques : les titres et les projets s'alignent
-  const gridCls = `grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 ${isRetro ? 'gap-y-2' : 'gap-y-3 compact:gap-y-1.5'}`;
+  const gridCls = `grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 ${isRetro ? 'gap-y-2' : 'gap-y-(--sp-m)'}`;
 
   const slashes = !isRetro && (
     <span aria-hidden style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>
   );
+
+  // Séparation entre deux rubriques, extensible sur PC
+  const spacer = !isRetro && <div aria-hidden className="h-(--sp-l) lg:h-auto lg:min-h-(--sp-l) lg:flex-[1_0_var(--sp-l)]" />;
 
   // Une case de projet ; « big » agrandit le nom et la description (projets phares)
   // Description « secteur · mission » : une ligne chacun sur PC, à la suite sur mobile
@@ -50,7 +53,7 @@ export default function Projects({ theme, t }: Props) {
     const [sector, ...mission] = (project.desc ?? '').split(' · ');
     return (
     <div key={project.name} data-g="project-link" className="min-w-0">
-      <span onMouseEnter={() => !isRetro && isPointer && setHovered(project)}>
+      <span className={isRetro ? '' : 'flex'} onMouseEnter={() => !isRetro && isPointer && setHovered(project)}>
         <HackerLink
           label={project.name}
           href={project.url}
@@ -61,7 +64,7 @@ export default function Projects({ theme, t }: Props) {
         />
       </span>
       {project.desc && (
-        <div className={big && !isRetro ? `${t.projectDesc} !text-[0.7rem]` : t.projectDesc}>
+        <div className={isRetro ? t.projectDesc : `${t.projectDesc} !mt-0.5 ${big ? '!text-[0.7rem]' : ''}`}>
           <span className="lg:block">{sector}</span>
           {mission.length > 0 && <><span className="lg:hidden"> · </span><span className="lg:block">{mission.join(' · ')}</span></>}
         </div>
@@ -77,8 +80,8 @@ export default function Projects({ theme, t }: Props) {
     >
       {/* Titre et note sur une ligne. PC : le repère invisible a la taille du nom « Arnaud Duthoit »,
           ce qui cale les deux textes sur la même ligne de base */}
-      <div className={isRetro ? '' : 'flex flex-wrap items-baseline gap-x-4 mb-5 lg:mb-3 compact:mb-1.5'}>
-        {!isRetro && <span aria-hidden className={`${t.name} hidden lg:inline-block compact:leading-tight w-0 -mr-4`}>&#8203;</span>}
+      <div className={isRetro ? '' : 'flex flex-wrap items-baseline gap-x-4 mb-(--sp-s)'}>
+        {!isRetro && <span aria-hidden className={`${t.name} hidden lg:inline-block leading-tight w-0 -mr-4`}>&#8203;</span>}
         <h2 data-g="projects-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-0'}`}>
           {slashes}
           Projets
@@ -87,27 +90,31 @@ export default function Projects({ theme, t }: Props) {
       </div>
 
       {/* ── Projets phares : en tête, en plus grand ── */}
-      <div className={`${gridCls} ${isRetro ? 'mb-4' : 'mb-8 compact:mb-4'}`}>
+      <div className={`${gridCls} ${isRetro ? 'mb-4' : ''}`}>
         {featured.map(project => renderProject(project, true))}
       </div>
 
+      {spacer}
+
       {/* ── Autres réalisations ── */}
-      <div data-g="projects-note" className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4 compact:!mb-2'}`}>
+      <div data-g="projects-note" className={`${t.sectionLabel} ${isRetro ? '' : '!mb-(--sp-s)'}`}>
         {slashes}
         Autres réalisations
       </div>
-      {/* Si le texte de gauche est plus haut, ces rangées s'espacent pour que les deux colonnes finissent ensemble */}
-      <div className={`${gridCls} ${isRetro ? '' : 'lg:flex-1 lg:content-between'}`}>
+      {/* Si le texte de gauche est plus haut, l'écart est réparti également entre ces 3 interlignes et les 2 séparations de rubrique */}
+      <div className={`${gridCls} ${isRetro ? '' : 'lg:flex-[3_0_auto] lg:content-between'}`}>
         {others.map(project => renderProject(project))}
       </div>
 
+      {spacer}
+
       {/* ── Dernière rangée : projet perso, en cours, contact ── */}
-      <div className={`grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 gap-y-6 ${isRetro ? 'mt-4' : 'mt-8 compact:mt-4'}`}>
+      <div className={`grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6 ${isRetro ? 'gap-y-6 mt-4' : 'gap-y-(--sp-l)'}`}>
 
       {/* ── Projet perso ── */}
       {personalProjects.length > 0 && (
       <div>
-        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4 compact:!mb-2'}`}>
+        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-(--sp-s)'}`}>
           {slashes}
           Projet perso
         </h2>
@@ -118,7 +125,7 @@ export default function Projects({ theme, t }: Props) {
       {/* ── En cours (masqué si vide) ── */}
       {wipProjects.length > 0 && (
       <div>
-        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-4 compact:!mb-2'}`}>
+        <h2 data-g="wip-label" className={`${t.sectionLabel} ${isRetro ? 'animate-flash' : '!mb-(--sp-s)'}`}>
           {slashes}
           En cours
         </h2>
@@ -132,7 +139,7 @@ export default function Projects({ theme, t }: Props) {
             {/* Dot clignotant */}
             {!isRetro ? (
               <span
-                className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0 animate-pulse"
+                className="inline-block w-1.5 h-1.5 mx-[3px] rounded-full flex-shrink-0 animate-pulse"
                 style={{ background: theme === 'light' ? '#888' : '#4ade80' }}
               />
             ) : (
@@ -171,7 +178,7 @@ export default function Projects({ theme, t }: Props) {
 
       {/* ── Appel à l'action ── */}
       <div data-g="cta">
-        <div className={`${t.sectionLabel} ${isRetro ? '' : '!mb-4 compact:!mb-2'}`}>
+        <div className={`${t.sectionLabel} ${isRetro ? '' : '!mb-(--sp-s)'}`}>
           {slashes}
           Envie d’échanger ?
         </div>
