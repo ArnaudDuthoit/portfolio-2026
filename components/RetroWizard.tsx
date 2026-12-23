@@ -146,9 +146,9 @@ export default function RetroWizard({ onClose }: { onClose: () => void }) {
             <>
               {heading('Félicitations\u00a0!')}
               <p className="text-[0.8rem] leading-snug mt-3">
-                Le PC Pentium III est en rupture de stock depuis 1999. Nous vous remettons donc le lot de remplacement :
+                Le PC Pentium III est en rupture de stock depuis 1999. Je vous remets donc le lot de remplacement :
               </p>
-              <p className="text-[1rem] font-bold my-3 text-center text-[#800000]">un café avec Arnaud</p>
+              <p className="text-[1rem] font-bold my-3 text-center text-[#800000]">un café avec moi</p>
               <p className="text-[0.7rem] leading-snug">Winamp 2.0 non fourni. Sucre en option.</p>
             </>
           )}
