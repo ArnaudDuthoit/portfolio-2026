@@ -45,7 +45,7 @@ export default function Identity({ theme, t }: Props) {
 
   return (
     // PC : la colonne prend la hauteur des projets, l'espace restant est réparti entre les paragraphes
-    <div className={`flex flex-col gap-6 ${isRetro ? '' : 'lg:h-full compact:gap-3'}`}>
+    <div className={`flex flex-col ${isRetro ? 'gap-6' : 'gap-(--sp-l) lg:h-full'}`}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -57,7 +57,7 @@ export default function Identity({ theme, t }: Props) {
 
         <h1
           data-g="name"
-          className={`${t.name} ${isRetro ? 'animate-glitch' : 'compact:leading-tight'}`}
+          className={`${t.name} ${isRetro ? 'animate-glitch' : 'leading-tight'}`}
           style={isRetro ? { fontFamily: '"Arial Black", Arial, sans-serif', textShadow: '2px 2px #fff, 3px 3px #000' } : {}}
         >
           Arnaud Duthoit
@@ -68,7 +68,7 @@ export default function Identity({ theme, t }: Props) {
 
         {/* Signature (en rétro, c'est le bandeau défilant qui joue ce rôle) */}
         {!isRetro && (
-          <p data-g="offer" className={`${noTopMargin(t.tagline)} mt-1`}>nerd. running. passionné.</p>
+          <p data-g="offer" className={`${noTopMargin(t.tagline)} mt-(--sp-xs)`}>nerd. running. passionné.</p>
         )}
 
         {/* Offre : ce que le visiteur peut confier, pour qui et où */}
@@ -76,12 +76,12 @@ export default function Identity({ theme, t }: Props) {
           data-g="offer"
           className={isRetro
             ? 'font-sans font-bold text-[0.85rem] text-[#000080] mt-2 leading-snug'
-            : `font-mono text-[0.78rem] leading-snug mt-3 mb-2 ${theme === 'light' ? 'text-[#141414]' : 'text-[#e8e8e8]'}`}
+            : `font-mono text-[0.78rem] leading-snug mt-(--sp-s) ${theme === 'light' ? 'text-[#141414]' : 'text-[#e8e8e8]'}`}
         >
           Sites internet, référencement et automatisations IA, de l’analyse du besoin à la mise en ligne.
         </p>
 
-        <div data-g="role" className={t.role}>
+        <div data-g="role" className={isRetro ? t.role : `${noTopMargin(t.role)} mt-(--sp-s)`}>
           {isRetro && '★ '}Développeur @{' '}
           <HackerLink
             href="https://canopea-webmarketing.fr"
@@ -92,7 +92,7 @@ export default function Identity({ theme, t }: Props) {
           />
           {isRetro && ' ★'}
         </div>
-        <div data-g="role" className={`${t.expDate} mt-1`}>depuis janvier 2020</div>
+        <div data-g="role" className={`${t.expDate} ${isRetro ? 'mt-1' : 'mt-(--sp-xs)'}`}>depuis janvier 2020</div>
         {isRetro ? (
           <>
         {isRetro && (
@@ -152,7 +152,7 @@ export default function Identity({ theme, t }: Props) {
           </>
         ) : (
           /* Moderne : photo à gauche, coordonnées + réseaux à droite (gain de hauteur) */
-          <div className="mt-4 compact:mt-3 flex gap-4 items-start">
+          <div className="mt-(--sp-m) flex gap-4 items-stretch">
             <div data-g="photo" className="w-[110px] h-[135px] lg:[@media(max-height:800px)]:w-[90px] lg:[@media(max-height:800px)]:h-[110px] flex-shrink-0 overflow-hidden relative">
               <Image
                 src="/Photo arnaud moderne.png"
@@ -171,12 +171,12 @@ export default function Identity({ theme, t }: Props) {
                 className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
               />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex flex-col justify-between items-start gap-y-(--sp-xs)">
               <div data-g="location" className={noTopMargin(t.location)}>Aulnoye-Aymeries / Hauts-de-France</div>
-              <div className="mt-3">
+              <div>
                 <ContactButton theme={theme} data-g="email" />
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-4">
+              <div className="flex flex-wrap gap-x-4">
                 {socials.map(({ name, href }) => (
                   <HackerLink
                     key={name}
@@ -197,7 +197,7 @@ export default function Identity({ theme, t }: Props) {
 
       {/* ── À propos ── */}
       <div className={isRetro ? '' : 'lg:flex-1 lg:flex lg:flex-col'}>
-        <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3 ${isRetro ? '' : 'compact:mb-2'}`}>
+        <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} ${isRetro ? 'mb-3' : 'mb-(--sp-s)'}`}>
           {isRetro
             ? '📝 À propos'
             : <><span aria-hidden style={{ color: theme === 'light' ? '#aaa' : '#4ade80', marginRight: 10, letterSpacing: 'normal', textTransform: 'none' }}>//</span>À propos</>}
@@ -205,7 +205,7 @@ export default function Identity({ theme, t }: Props) {
         <div
           className={isRetro
             ? 'font-retro-body text-[0.75rem] leading-snug text-black space-y-2'
-            : `font-mono text-[0.7rem] leading-relaxed compact:leading-normal flex flex-col gap-2 compact:gap-1.5 lg:flex-1 lg:justify-between ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
+            : `font-mono text-[0.7rem] leading-relaxed compact:leading-normal flex flex-col gap-(--sp-m) lg:gap-(--sp-s) lg:flex-1 lg:justify-between ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
           style={isRetro ? { border: '2px inset #808080', background: '#d4d0c8', padding: '6px 8px' } : {}}
         >
           {about.map((para, i) => (
