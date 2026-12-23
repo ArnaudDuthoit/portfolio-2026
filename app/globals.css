@@ -261,6 +261,19 @@
   outline-color: #141414;
 }
 
+/* ─── Assistant rétro (fausse pub) ─── */
+.retro-wizard { overscroll-behavior: contain; }
+.retro-wizard::backdrop {
+  background: rgb(0 0 0 / 0.35);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.retro-wizard :focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+.retro-wizard input:focus-visible { outline-offset: 2px; }
+
 /* ─── Accessibilité : respect du paramètre OS ─── */
 @media (prefers-reduced-motion: reduce) {
   *,

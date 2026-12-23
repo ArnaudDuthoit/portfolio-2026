@@ -1,10 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import RetroWizard from './RetroWizard';
 
 export default function RetroAd() {
   const [closed, setClosed]     = useState(false);
   const [minimized, setMin]     = useState(false);
+  const [wizard, setWizard]     = useState(false);
   const [dragging, setDragging] = useState(false);
   const [pos, setPos]           = useState({ x: 0, y: 0 });
   const [origin, setOrigin]     = useState({ mx: 0, my: 0, px: 0, py: 0 });
@@ -22,6 +24,7 @@ export default function RetroAd() {
   const onMouseUp = () => setDragging(false);
 
   return (
+    <>
     <div className="hidden lg:block">
     <div
       className="fixed z-40 select-none"
@@ -119,6 +122,8 @@ export default function RetroAd() {
 
           {/* CTA Button */}
           <button
+            type="button"
+            onClick={() => setWizard(true)}
             className="animate-float mx-auto mb-2 block font-black text-[0.7rem] px-3 py-1 cursor-pointer hover:brightness-110 active:brightness-90"
             style={{
               background: 'linear-gradient(to bottom, #ff6600, #ff0000)',
@@ -142,5 +147,7 @@ export default function RetroAd() {
       )}
     </div>
     </div>
+    {wizard && <RetroWizard onClose={() => setWizard(false)} />}
+    </>
   );
 }
