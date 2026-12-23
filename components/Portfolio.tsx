@@ -337,7 +337,7 @@ export default function Portfolio() {
 
       </div> {/* /fixed bottom-right wrapper */}
 
-      <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] gap-10 md:gap-12 lg:gap-[5vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'flex-1' : ''}`}>
+      <main className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,5fr)] gap-10 md:gap-12 lg:gap-[5vw] mt-6 lg:mt-0 items-start ${!isRetro ? 'flex-1 content-start lg:items-stretch' : ''}`}>
         <section aria-label="Identité"><Identity  theme={theme} t={t} /></section>
         <section id="projets" aria-label="Projets"><Projects  theme={theme} t={t} /></section>
       </main>

@@ -44,7 +44,8 @@ export default function Identity({ theme, t }: Props) {
 
 
   return (
-    <div className="flex flex-col gap-6 lg:[@media(max-height:800px)]:gap-4">
+    // PC : la colonne prend la hauteur des projets, l'espace restant est réparti entre les paragraphes
+    <div className={`flex flex-col gap-6 ${isRetro ? '' : 'lg:h-full'}`}>
 
       {/* ── BLOC 1 : Identité ── */}
       <div>
@@ -195,7 +196,7 @@ export default function Identity({ theme, t }: Props) {
       </div>
 
       {/* ── À propos ── */}
-      <div>
+      <div className={isRetro ? '' : 'lg:flex-1 lg:flex lg:flex-col'}>
         <h2 data-g="about-label" className={`${t.socialLabel.replace(/\bmb-\S+/, '')} mb-3`}>
           {isRetro
             ? '📝 À propos'
@@ -204,7 +205,7 @@ export default function Identity({ theme, t }: Props) {
         <div
           className={isRetro
             ? 'font-retro-body text-[0.75rem] leading-snug text-black space-y-2'
-            : `font-mono text-[0.7rem] leading-normal space-y-2 ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
+            : `font-mono text-[0.7rem] leading-relaxed flex flex-col gap-2 lg:flex-1 lg:justify-between ${theme === 'light' ? 'text-[#555]' : 'text-[#b0b0b0]'}`}
           style={isRetro ? { border: '2px inset #808080', background: '#d4d0c8', padding: '6px 8px' } : {}}
         >
           {about.map((para, i) => (
