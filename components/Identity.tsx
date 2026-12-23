@@ -22,12 +22,10 @@ const socials = [
 const noTopMargin = (cls: string) => cls.replace(/\bmt-\S+/, '');
 
 const about = [
-  "Développeur web & Intégrateur IA, je conçois, optimise et fais évoluer des sites et des outils en ligne.",
-  "Après plusieurs années dans la maintenance industrielle, j’ai gardé une approche très terrain : comprendre les besoins, analyser les problèmes et construire des solutions fiables, utiles et simples à prendre en main.",
-  "Aujourd’hui, je travaille au plus près des métiers sur la création de sites vitrines et e-commerce, la visibilité en ligne, la communication digitale, l’analyse des performances et l’amélioration continue de leurs outils numériques.",
-  "Je mène chaque projet de bout en bout, du cadrage à la mise en production puis au suivi, en intégrant dès le départ la sécurité, le RGPD et l’accessibilité, avec le RGAA comme référence.",
-  "Je développe aussi des automatisations et des outils clé en main, parfois intégrant l’intelligence artificielle, pour aider les entreprises à gagner du temps, structurer leurs données et simplifier leurs processus.",
-  "Mon objectif : concevoir des solutions concrètes, cohérentes et adaptées aux vrais besoins de chaque activité.",
+  "Développeur web & intégrateur IA, je crée et fais évoluer des sites vitrines, des boutiques en ligne et des outils clé en main.",
+  "De mes années dans la maintenance industrielle, j’ai gardé une approche terrain : comprendre le besoin, analyser le problème, livrer une solution fiable et simple à prendre en main.",
+  "Je mène chaque projet de bout en bout, du cadrage au suivi, en intégrant dès le départ la sécurité, le RGPD et l’accessibilité (référence RGAA).",
+  "Je développe aussi des automatisations, avec l’IA quand elle est utile, pour faire gagner du temps aux entreprises et simplifier leurs processus.",
 ];
 
 interface Props {
