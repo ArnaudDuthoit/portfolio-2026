@@ -20,9 +20,18 @@ function useSavedTheme(): Theme | null {
   return theme;
 }
 
+// Une adresse mal formée (ex. « /%E0 ») fait échouer decodeURIComponent : on l'affiche alors telle quelle
+function safeDecode(path: string): string {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
 export default function NotFoundScreen() {
   const theme = useSavedTheme();
-  const path = decodeURIComponent(usePathname() || '/');
+  const path = safeDecode(usePathname() || '/');
   if (!theme) return <div className="min-h-screen bg-[#080808]" />;
   return theme === 'retro' ? <RetroError path={path} /> : <TerminalError path={path} light={theme === 'light'} />;
 }
