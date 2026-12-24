@@ -14,23 +14,15 @@ Les scripts de mise à jour vont dans `/root/portfolio-maj` (hors du dépôt, co
 Toutes les commandes se lancent en root.
 
 ## 1. Vérifier que le VPS peut lire le dépôt
-Le dépôt `ArnaudDuthoit/portfolio-2026` est **privé**. Tester :
+Le dépôt `ArnaudDuthoit/portfolio-2026` est **public** : le VPS le lit en HTTPS, sans clé ni mot de passe. Tester :
 ```bash
 git -C /root/portfolio-2026 fetch origin master && git -C /root/portfolio-2026 status -sb | head -1
 ```
-- **Ça répond sans erreur** (et sans demander de mot de passe) : passer à l'étape 2.
-- **« Repository not found » ou demande d'identifiant** : donner au VPS une clé en lecture seule, comme pour
-  Ma Boucle :
+- **Ça répond sans erreur** : passer à l'étape 2. Si le VPS utilise déjà une clé de déploiement en lecture seule,
+  elle continue de fonctionner : rien à changer.
+- **Erreur ou demande d'identifiant** : remettre l'adresse publique, puis relancer le test :
   ```bash
-  ssh-keygen -t ed25519 -N "" -C "vps portfolio (lecture seule)" -f /root/.ssh/portfolio-deploy
-  cat /root/.ssh/portfolio-deploy.pub
-  ```
-  Ajouter cette clé publique dans GitHub : dépôt `portfolio-2026` → Settings → Deploy keys → Add deploy key,
-  **sans** cocher « Allow write access ». Puis :
-  ```bash
-  git -C /root/portfolio-2026 remote set-url origin git@github.com:ArnaudDuthoit/portfolio-2026.git
-  git -C /root/portfolio-2026 config core.sshCommand "ssh -i /root/.ssh/portfolio-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-  git -C /root/portfolio-2026 fetch origin master
+  git -C /root/portfolio-2026 remote set-url origin https://github.com/ArnaudDuthoit/portfolio-2026.git
   ```
 
 Le code du VPS ne doit pas avoir de modifications locales (sinon la mise à jour s'arrête) :
@@ -53,6 +45,16 @@ install -m 700 /root/portfolio-2026/deploiement/maj-auto.sh /root/portfolio-maj/
 install -m 644 /root/portfolio-2026/deploiement/cron-portfolio /etc/cron.d/portfolio
 ```
 Test immédiat (ne fait rien s'il n'y a pas de nouveau commit) : `/root/portfolio-maj/maj-auto.sh && echo ok`
+
+## Sécurité : dépôt public et déploiement automatique
+Tout le monde peut lire le dépôt, mais seul un compte autorisé à écrire sur `master` peut déclencher une mise en
+ligne. Une pull request ouverte par un inconnu ne déploie rien tant qu'elle n'est pas fusionnée.
+- **Ne jamais écrire de secret dans le dépôt** (mot de passe, clé, jeton, fichier `.env`), ce guide compris :
+  l'historique Git est public lui aussi. Un secret publié par erreur doit être changé, pas seulement effacé.
+- **Protéger le compte GitHub** : garder la double authentification active. Un accès volé suffirait à modifier le site.
+- **Protéger `master`** : dépôt → Settings → Rules → Rulesets → New branch ruleset, cible `master`, statut Active,
+  avec seulement « Restrict deletions » et « Block force pushes ». Les `git push` normaux et le déploiement
+  automatique continuent de fonctionner. Un push forcé, lui, bloquerait la mise à jour (`git merge --ff-only`).
 
 ## Au quotidien
 - **Déployer** : `git push` depuis le PC. C'est tout.
