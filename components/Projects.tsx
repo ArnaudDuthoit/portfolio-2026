@@ -215,7 +215,6 @@ export default function Projects({ theme, t }: Props) {
                 width={W}
                 height={H}
                 className="block object-cover"
-                unoptimized
               />
             </div>
           </div>

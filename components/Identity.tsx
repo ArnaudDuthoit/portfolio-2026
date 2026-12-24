@@ -109,7 +109,7 @@ export default function Identity({ theme, t }: Props) {
             <div style={{ border: '3px ridge #fff', padding: '3px', background: '#c0c0c0', display: 'inline-block' }}>
               <div style={{ border: '2px inset #808080', padding: '2px', background: '#c0c0c0' }}>
                 <Image
-                  src="/Photo arnaud retro.png"
+                  src="/photo-arnaud-retro.webp"
                   alt="Arnaud Duthoit"
                   width={100}
                   height={115}
@@ -155,7 +155,7 @@ export default function Identity({ theme, t }: Props) {
           <div className="mt-(--sp-m) flex gap-4 items-stretch">
             <div data-g="photo" className="w-[110px] h-[135px] lg:[@media(max-height:800px)]:w-[90px] lg:[@media(max-height:800px)]:h-[110px] flex-shrink-0 overflow-hidden relative">
               <Image
-                src="/Photo arnaud moderne.png"
+                src="/photo-arnaud-moderne.webp"
                 alt="Arnaud Duthoit"
                 width={110}
                 height={135}
@@ -164,7 +164,7 @@ export default function Identity({ theme, t }: Props) {
                 fetchPriority="high"
               />
               <Image
-                src="/Photo arnaud light.png"
+                src="/photo-arnaud-light.webp"
                 alt="Arnaud Duthoit"
                 width={110}
                 height={135}
