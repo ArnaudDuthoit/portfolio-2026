@@ -26,8 +26,10 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   compress: true,
   poweredByHeader: false,   // ne pas annoncer « Next.js » dans les en-têtes HTTP
+  // Pas de redimensionnement à la volée : /_next/image répond 404, personne ne peut faire travailler le serveur
+  // en boucle. Les images de public/ sont déjà à la bonne taille.
   images: {
-    formats: ['image/avif', 'image/webp'],
+    unoptimized: true,
   },
   // SEO : une seule adresse pour Google (www.arnaudduthoit.fr -> arnaudduthoit.fr, 301 permanent)
   async redirects() {

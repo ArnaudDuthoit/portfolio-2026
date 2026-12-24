@@ -59,8 +59,19 @@ export default function ConsentBanner() {
     if (choice === null) setOpen(true);
 
     const reopen = () => setOpen(true);
+    // Refus exprimé dans un autre onglet : ici aussi, on efface les cookies et on recharge pour décharger GA
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== STORAGE_KEY && e.key !== null) return;
+      if (readChoice() === 'granted' || !document.getElementById('gtm-script')) return;
+      clearAnalyticsCookies();
+      location.reload();
+    };
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   const decide = (v: Choice) => {

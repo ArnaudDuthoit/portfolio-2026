@@ -5,7 +5,8 @@ Même principe que Ma Boucle : un cron sur le VPS regarde toutes les 5 minutes s
 `git push` depuis le PC : le site est à jour 5 à 10 minutes plus tard (le build Next.js prend quelques minutes).
 
 Si le build échoue (erreur TypeScript par exemple), l'ancien conteneur continue de tourner : le site ne tombe pas,
-l'erreur est notée dans le journal.
+l'erreur est notée dans le journal. Le script réessaie aux passages suivants (3 essais au total), puis attend le
+commit suivant. Chaque build récupère la dernière image Node (`--pull`).
 
 Installation existante (mars 2026) : code cloné dans `/root/portfolio-2026`, service `portfolio` dans
 `/root/docker-compose.yml` (build `./portfolio-2026`, derrière Traefik). Rien de tout ça ne change.
@@ -34,7 +35,7 @@ S'il y en a (anciennes retouches faites à la main), les jeter : `git -C /root/p
 ## 2. Première mise à jour, à la main
 ```bash
 git -C /root/portfolio-2026 merge --ff-only origin/master
-cd /root && docker compose up -d --build portfolio
+cd /root && docker compose build --pull portfolio && docker compose up -d portfolio
 ```
 Vérifier : `docker ps --format '{{.Names}}\t{{.Status}}' | grep -i portfolio` puis ouvrir https://arnaudduthoit.fr.
 
@@ -44,7 +45,8 @@ mkdir -p /root/portfolio-maj
 install -m 700 /root/portfolio-2026/deploiement/maj-auto.sh /root/portfolio-maj/maj-auto.sh
 install -m 644 /root/portfolio-2026/deploiement/cron-portfolio /etc/cron.d/portfolio
 ```
-Test immédiat (ne fait rien s'il n'y a pas de nouveau commit) : `/root/portfolio-maj/maj-auto.sh && echo ok`
+Test immédiat : `/root/portfolio-maj/maj-auto.sh && echo ok` (le premier passage après une installation
+reconstruit le site une fois ; ensuite il ne fait rien sans nouveau commit).
 
 ## Sécurité : dépôt public et déploiement automatique
 Tout le monde peut lire le dépôt, mais seul un compte autorisé à écrire sur `master` peut déclencher une mise en
@@ -60,6 +62,7 @@ ligne. Une pull request ouverte par un inconnu ne déploie rien tant qu'elle n'e
 - **Déployer** : `git push` depuis le PC. C'est tout.
 - **Journal** : `tail -20 /root/portfolio-maj/maj.log` (seules les mises à jour et les erreurs y sont notées).
 - **Forcer sans attendre** : `/root/portfolio-maj/maj-auto.sh`
+- **Relancer après 3 échecs** (panne réseau par exemple) : `rm /root/portfolio-maj/.essais`
 - **Arrêter le déploiement automatique** : `rm /etc/cron.d/portfolio`
 - Après une modification de `maj-auto.sh` ou `cron-portfolio` dans le dépôt, refaire les deux `install` de
   l'étape 3 (les scripts sont copiés hors du dépôt).
