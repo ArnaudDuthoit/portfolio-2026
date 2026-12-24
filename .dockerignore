@@ -1,0 +1,10 @@
+# Ce qui ne doit jamais entrer dans le contexte de build Docker (ni donc dans l'image du site)
+
+# Secrets et fichiers d'environnement
+**/.env*
+**/*.pem
+
+# Dépôt Git, dépendances et builds locaux (refaits dans l'image)
+.git
+node_modules
+.next
