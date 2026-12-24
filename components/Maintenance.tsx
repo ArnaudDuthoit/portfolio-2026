@@ -68,7 +68,7 @@ export default function Maintenance() {
             ↗ contact@arnaudduthoit.fr
           </a>
           <a
-            href="https://linkedin.com/in/arnaudduthoit"
+            href="https://www.linkedin.com/in/arnaud-duthoit/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors duration-200"
