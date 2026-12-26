@@ -23,8 +23,8 @@ const noTopMargin = (cls: string) => cls.replace(/\bmt-\S+/, '');
 
 const about = [
   "Développeur web & intégrateur IA, je crée et fais évoluer des sites vitrines, des boutiques en ligne et des outils clé en main.",
-  "De mes années dans la maintenance industrielle, j’ai gardé une approche terrain : comprendre le besoin, analyser le problème, livrer une solution fiable et simple à prendre en main.",
-  "Je mène chaque projet de bout en bout, du cadrage au suivi, en intégrant dès le départ la sécurité, le RGPD et l’accessibilité. J’optimise aussi les performances, pour des sites rapides et bien référencés.",
+  "De mes années en maintenance industrielle, j’ai gardé une approche terrain : comprendre comment les gens travaillent, à quoi le site doit servir et quoi construire en premier.",
+  "Je mène chaque projet du cadrage au suivi, en intégrant dès le départ la sécurité, le RGPD, l’accessibilité et les performances. Une fois en ligne, je regarde les résultats (visites, contacts, ventes) pour décider des améliorations.",
   "Je développe aussi des automatisations, avec l’IA quand elle est utile, pour faire gagner du temps aux entreprises et simplifier leurs processus.",
 ];
 
